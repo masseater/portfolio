@@ -3,22 +3,21 @@ import type { ReactNode } from "react";
 import { categoryInfos } from "#/entities/entry";
 import { site } from "#/shared/config";
 
+import { LinkRow } from "./link-row";
 import { Name } from "./name";
-import { ProfileLink } from "./profile-link";
 
-const links = [
-  ...categoryInfos.map(({ category, title }) => ({ label: title, href: `/${category}` })),
-  ...site.links,
-];
+const categoryLinks = categoryInfos.map(({ category, title }) => ({
+  label: title,
+  href: `/${category}`,
+}));
 
 const ProfileHeader = (): ReactNode => (
   <header className="flex flex-col items-center gap-8">
     <Name />
-    <ul className="stage-links flex flex-wrap justify-center gap-x-4">
-      {links.map(({ label, href }) => (
-        <ProfileLink href={href} key={href} label={label} />
-      ))}
-    </ul>
+    <div className="stage-links flex flex-col items-center">
+      <LinkRow links={site.links} />
+      <LinkRow links={categoryLinks} />
+    </div>
   </header>
 );
 

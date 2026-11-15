@@ -13,8 +13,8 @@ import {
 } from "effect";
 import { FetchHttpClient } from "effect/http";
 
-import { ExamplesFile, commons, pageImages, underscored } from "./wikimedia.ts";
-import type { Examples, ExampleValue, Licensed } from "./wikimedia.ts";
+import { ExamplesFile, commons, pageImages, underscored } from "./lib/wikimedia.ts";
+import type { Examples, ExampleValue, Licensed } from "./lib/wikimedia.ts";
 
 const ARTICLE = "content/blogs/video-vj-techniques.md";
 const OUTPUT = "src/entities/technique/model/generated/examples.json";

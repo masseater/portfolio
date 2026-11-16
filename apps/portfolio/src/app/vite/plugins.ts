@@ -5,10 +5,11 @@ import viteReact from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
 import type { PluginOption } from "vite-plus";
 
+import mdx from "#/app/vite/markdown/mdx.config.ts";
+import { seikinTechniques } from "#/app/vite/seikin/seikin-techniques.ts";
+
 import { clientAssets } from "./client-assets.ts";
-import mdx from "./markdown/mdx.config.ts";
 import { pages, sitemap, withLastmod } from "./prerender.ts";
-import { seikinTechniques } from "./seikin/seikin-techniques.ts";
 
 export const portfolioPlugins = (): PluginOption[] => [
   devtools(),

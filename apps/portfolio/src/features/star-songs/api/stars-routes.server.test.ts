@@ -1,47 +1,44 @@
-import { Array as Arr, Clock, Effect, Number as Num, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, String as Str, pipe } from "effect";
 import { beforeEach, expect, test } from "vite-plus/test";
 
-import {
-  ARTICLE,
-  BOTH_SALTS,
-  IP,
-  IPV6,
-  IPV6_NETWORK,
-  NONCE_IN_POLICY,
-  NONCE_ON_TAG,
-  NOT_FOUND,
-  ONE_NONCE,
-  ONE_ROW,
-  OPENING_TAGS,
-  ORIGIN,
-  OTHER_IP,
-  OTHER_NETWORK_IPV6,
-  SAME_NETWORK_IPV6,
-  SECURITY_TXT,
-  SHA256_HEX,
-  THIRD_IP,
-  TOO_MANY,
-  VALIDITY,
-  fetchSite,
-  firstNonce,
-  fromIp,
-  jsonOf,
-  noncesIn,
-  page,
-  policyOf,
-  textOf,
-} from "./site-requests.test.support.ts";
 import {
   MISSING_ARTICLE,
   changeSalt,
   flood,
   forgetReturnedRows,
-  lastAssetRequest,
+  fromIp,
+  jsonOf,
   limitedKeys,
   resetSite,
   returnedRows,
   storedVisitors,
-} from "./site.test.support.ts";
+} from "./stars.test.support.ts";
+
+const ARTICLE = "/api/stars/blogs/hello";
+
+const IP = "192.0.2.1";
+
+const OTHER_IP = "198.51.100.7";
+
+const THIRD_IP = "203.0.113.9";
+
+const IPV6 = "2001:db8:12:34::1";
+
+const SAME_NETWORK_IPV6 = "2001:db8:12:34:aaaa:bbbb:cccc:dddd";
+
+const OTHER_NETWORK_IPV6 = "2001:db8:12:35::1";
+
+const IPV6_NETWORK = "2001:db8:12:34";
+
+const NOT_FOUND = 404;
+
+const TOO_MANY = 429;
+
+const ONE_ROW = 1;
+
+const BOTH_SALTS = 2;
+
+const SHA256_HEX = /^[0-9a-f]{64}$/u;
 
 beforeEach(() => Effect.runPromise(resetSite));
 
@@ -153,97 +150,5 @@ test("star の API が持たないメソッドは断り、何も書かない", (
 
       expect(response.status).toBe(NOT_FOUND);
       expect(visitors).toStrictEqual([]);
-    }),
-  ));
-
-const expiresIn = (lines: readonly string[], now: number): Option.Option<number> =>
-  pipe(
-    lines,
-    Arr.findFirst(Str.startsWith("Expires: ")),
-    Option.map(Str.replace("Expires: ", "")),
-    Option.map((value) => Date.parse(value) - now),
-  );
-
-test("security.txt は報告先と 1 年以内の期限を返す", () =>
-  Effect.runPromise(
-    Effect.gen(function* fetchSecurityTxt() {
-      const now = yield* Clock.currentTimeMillis;
-      const response = yield* fetchSite(new Request(`${ORIGIN}${SECURITY_TXT}`));
-      const lines = yield* textOf(response).pipe(Effect.map(Str.split("\n")));
-      const forwarded = yield* lastAssetRequest;
-
-      expect(response.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
-      expect(lines).toStrictEqual([
-        "Contact: https://github.com/masseater/masseater.dev/security/advisories/new",
-        expect.stringMatching(/^Expires: \d{4}-\d{2}-\d{2}T[\d:.]+Z$/u),
-        "Preferred-Languages: ja, en",
-        `Canonical: ${ORIGIN}${SECURITY_TXT}`,
-        "",
-      ]);
-      expect(Option.exists(expiresIn(lines, now), Num.between(VALIDITY))).toBe(true);
-      expect(forwarded).toStrictEqual(Option.none());
-    }),
-  ));
-
-test("API でないリクエストは静的アセットに渡し、画像には CORP を付ける", () =>
-  Effect.runPromise(
-    Effect.gen(function* fetchImage() {
-      const response = yield* fetchSite(new Request(`${ORIGIN}/images/cover.png`));
-      const body = yield* textOf(response);
-
-      expect(body).toBe("png");
-      expect(response.headers.get("Cross-Origin-Resource-Policy")).toBe("cross-origin");
-      expect(response.headers.get("ETag")).toBe('"image"');
-
-      const forwarded = yield* lastAssetRequest.pipe(Effect.map(Option.map(({ url }) => url)));
-
-      expect(forwarded).toStrictEqual(Option.some(`${ORIGIN}/images/cover.png`));
-    }),
-  ));
-
-test("文書のリクエストは検証用のヘッダを外してアセットに渡す", () =>
-  Effect.runPromise(
-    Effect.gen(function* fetchDocument() {
-      yield* fetchSite(
-        new Request(`${ORIGIN}/`, {
-          headers: { "Sec-Fetch-Dest": "document", "If-None-Match": '"page"' },
-        }),
-      );
-      const validated = yield* lastAssetRequest.pipe(
-        Effect.map(Option.map(({ headers }) => headers.has("If-None-Match"))),
-      );
-
-      expect(validated).toStrictEqual(Option.some(false));
-    }),
-  ));
-
-test("HTML の script と style には CSP のヘッダと同じ nonce を付ける", () =>
-  Effect.runPromise(
-    Effect.gen(function* fetchPage() {
-      const response = yield* page;
-      const body = yield* textOf(response);
-      const declared = Arr.dedupe(noncesIn(policyOf(response), NONCE_IN_POLICY));
-      const tags = Arr.fromIterable(Str.matchAll(OPENING_TAGS)(body));
-
-      expect(declared).toHaveLength(ONE_NONCE);
-
-      const expected = pipe(
-        tags,
-        Arr.flatMap(() => declared),
-      );
-
-      expect(noncesIn(body, NONCE_ON_TAG)).toStrictEqual(expected);
-      expect(response.headers.has("ETag")).toBe(false);
-      expect(response.headers.has("Last-Modified")).toBe(false);
-    }),
-  ));
-
-test("nonce はレスポンスごとに作り直す", () =>
-  Effect.runPromise(
-    Effect.gen(function* fetchPageTwice() {
-      const first = yield* page.pipe(Effect.map(firstNonce));
-      const second = yield* page.pipe(Effect.map(firstNonce));
-
-      expect(first).not.toStrictEqual(second);
     }),
   ));

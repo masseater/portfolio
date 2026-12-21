@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Portfolio">
+  <rect width="128" height="128" rx="28" fill="#1f4e5f"/>
+  <rect x="18" y="34" width="62" height="78" rx="6" fill="#e8b04b" transform="rotate(-14 49 73)"/>
+  <rect x="30" y="28" width="62" height="78" rx="6" fill="#e0614a" transform="rotate(-6 61 67)"/>
+  <rect x="44" y="22" width="62" height="78" rx="6" fill="#f3ead3"/>
+  <path d="M75 36L90 45V63L75 72L60 63V45Z" fill="#1f4e5f"/>
+  <path d="M75 45L82 49V58L75 62L68 58V49Z" fill="#e8b04b"/>
+  <rect x="55" y="80" width="40" height="5" rx="2.5" fill="#1f4e5f"/>
+  <rect x="55" y="89" width="26" height="5" rx="2.5" fill="#1f4e5f"/>
+</svg>

@@ -1,0 +1,157 @@
+packages:
+  - apps/*
+  - libs/*
+
+registry: https://npm.flatt.tech/
+networkConcurrency: 8
+fetchRetries: 6
+fetchRetryMintimeout: 10000
+fetchRetryMaxtimeout: 120000
+
+catalogMode: prefer
+
+catalog:
+  "@atproto/api": 0.34.2
+  "@cloudflare/workers-types": 5.20261216.1
+  "@effect/platform-node": 4.2.1
+  "@effect/vitest": 4.2.1
+  "@fontsource/biz-udpgothic": 5.3.1
+  "@fontsource/dotgothic16": 5.3.2
+  "@fontsource/noto-sans-jp": 5.3.2
+  "@opentelemetry/api": 1.10.0
+  "@r_masseater/cloudflare-site": 0.1.2
+  "@r_masseater/d1-test": 0.1.0
+  "@r_masseater/entry-markdown": 0.1.0
+  "@r_masseater/intent-book": 0.16.1
+  "@r_masseater/msch": 0.195.4
+  "@r_masseater/node-repo": 0.17.1
+  "@r_masseater/og-card": 0.1.0
+  "@r_masseater/plover": 0.1.0
+  "@r_masseater/quinvaro": 0.2.1
+  "@r_masseater/react-ui": 0.6.4
+  "@r_masseater/sloppedia": 0.1.0
+  "@r_masseater/web-vitals-flow": 0.12.1
+  "@r_masseater/workers-otel": 0.18.0
+  "@r_masseater/workers-tracing": 0.20.1
+  "@types/mdast": 4.0.4
+  "@types/node": 26.6.12
+  "@types/react": 19.3.4
+  "@types/three": 0.187.0
+  "@vitest/browser-playwright": 5.1.2
+  "@webgpu/types": 0.1.74
+  budoux: 0.11.0
+  chrome-launcher: 1.2.3
+  dejavu-fonts-ttf: 2.37.3
+  feed: 6.0.0
+  lucide: 1.94.0
+  mdast-util-directive: 3.2.1
+  mdast-util-mdx-jsx: 3.2.2
+  mdast-util-to-string: 4.0.0
+  naga-wasm: 31.1.0
+  oxlint-tsgolint: 7.1.2000
+  parse5: 8.1.1
+  puppeteer-core: 26.3.0
+  react: 19.3.1
+  remark-directive: 4.0.0
+  remark-frontmatter: 5.0.0
+  remark-gfm: 4.0.1
+  remark-parse: 11.0.0
+  sequoia-cli: 0.5.8
+  three: 0.187.0
+  twgl.js: 7.0.5
+  unified: 11.0.5
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  yaml: 2.9.1
+catalogs:
+  stack:
+    "@alchemy.run/cloudflare": 2.0.0-beta.88
+    "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
+    "@effect/tsgo": 0.79.0
+    alchemy: 2.0.0-beta.88
+    drizzle-kit: 1.0.0-rc.5-ab785fc
+    drizzle-orm: 1.0.0-rc.5-ab785fc
+    effect: 4.2.1
+    fallow: 3.58.0
+    fallow-type-aware: 3.58.0
+    tsrs: 7.1.0
+    typescript: 7.1.0-beta
+    vite-plus: 1.11.1
+overrides:
+  "@r_masseater/sloppedia": file:/home/user/work/tarballs/r_masseater-sloppedia-0.1.0.tgz
+  "@r_masseater/entry-markdown": file:/home/user/work/tarballs/r_masseater-entry-markdown-0.1.0.tgz
+  workerd: 1.20261216.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  vite@*: "catalog:" # exit: unused
+  glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
+  "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
+allowBuilds:
+  "@r_masseater/vite-plus-adopt": true
+  esbuild: true
+  workerd: true
+  protobufjs: false
+  core-js: false
+  core-js-pure: false
+permissions:
+  "@r_masseater/cloudflare-site":
+    skills: true
+  "@r_masseater/d1-test":
+    skills: true
+  "@r_masseater/entry-markdown":
+    skills: true
+  "@r_masseater/intent-book":
+    skills: true
+  "@r_masseater/msch":
+    skills: true
+  "@r_masseater/node-repo":
+    skills: true
+  "@r_masseater/og-card":
+    skills: true
+  "@r_masseater/plover":
+    skills: true
+  "@r_masseater/quinvaro":
+    skills: true
+  "@r_masseater/react-ui":
+    skills: true
+  "@r_masseater/sloppedia":
+    skills: true
+  "@r_masseater/vite-plus-adopt":
+    skills: true
+  "@r_masseater/web-vitals-flow":
+    skills: true
+  "@r_masseater/workers-otel":
+    skills: true
+  "@r_masseater/workers-tracing":
+    skills: true
+  drizzle-kit:
+    skills: true
+  fallow:
+    skills: true
+  modern-web-guidance:
+    skills: true
+audit:
+  ignorePrune: true
+patchedDependencies:
+  "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
+  "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
+  "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - "@r_masseater/*"
+  - effect
+  - "@effect/*"
+  - alchemy
+  - "@alchemy.run/*"
+  - "@distilled.cloud/*"
+  - vite-plus
+  - oxlint
+  - oxlint-tsgolint
+  - oxlint-plugin-eslint
+  - oxfmt
+  - tsrs
+  - vitest
+  - "@voidzero-dev/*"
+  - "@oxlint/*"
+  - "@oxlint-tsgolint/*"
+  - "@oxfmt/*"
+  - "@oxc-project/*"
+  - "@tsrs/*"
+  - "@vitest/*"

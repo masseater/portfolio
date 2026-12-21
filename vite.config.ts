@@ -30,17 +30,6 @@ const built = await repositoryConfig({
       apiEntryPoints: ["vite.config.ts"],
     },
   },
-  comments: {
-    allow: [
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "note" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "pass" },
-      { files: ["**/*.{frag,glsl,wgsl}"], text: "pass:" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "text" },
-      { files: ["**/*.{frag,glsl,wgsl}"], text: "text: 888888" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "glyphs" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "uses" },
-    ],
-  },
   textlint: {
     properNouns: ["個人情報保護法", "国立情報学研究所", "Beat This!"],
   },

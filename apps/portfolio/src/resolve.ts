@@ -4,8 +4,6 @@ import { AppRoute } from "#/config/index.ts";
 import type { AppRouteValue, Section } from "#/config/index.ts";
 import { categoryOf, entryOf } from "#/entry/index.ts";
 import type { Category, Entry } from "#/entry/index.ts";
-import { techniqueOf } from "#/technique/index.ts";
-import type { Technique } from "#/technique/index.ts";
 
 /**
  * @hime5 portfolio.resolve.resolved
@@ -14,8 +12,6 @@ import type { Technique } from "#/technique/index.ts";
 export type Resolved =
   | Readonly<{ kind: "home" }>
   | Readonly<{ kind: "projects"; tag: Option.Option<string> }>
-  | Readonly<{ kind: "seikinIndex" }>
-  | Readonly<{ kind: "seikinTechnique"; technique: Technique }>
   | Readonly<{ kind: "collection"; category: Category; tag: Option.Option<string> }>
   | Readonly<{ kind: "entry"; entry: Entry }>
   | Readonly<{ kind: "missing" }>;
@@ -37,9 +33,6 @@ export const resolve = (route: AppRouteValue): Resolved =>
       kind: "projects",
       tag: Option.fromUndefinedOr(search.tag),
     }),
-    SeikinIndex: (): Resolved => ({ kind: "seikinIndex" }),
-    SeikinTechnique: ({ params }) =>
-      found(techniqueOf(params.slug), (technique) => ({ kind: "seikinTechnique", technique })),
     Collection: ({ params, search }) =>
       found(categoryOf(params.category), (category) => ({
         kind: "collection",
@@ -56,8 +49,6 @@ export const sectionOf = (page: SitePage): Option.Option<Section> =>
   Match.value(page).pipe(
     Match.discriminatorsExhaustive("kind")({
       projects: () => Option.some<Section>("projects"),
-      seikinIndex: () => Option.none<Section>(),
-      seikinTechnique: () => Option.none<Section>(),
       collection: ({ category }) => Option.some<Section>(category),
       entry: ({ entry }) => Option.some<Section>(entry.category),
       missing: () => Option.none<Section>(),

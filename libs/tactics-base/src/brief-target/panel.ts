@@ -195,6 +195,7 @@ export const createPanel = (host: HTMLElement): Panel => {
   const live = part("p", "live");
   live.setAttribute("aria-live", "polite");
   host.append(info.root, acts.root, live);
+  let filled = false;
   return {
     listen: ({ back, go }) => {
       acts.back.addEventListener("click", back);
@@ -213,13 +214,16 @@ export const createPanel = (host: HTMLElement): Panel => {
       for (const shown of Option.toArray(card)) {
         fillInfo(info, shown);
         fillActs(acts, shown);
+        filled = true;
       }
     },
     place: (placement): void => {
       info.root.hidden = true;
       acts.root.hidden = true;
-      placeBand(info, acts, placement);
-      placeWindow(info, acts, placement);
+      if (filled) {
+        placeBand(info, acts, placement);
+        placeWindow(info, acts, placement);
+      }
     },
     follow: (): void => {
       if (acts.go.hidden === false) {

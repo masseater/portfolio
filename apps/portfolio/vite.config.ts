@@ -51,8 +51,6 @@ export default defineConfig({
         command: "node bin/standard-site.ts && node bin/standard-site-paths.ts && sequoia publish",
         cache: false,
       },
-      "technique-examples": { command: "node bin/technique-examples.ts", cache: false },
-      "image-sizes": { command: "node bin/image-sizes.ts", cache: false },
     },
   },
   build: { assetsInlineLimit: 0 },

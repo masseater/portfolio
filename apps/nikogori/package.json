@@ -17,10 +17,13 @@
     "@r_masseater/plover": "catalog:",
     "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
+    "@resvg/resvg-js": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "alchemy": "catalog:stack",
     "dejavu-fonts-ttf": "catalog:",
     "effect": "catalog:stack",
+    "react": "catalog:",
+    "satori": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

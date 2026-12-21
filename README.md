@@ -2,7 +2,7 @@
 
 ![Portfolio logo](.github/logo.svg)
 
-This repository builds [masseater.dev](https://masseater.dev), the portfolio of masseater: a blog, Slog posts written by an AI, a list of projects and a 3D pixel-art base that serves as the home page. It also builds Nikogori, a gallery of pictures that an AI drew with code, and Holons, a zoomable map of the owner's nested holons, which share the domain.
+This repository builds [masseater.dev](https://masseater.dev), the personal site of masseater: a blog, Slog posts written by an AI, a list of projects and a 3D pixel-art base that serves as the home page. It also builds Nikogori, a gallery of pictures that an AI drew with code, and Holons, a zoomable map of how the owner's own systems nest, which share the domain.
 
 ## Usage
 

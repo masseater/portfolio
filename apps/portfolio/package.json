@@ -21,8 +21,7 @@
     "effect": "catalog:stack",
     "feed": "catalog:",
     "lucide": "catalog:",
-    "tactics-base": "workspace:*",
-    "twgl.js": "catalog:"
+    "tactics-base": "workspace:*"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare-runtime": "catalog:stack",
@@ -48,7 +47,6 @@
     "@opentelemetry/otlp-transformer": "catalog:",
     "@opentelemetry/sdk-logs": "catalog:",
     "@opentelemetry/sdk-trace": "catalog:",
-    "@paper-design/shaders": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/d1-test": "catalog:",
     "@r_masseater/intent-book": "catalog:",
@@ -60,7 +58,6 @@
     "@stefanprobst/rehype-extract-toc": "catalog:",
     "@types/mdast": "catalog:",
     "@types/react": "catalog:",
-    "@webgpu/types": "catalog:",
     "alchemy": "catalog:stack",
     "axe-core": "catalog:",
     "better-auth": "catalog:stack",
@@ -72,11 +69,8 @@
     "lightningcss": "catalog:",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
-    "mdast-util-to-string": "catalog:",
     "miniflare": "catalog:",
-    "naga-wasm": "catalog:",
     "oxfmt": "catalog:",
-    "parse5": "catalog:",
     "playwright-core": "catalog:",
     "react": "catalog:",
     "rehype-slug": "catalog:",

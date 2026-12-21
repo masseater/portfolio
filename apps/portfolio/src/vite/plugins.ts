@@ -3,7 +3,6 @@ import { plover } from "@r_masseater/plover/vite";
 import type { Plugin, PluginOption } from "vite-plus";
 
 import { remarkSitePlugins } from "#/vite/markdown/index.ts";
-import { seikinTechniques } from "#/vite/seikin/index.ts";
 
 import { afterBuild } from "./after-build.ts";
 import { clientAssets } from "./client-assets.ts";
@@ -20,7 +19,6 @@ const nodeDependenciesInTests = (): Plugin => ({
 });
 
 export const portfolioPlugins = (): PluginOption[] => [
-  ...seikinTechniques(),
   effectUiMarkdownPlugin(remarkSitePlugins),
   ...clientAssets(),
   plover(),

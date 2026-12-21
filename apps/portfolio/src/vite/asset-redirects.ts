@@ -16,6 +16,12 @@ const START = 0;
 /** @hime5 portfolio.asset-redirects.moved-status */
 const MOVED_STATUS = 301;
 
+/** @hime5 portfolio.asset-redirects.seikin-articles */
+const SEIKIN_ARTICLES: readonly string[] = ["laborious-techniques", "video-vj-techniques"];
+
+/** @hime5 portfolio.asset-redirects.seikin-articles-path */
+const SEIKIN_ARTICLES_PATH = "/seikin-techniques/articles";
+
 const slugsOf = (names: readonly string[]): readonly string[] =>
   pipe(
     names,
@@ -40,6 +46,15 @@ export const redirectLines = (slugs: readonly string[]): readonly string[] =>
     ]),
   );
 
+export const seikinRedirectLines = (slugs: readonly string[]): readonly string[] =>
+  pipe(
+    slugs,
+    Arr.flatMap((slug) => [
+      redirect(`${sectionPath("slog")}/${slug}`, `${SEIKIN_ARTICLES_PATH}/${slug}`),
+      redirect(`${sectionPath("blogs")}/${slug}`, `${SEIKIN_ARTICLES_PATH}/${slug}`),
+    ]),
+  );
+
 export const assetRedirects = (): Plugin => {
   let root = "";
   return {
@@ -59,7 +74,10 @@ export const assetRedirects = (): Plugin => {
         { slog: listed(categoryDirectory.slog), blogs: listed(categoryDirectory.blogs) },
         { concurrency: 1 },
       ).pipe(
-        Effect.map((names) => redirectLines(movedSlugs(names))),
+        Effect.map((names) => [
+          ...redirectLines(movedSlugs(names)),
+          ...seikinRedirectLines(SEIKIN_ARTICLES),
+        ]),
         Effect.flatMap((lines) =>
           Effect.sync(() => {
             this.emitFile({

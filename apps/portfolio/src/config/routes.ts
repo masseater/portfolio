@@ -11,8 +11,6 @@ const Tag = Schema.optional(Schema.String);
 export const AppRoute = Route.union({
   Home: Route.make("/"),
   Projects: Route.make("/projects", { search: { tag: Tag } }),
-  SeikinIndex: Route.make("/seikin-techniques"),
-  SeikinTechnique: Route.make("/seikin-techniques/:slug", { params: { slug: Schema.String } }),
   Collection: Route.make("/:category", {
     params: { category: Schema.String },
     search: { tag: Tag },

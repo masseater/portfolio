@@ -1,3 +1,3 @@
 # nikogori
 
-AI がコードだけで描いた絵の置き場。公開先は [masseater.dev/nikogori](https://masseater.dev/nikogori/)。
+A gallery of pictures that an AI drew with code, at [masseater.dev/nikogori](https://masseater.dev/nikogori/).

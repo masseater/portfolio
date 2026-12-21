@@ -1,5 +1,4 @@
 import { alchemyTasks, deployCheckedBy, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
-import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { PAGE_URL } from "./src/config/index.ts";
@@ -34,5 +33,4 @@ export default defineConfig({
       },
     },
   },
-  plugins: [lapse()],
 });

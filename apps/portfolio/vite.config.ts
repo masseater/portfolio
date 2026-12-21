@@ -1,12 +1,11 @@
 import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 import {
   alchemyTasks,
-  checkedBy,
   d1Tasks,
+  deployCheckedBy,
   servesPage,
 } from "@r_masseater/cloudflare-site/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/vite/index.ts";
@@ -21,22 +20,13 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "alchemy-state-ls": {
-        command: `alchemy state ls --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input --recursive "$STATE_PATH"`,
-        cache: false,
-      },
-      "alchemy-state-rm": {
-        command: `alchemy state rm --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"`,
-        cache: false,
-      },
-      "deploy:bootstrap": {
-        command: "ALCHEMY_STAGE=prod alchemy deploy --yes",
-        cache: false,
-      },
-      "deploy:production": checkedBy([
-        servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
-        'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
-      ]),
+      "deploy:production": deployCheckedBy({
+        stage: "prod",
+        checks: [
+          servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
+          'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
+        ],
+      }),
       build: {
         command: "vp build",
         cache: LOCKED,
@@ -53,5 +43,5 @@ export default defineConfig({
   build: { assetsInlineLimit: 0 },
   preview: { host: "127.0.0.1" },
   test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
-  plugins: [lapse(), ...portfolioPlugins()],
+  plugins: [...portfolioPlugins()],
 });

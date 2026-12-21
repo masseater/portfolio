@@ -2,7 +2,6 @@ import { ownerSiteRun, servesPage } from "@r_masseater/cloudflare-site/run-tasks
 import { ogImageTags } from "@r_masseater/og-card/head";
 import { siteOgImage } from "@r_masseater/og-card/vite";
 import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
-import { lapse } from "@r_masseater/workers-otel/lapse";
 import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
@@ -41,7 +40,6 @@ export default defineConfig({
     },
   },
   plugins: [
-    lapse(),
     siteOgImage({
       name: NAME,
       description: DESCRIPTION,

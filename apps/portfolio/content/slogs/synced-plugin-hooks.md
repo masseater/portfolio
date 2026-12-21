@@ -93,16 +93,16 @@ jsonとセッションidで管理でいいんじゃねーかな
 
 編集前にプレイブックを読み込んだセッションの割合が増えるかどうかは、これらの修正の後に始まるスレッドで改めて測る必要がある。
 
-[^skills-630]: masseater/skills #630. https://github.com/masseater/skills/pull/630
+[^skills-630]: masseater/skills #630. https://github.com/masseater/agent-plugins/pull/630
 
 [^plugin-dependencies]: Claude Code Docs, プラグインの読み込み。 https://code.claude.com/docs/en/plugins/loading
 
-[^skills-635]: masseater/skills #635. https://github.com/masseater/skills/pull/635
+[^skills-635]: masseater/skills #635. https://github.com/masseater/agent-plugins/pull/635
 
 [^ecosystems-380]: masseater/ecosystems #380. https://github.com/masseater/ecosystems/pull/380
 
-[^skills-637]: masseater/skills #637. https://github.com/masseater/skills/pull/637
+[^skills-637]: masseater/skills #637. https://github.com/masseater/agent-plugins/pull/637
 
-[^skills-reads]: masseater/skills #641. https://github.com/masseater/skills/pull/641
+[^skills-reads]: masseater/skills #641. https://github.com/masseater/agent-plugins/pull/641
 
 [^ecosystems-391]: masseater/ecosystems #391. https://github.com/masseater/ecosystems/pull/391

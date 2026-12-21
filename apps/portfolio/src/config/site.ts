@@ -22,7 +22,7 @@ export const site = {
   telemetryService: portfolio.traces.service,
   robotsPath: "/robots.txt",
   securityTxtPath: "/.well-known/security.txt",
-  securityContact: "https://github.com/masseater/masseater.dev/security/advisories/new",
+  securityContact: "https://github.com/masseater/portfolio/security/advisories/new",
   sitemapFile: "sitemap.xml",
   externalPaths: ["/decision-bench/", ...externalPaths],
   xHandle: `@${portfolio.xUser}`,

@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@masseater.dev/tactics-base": "workspace:*",
     "@r_masseater/entry-markdown": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/og-card": "catalog:",
@@ -22,6 +21,7 @@
     "effect": "catalog:stack",
     "feed": "catalog:",
     "lucide": "catalog:",
+    "tactics-base": "workspace:*",
     "twgl.js": "catalog:"
   },
   "devDependencies": {

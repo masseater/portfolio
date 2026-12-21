@@ -17,4 +17,4 @@ Each article ends with a star and share links.
 `src/dance-stage/generated/track.json` and the `dance.mp4` and `history.jpg` in `public/seikin-techniques/` are made from the source video by [masseater/seikin-dance](github:masseater/seikin-dance). Run it, then copy the three files from its `out/` here.
 Tag each project with one of `site`, `package`, `plugin`, `app`, `mcp`, `template` or `skill` in `src/project/projects.ts`.
 
-The `deploy:bootstrap` job deploys this stack with the bootstrap token, because `accountResources` creates account API tokens and reads the permission group list, which the broker's production grant cannot. `deploy:production` only checks the deployed site and its traces.
+`deploy:production` deploys the `prod` stage with the broker's production grant and then checks the deployed site and its traces. The stack `masseater-dev-portfolio` took its Worker and D1 database over from the `masseater-dev` stack by name, so use `alchemy-state-ls` and `alchemy-state-rm` with `STATE_PATH` (and `STATE_CONFIG` for another config) to read or drop a resource from the state that still names it.

@@ -26,7 +26,7 @@ test("security.txt は報告先と 1 年以内の期限を返す", () =>
 
       expect(response.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
       expect(lines).toStrictEqual([
-        "Contact: https://github.com/masseater/masseater.dev/security/advisories/new",
+        "Contact: https://github.com/masseater/portfolio/security/advisories/new",
         expect.stringMatching(/^Expires: \d{4}-\d{2}-\d{2}T[\d:.]+Z$/u),
         "Preferred-Languages: ja, en",
         `Canonical: ${CANONICAL}`,

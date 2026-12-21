@@ -1,5 +1,5 @@
-import type { FacilityBrief, UnitBrief } from "@masseater.dev/tactics-base";
 import { Array as Arr, Option, pipe } from "effect";
+import type { FacilityBrief, UnitBrief } from "tactics-base";
 
 import { externalSectionUrl, sectionMeta, sectionPath, sections, site } from "#/config/index.ts";
 import type { Section } from "#/config/index.ts";

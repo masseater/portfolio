@@ -1,7 +1,7 @@
-import { mountBase } from "@masseater.dev/tactics-base";
-import type { BaseEvent, Brief } from "@masseater.dev/tactics-base";
 import { browserRuntime } from "@r_masseater/cloudflare-site/portfolio";
 import { DateTime, Effect } from "effect";
+import { mountBase } from "tactics-base";
+import type { BaseEvent, Brief } from "tactics-base";
 
 import { facilities, lead, units } from "./base.ts";
 

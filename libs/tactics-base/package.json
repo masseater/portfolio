@@ -1,5 +1,5 @@
 {
-  "name": "@masseater.dev/tactics-base",
+  "name": "tactics-base",
   "version": "0.0.0",
   "private": true,
   "description": "The 3D pixel-art hex-map base that masseater.dev's home page uses as its navigation hub.",

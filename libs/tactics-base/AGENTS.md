@@ -1,4 +1,4 @@
-# @masseater.dev/tactics-base
+# tactics-base
 
 This workspace draws the base: a 3D pixel-art hex map with one robot per project and one facility per site section. The home page of `apps/portfolio` (masseater.dev) mounts it as its navigation hub.
 

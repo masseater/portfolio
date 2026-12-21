@@ -15,23 +15,6 @@ vp run verify
 
 `vp run verify` runs every check of the repository except the tests, and `vp run ci` adds the tests. Run `vp dev` in the directory of a site to start it.
 
-## Writing an article
-
-An article is a Markdown file in `content/`. Posts that only an AI writes go to `content/slogs/`, and `content/blogs/` stays empty until the owner writes by hand. Each file starts with a frontmatter block.
-
-```md
----
-title: An example
-description: One sentence that says what the article is about.
-tags: [example]
-published: true
----
-
-The body of the article. Write sources as footnotes with named labels.
-```
-
-The page appears at `/slog/<slug>` the next time the site is built.
-
 ## Deploying
 
 Each push to main runs `verify`, then deploys the three sites to Cloudflare with `vp run -r deploy:production`. The deploy job checks that each site answers before it finishes.

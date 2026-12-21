@@ -39,7 +39,7 @@ catalog:
   "@r_masseater/entry-markdown": 0.1.0
   "@r_masseater/intent-book": 0.16.1
   "@r_masseater/msch": 0.195.6
-  "@r_masseater/node-repo": 0.17.1
+  "@r_masseater/node-repo": 0.17.2
   "@r_masseater/og-card": 0.1.0
   "@r_masseater/plover": 0.1.0
   "@r_masseater/quinvaro": 0.2.1
@@ -116,6 +116,8 @@ overrides:
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
+  minimatch@>=7.0.0 <=11.0.7: ^11.0.8 # exit: unused
+  zod@<4.6.6: ^4.6.6 # exit: unused
 allowBuilds:
   "@r_masseater/vite-plus-adopt": true
   esbuild: true

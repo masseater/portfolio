@@ -30,7 +30,7 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/setup@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
         with:
           cache: "true"
-          toolchain: native
+          toolchain: tools
       - uses: masseater/ecosystems/.github/shared-actions/verify@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
         timeout-minutes: 60
         with:

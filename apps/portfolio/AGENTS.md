@@ -16,4 +16,4 @@ Switch sections of blog, Slog and projects with a whole-page horizontal slide, n
 Each article ends with a star and share links.
 Tag each project with one of `site`, `package`, `plugin`, `app`, `mcp`, `template` or `skill` in `src/project/projects.ts`.
 
-`deploy:production` deploys the `prod` stage with the broker's production grant and then checks the deployed site and its traces. The stack `masseater-dev-portfolio` took its Worker and D1 database over from the `masseater-dev` stack by name, so use `alchemy-state-ls` and `alchemy-state-rm` with `STATE_PATH` (and `STATE_CONFIG` for another config) to read or drop a resource from the state that still names it.
+`deploy:production` deploys the `prod` stage with the broker's production grant and then checks the deployed site and its traces. The stack `masseater-dev-portfolio` took its Worker and D1 database over from the `masseater-dev` stack by name, so read or drop a resource from the state that still names it with `alchemy-state-ls` and `alchemy-state-rm` in the `task` workflow of [masseater/masseater.dev](github:masseater/masseater.dev), which reach the state of every stack of the account.

@@ -31,7 +31,7 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/setup@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
         with:
           cache: "true"
-          toolchain: native
+          toolchain: tools
       - uses: masseater/ecosystems/.github/shared-actions/verify@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
         timeout-minutes: 30
         with:
@@ -59,6 +59,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: git fetch --unshallow --filter=blob:none origin
       - uses: masseater/ecosystems/.github/shared-actions/credentials@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
         with:
           only: ""
@@ -67,21 +68,15 @@ jobs:
           cache: "true"
           toolchain: none
       - run: vp run -r deploy:production
-
-  release:
-    needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh workflow run release.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deploy-measurements
+          path: apps/*/report/
+          if-no-files-found: ignore
 
   finished:
-    needs: [verify, deploy, release]
+    needs: [verify, deploy]
     if: always()
     permissions:
       actions: read

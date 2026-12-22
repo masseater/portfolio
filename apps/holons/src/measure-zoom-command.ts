@@ -1,4 +1,3 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Console,
@@ -37,8 +36,11 @@ const writeReport = Effect.fn(function* writeReport(
   yield* fileSystem.writeFileString(path.join(reportDirectory, REPORT), json);
 });
 
-/** @hime5 holons.measure-zoom-command.command */
-const command = Command.make(
+/**
+ * @hime5 holons.measure-zoom-command.command
+ * @internal
+ */
+export const command = Command.make(
   "measure-zoom",
   {
     url: Argument.String("url").pipe(Argument.withDescription("The holons page to zoom")),
@@ -62,9 +64,5 @@ const command = Command.make(
         results,
       });
       yield* Console.log(tableOf(rows));
-    }),
+    }).pipe(Effect.scoped),
 );
-
-export const runMeasureZoom = (): void => {
-  Command.run(command, { version: "0.0.0" }).pipe(Effect.scoped, runMain("holons-measure-zoom"));
-};

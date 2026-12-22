@@ -1,5 +1,4 @@
 import { AtpAgent } from "@atproto/api";
-import { runMain } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Config,
@@ -11,6 +10,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import type { PlatformError } from "effect/PlatformError";
 
 import { movedDocumentPath } from "#/vite/index.ts";
@@ -189,10 +189,10 @@ const program = Effect.gen(function* moveDocuments() {
   );
 });
 
-export const runStandardSitePaths = (): void => {
-  program.pipe(
-    Effect.withSpan("standard-site.paths"),
-    Effect.scoped,
-    runMain("standard-site-paths"),
-  );
-};
+/**
+ * @hime5 portfolio.standard-site-paths-command.command
+ * @internal
+ */
+export const command = Command.make("standard-site-paths", {}, () =>
+  program.pipe(Effect.withSpan("standard-site.paths"), Effect.scoped),
+);

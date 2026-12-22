@@ -1,5 +1,4 @@
 import { entryDates } from "@r_masseater/entry-markdown/git-date";
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { withoutLeadingNewline } from "@r_masseater/quinvaro";
 import type { PlatformError } from "effect";
 import {
@@ -13,6 +12,7 @@ import {
   Struct,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import type { Yaml } from "mdast";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
@@ -119,6 +119,10 @@ const program = Effect.gen(function* stageBlogs() {
   yield* Effect.logInfo("standard-site.staged").pipe(Effect.annotateLogs({ count }));
 });
 
-export const runStandardSite = (): void => {
-  program.pipe(Effect.withSpan("standard-site.stage"), Effect.scoped, runMain("standard-site"));
-};
+/**
+ * @hime5 portfolio.standard-site-command.command
+ * @internal
+ */
+export const command = Command.make("standard-site", {}, () =>
+  program.pipe(Effect.withSpan("standard-site.stage"), Effect.scoped),
+);

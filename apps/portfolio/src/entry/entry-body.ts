@@ -5,10 +5,9 @@ import type { Html } from "effect/ui/html";
 
 import { Figure } from "./figure-view.ts";
 import { Speech } from "./speech.ts";
-import { YouTube } from "./you-tube.ts";
 
 /** @hime5 portfolio.entry-body.components */
-const components = { ...markdownViews, Figure, Speech, YouTube };
+const components = { ...markdownViews, Figure, Speech };
 
 /** @stability experimental */
 export const entryBody = <Msg>({

@@ -1,5 +1,4 @@
 import type { PageHead, Site, Visibility } from "@r_masseater/plover";
-import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import { Array as Arr, pipe } from "effect";
 
 import { AppRoute, site } from "#/config/index.ts";
@@ -33,14 +32,6 @@ export const notFoundHead = (): PageHead => ({
   title: messages.text("notFoundTitle"),
   description: messages.text("notFoundDescription"),
 });
-
-/**
- * @hime5 portfolio.site-options.csp
- * @stability experimental
- */
-export const CSP: PageSources = {
-  image: ["https://i.ytimg.com"],
-};
 
 /**
  * @hime5 portfolio.site-options.prerender

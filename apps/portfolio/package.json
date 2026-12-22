@@ -20,7 +20,6 @@
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "feed": "catalog:",
-    "lucide": "catalog:",
     "tactics-base": "workspace:*"
   },
   "devDependencies": {
@@ -67,6 +66,7 @@
     "happy-dom": "catalog:",
     "jose": "catalog:",
     "lightningcss": "catalog:",
+    "lucide": "catalog:",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "miniflare": "catalog:",

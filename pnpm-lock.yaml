@@ -657,9 +657,6 @@ importers:
       feed:
         specifier: 'catalog:'
         version: 6.0.0
-      lucide:
-        specifier: 'catalog:'
-        version: 1.94.0
       tactics-base:
         specifier: workspace:*
         version: link:../../libs/tactics-base
@@ -793,6 +790,9 @@ importers:
       lightningcss:
         specifier: 'catalog:'
         version: 1.33.0
+      lucide:
+        specifier: 'catalog:'
+        version: 1.94.0
       mdast-util-directive:
         specifier: 'catalog:'
         version: 3.2.1(supports-color@10.2.2)

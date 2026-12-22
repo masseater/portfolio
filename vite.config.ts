@@ -7,7 +7,6 @@ const built = await repositoryConfig({
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
     production: true,
-    entry: ["**/*.test.html"],
     framework: [
       {
         name: "effect-ui-site",

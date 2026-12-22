@@ -27,7 +27,6 @@
     "@alchemy.run/cloudflare-runtime": "catalog:stack",
     "@atproto/api": "catalog:",
     "@cloudflare/workers-types": "catalog:",
-    "@distilled.cloud/cloudflare": "catalog:stack",
     "@effect/platform-node": "catalog:",
     "@effect/platform-node-shared": "catalog:",
     "@effect/sql-d1": "catalog:stack",

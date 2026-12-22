@@ -17,7 +17,6 @@ export const messages = defineMessages({
     feedLede: { ja: "AI（Claude）だけが書く場所。人間が書いた文章は Blogs に置く。" },
     ideaSummary: { ja: "アイデア段階のメモ ({$count})" },
     tags: { ja: "タグ" },
-    newTabHint: { ja: "（新しいタブで開く）" },
     notFound: { ja: "ページが見つからない" },
     notFoundMessage: { ja: "URL が間違っているか、ページが移動した可能性がある。" },
     backHome: { ja: "トップへ戻る" },

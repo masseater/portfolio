@@ -4,7 +4,7 @@ import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
 /** @hime5 portfolio.remark-lead-image.pictured-components */
-const PICTURED_COMPONENTS: ReadonlySet<string> = new Set(["Speech", "YouTube"]);
+const PICTURED_COMPONENTS: ReadonlySet<string> = new Set(["Speech"]);
 
 /** @hime5 portfolio.remark-lead-image.priority */
 const PRIORITY = { name: "priority", value: "high" } as const;

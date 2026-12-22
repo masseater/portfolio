@@ -1,4 +1,4 @@
-import { BOLD, JAPANESE, LATIN } from "@r_masseater/og-card/render";
+import { boldWeight, japaneseFont, latinFont } from "@r_masseater/og-card/render";
 import { backdropPalette } from "@r_masseater/react-ui/backdrop-palette";
 import { loadDefaultJapaneseParser } from "budoux";
 import { Array as Arr, String as Str, pipe } from "effect";
@@ -50,11 +50,11 @@ const colors = {
 /** @hime5 portfolio.og-card.backdrop */
 const backdrop = pipe(
   [
-    `radial-gradient(circle at 12% 18%, ${backdropPalette.sky}, transparent 55%)`,
-    `radial-gradient(circle at 88% 12%, ${backdropPalette.pink}, transparent 50%)`,
-    `radial-gradient(circle at 50% 50%, ${backdropPalette.amber}, transparent 60%)`,
-    `radial-gradient(circle at 85% 90%, ${backdropPalette.indigo}, transparent 55%)`,
-    `radial-gradient(circle at 15% 85%, ${backdropPalette.mint}, transparent 55%)`,
+    `radial-gradient(circle at 12% 18%, ${backdropPalette().sky}, transparent 55%)`,
+    `radial-gradient(circle at 88% 12%, ${backdropPalette().pink}, transparent 50%)`,
+    `radial-gradient(circle at 50% 50%, ${backdropPalette().amber}, transparent 60%)`,
+    `radial-gradient(circle at 85% 90%, ${backdropPalette().indigo}, transparent 55%)`,
+    `radial-gradient(circle at 15% 85%, ${backdropPalette().mint}, transparent 55%)`,
   ],
   Arr.join(", "),
 );
@@ -73,10 +73,10 @@ const stage = (backgroundImage: string, child: ReactNode): ReactNode =>
         display: "flex",
         width: "100%",
         height: "100%",
-        backgroundColor: backdropPalette.base,
+        backgroundColor: backdropPalette().base,
         backgroundImage,
         color: colors.foreground,
-        fontFamily: `${LATIN}, ${JAPANESE}`,
+        fontFamily: `${latinFont()}, ${japaneseFont()}`,
       },
     },
     child,
@@ -89,7 +89,7 @@ const tracked = (text: string, fontSize: number): ReactNode =>
       style: {
         display: "flex",
         fontSize,
-        fontWeight: BOLD,
+        fontWeight: boldWeight(),
         letterSpacing: "0.2em",
         color: colors.muted,
         textTransform: "uppercase",
@@ -127,7 +127,7 @@ const phraseLines = (title: string): ReactNode => {
         maxHeight: fontSize * TITLE_LINE_HEIGHT * TITLE_LINES,
         overflow: "hidden",
         fontSize,
-        fontWeight: BOLD,
+        fontWeight: boldWeight(),
         lineHeight: TITLE_LINE_HEIGHT,
       },
     },
@@ -149,7 +149,7 @@ const byline = (avatar: string): ReactNode =>
     avatarImage(avatar, sizes.avatar),
     createElement(
       "div",
-      { style: { display: "flex", fontSize: sizes.author, fontWeight: BOLD } },
+      { style: { display: "flex", fontSize: sizes.author, fontWeight: boldWeight() } },
       site.name,
     ),
     createElement(
@@ -217,7 +217,7 @@ const siteName = createElement(
     style: {
       display: "flex",
       fontSize: sizes.siteName,
-      fontWeight: BOLD,
+      fontWeight: boldWeight(),
       letterSpacing: "-0.02em",
     },
   },

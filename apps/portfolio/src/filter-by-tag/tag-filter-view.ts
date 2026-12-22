@@ -1,11 +1,12 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Badge, GutterSide, Link, Rail, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { TagCount } from "#/filter-by-tag/tag-filter.ts";
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portfolio.tag-filter.all-key */
 const ALL_KEY = "";
@@ -22,7 +23,7 @@ const TagLink = <Msg>({
   label: LocalizedText;
   href: string;
   key: string;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const current = Option.getOrUndefined(Option.liftPredicate("page" as const, () => active));
   return html.li.key(key).children(
     Badge(Link(html, { href, quiet: true }), { outline: true })
@@ -42,7 +43,7 @@ export const TagFilter = <Msg>({
   activeTag: Option.Option<string>;
   counts: readonly TagCount[];
   hrefOf: (tag: Option.Option<string>) => string;
-}>): HtmlElement<Msg, "nav"> => {
+}>): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const all = TagLink({
     html,
     active: Option.isNone(activeTag),

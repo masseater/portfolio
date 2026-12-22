@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Cluster, Heading, Link, Page, Surface, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -16,9 +15,8 @@ export const FeedEntryPage = <Msg>({
   html,
   entry,
   star,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry; star: View.Content<Msg> }>): HtmlElement<
-  Msg,
-  "article"
+}: Readonly<{ html: Html.H<Msg>; entry: Entry; star: View.Content<Msg> }>): ReturnType<
+  Html.H<Msg>["article"]["attr"]
 > => {
   const { title } = categoryMeta[entry.category];
   const bar = Cluster(Surface(html.div, { padding: "sm" }), { justify: "between", gap: "md" });

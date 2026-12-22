@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Badge, Cluster } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,7 +9,9 @@ import { messages } from "#/messages.ts";
 export const TagList = <Msg>({
   html,
   tags,
-}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
+> =>
   Cluster(html.ul, { gap: "xs" })
     .attr("aria-label", messages.text("tags"))
     .children(

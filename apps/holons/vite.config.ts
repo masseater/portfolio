@@ -26,7 +26,7 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": {
         command: [
           deployCheckedBy({

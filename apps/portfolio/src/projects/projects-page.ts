@@ -1,6 +1,5 @@
 import { plain, verbatim } from "@r_masseater/plover";
 import { Cluster, Gutter, Heading, Link, List, Split, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -18,7 +17,9 @@ const hrefOf = (tag: Option.Option<string>): string =>
 const ProjectMeta = <Msg>({
   html,
   project,
-}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => {
   const blogs = pipe(
     project.blogs,
     Arr.map((blog) =>
@@ -43,7 +44,9 @@ const ProjectMeta = <Msg>({
 const ProjectItem = <Msg>({
   html,
   project,
-}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): ReturnType<
+  Html.H<Msg>["li"]["attr"]
+> => {
   const link = Link(html, { href: project.href, quiet: true });
   const description = Text(html.p, { size: "sm", quiet: true }).children(
     verbatim(project.description),
@@ -57,7 +60,9 @@ const ProjectItem = <Msg>({
 const projectsView = <Msg>({
   html,
   tag,
-}: Readonly<{ html: Html.H<Msg>; tag: Option.Option<string> }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; tag: Option.Option<string> }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => {
   const items = pipe(
     withTag(tag)(listedProjects),
     Arr.map((project) => ProjectItem({ html, project })),

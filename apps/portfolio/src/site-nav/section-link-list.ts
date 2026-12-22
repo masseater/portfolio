@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Cluster, CurrentMark, Link, Morph, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -19,7 +18,7 @@ const SectionLink = <Msg>({
   html: Html.H<Msg>;
   section: Section;
   current: Option.Option<Section>;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const external = externalSectionUrl(section);
   const active = Option.isNone(external) && Option.contains(current, section);
   const href = Option.getOrElse(external, () => sectionPath(section));
@@ -43,7 +42,9 @@ const SectionLink = <Msg>({
 export const SectionLinkList = <Msg>({
   html,
   current,
-}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "nav"> => {
+}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): ReturnType<
+  Html.H<Msg>["nav"]["attr"]
+> => {
   const links = pipe(
     sections,
     Arr.map((section) => SectionLink({ html, section, current })),

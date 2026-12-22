@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Cluster, Link, List, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -16,7 +15,7 @@ const DESCRIPTION_LINES = 1;
 const EntryFeedRow = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const title = Text(html.span, { size: "lg", display: true }).children(verbatim(entry.title));
   const description = Text(html.span, {
     size: "sm",

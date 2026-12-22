@@ -1,5 +1,5 @@
 import { page, verbatim } from "@r_masseater/plover";
-import type { PageMap } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 import { Option } from "effect";
 
 import { CollectionPage } from "#/collection/index.ts";
@@ -13,7 +13,10 @@ import { notFoundHead } from "./site-options.ts";
  * @hime5 portfolio.entry-pages.entry-pages
  * @stability experimental
  */
-export const entryPages: Pick<PageMap<typeof AppRoute>, "Collection" | "Entry"> = {
+export const entryPages: Pick<
+  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  "Collection" | "Entry"
+> = {
   Collection: page(CollectionPage, {
     props: ({ params, search }) => ({
       category: Option.getOrThrow(categoryOf(params.category)),

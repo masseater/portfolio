@@ -1,11 +1,16 @@
 import { drawChildren } from "@r_masseater/entry-markdown/effect-ui";
-import type { Child, Component } from "@r_masseater/entry-markdown/effect-ui";
 import { verbatim } from "@r_masseater/plover";
-import { Cluster, Image, Stack, Surface, Text, Tone } from "@r_masseater/plover/ui";
-import type { ImagePriority, RegisteredTone } from "@r_masseater/plover/ui";
+import { Cluster, Image, Stack, Surface, Text, tones } from "@r_masseater/plover/ui";
+import type { Mark } from "@r_masseater/plover/ui";
 
 import { speakers } from "#/entry/speaker.ts";
 import type { Side, Speaker } from "#/entry/speaker.ts";
+
+import type { Child, Component } from "./markdown.ts";
+
+type ImagePriority = NonNullable<Parameters<typeof Image>[1]["priority"]>;
+
+type RegisteredTone = Parameters<typeof Mark>[1]["tone"];
 
 /**
  * @hime5 portfolio.entry.speech.speech-props
@@ -20,7 +25,7 @@ export type SpeechProps = Readonly<{
 /** @hime5 portfolio.speech.avatar-size */
 const AVATAR_SIZE = 40;
 
-const BUBBLE_TONE = { start: Tone.card, end: Tone.muted } as const satisfies Record<
+const BUBBLE_TONE = { start: tones().card, end: tones().muted } as const satisfies Record<
   Side,
   RegisteredTone
 >;

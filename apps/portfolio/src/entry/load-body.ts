@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Effect, Option, Schema } from "effect";
 
 import { findLoadedBody, preloadBody } from "#/entry/body.ts";
@@ -6,8 +6,8 @@ import type { Location } from "#/entry/body.ts";
 import { CategorySchema } from "#/entry/category.ts";
 
 /** @stability experimental */
-export class LoadBody extends Query.Service<LoadBody>()({
-  access: Access.public,
+export class LoadBody extends queryService<LoadBody>()({
+  access: publicAccess(),
   args: { category: CategorySchema, slug: Schema.String },
   success: Schema.Boolean,
   staleTime: "Infinity",

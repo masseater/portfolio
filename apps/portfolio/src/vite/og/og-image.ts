@@ -130,7 +130,7 @@ const renderCards = (source: Source): Effect.Effect<readonly Png[]> =>
     {
       cards: cardsOf(source),
       avatar: avatarOf(source),
-      fonts: loadFonts({ files: sansFontFiles, readFile: source.readFile }),
+      fonts: loadFonts({ files: sansFontFiles(), readFile: source.readFile }),
     },
     { concurrency: 1 },
   ).pipe(

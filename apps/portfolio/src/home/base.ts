@@ -1,9 +1,11 @@
 import { Array as Arr, Option, pipe } from "effect";
-import type { FacilityBrief, UnitBrief } from "tactics-base";
+import type { mountBase } from "tactics-base";
 
 import { externalSectionUrl, sectionMeta, sectionPath, sections, site } from "#/config/index.ts";
 import type { Section } from "#/config/index.ts";
 import { projects } from "#/project/index.ts";
+
+type Brief = Parameters<ReturnType<typeof mountBase>>[0];
 
 /** @hime5 portfolio.home.base.facilities */
 const FACILITIES = {
@@ -13,7 +15,7 @@ const FACILITIES = {
   nikogori: "paint",
   "ai-produced": "stage",
   blogs: "site",
-} as const satisfies Record<Section, FacilityBrief["kind"]>;
+} as const satisfies Record<Section, Brief["facilities"][number]["kind"]>;
 
 const hrefOf = (section: Section): string =>
   Option.getOrElse(externalSectionUrl(section), () => sectionPath(section));
@@ -28,7 +30,7 @@ export const lead = { name: site.name, description: site.description } as const;
  * @hime5 portfolio.home.base.facility-briefs
  * @stability experimental
  */
-export const facilities: readonly FacilityBrief[] = pipe(
+export const facilities: Brief["facilities"] = pipe(
   sections,
   Arr.map((section) => ({
     kind: FACILITIES[section],
@@ -42,7 +44,7 @@ export const facilities: readonly FacilityBrief[] = pipe(
  * @hime5 portfolio.home.base.units
  * @stability experimental
  */
-export const units: readonly UnitBrief[] = pipe(
+export const units: Brief["units"] = pipe(
   projects,
   Arr.map(({ name, tags, description, href }) => ({
     name,

@@ -1,5 +1,4 @@
 import { Cluster, Morph, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -22,7 +21,7 @@ const STATUS_LABEL = {
 export const EntryMeta = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const date = pipe(
     Option.liftPredicate(entry.date, Str.isNonEmpty),
     Option.map((value) => html.time.attr("datetime", value).children(value)),

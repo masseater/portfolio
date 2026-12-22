@@ -1,6 +1,5 @@
 import { formatNumber } from "@r_masseater/plover";
 import { Cluster, Text, VisuallyHidden } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -13,7 +12,9 @@ const STAR = "☆";
 export const EntryStars = <Msg>({
   html,
   count,
-}: Readonly<{ html: Html.H<Msg>; count: Option.Option<number> }>): HtmlElement<Msg, "span"> =>
+}: Readonly<{ html: Html.H<Msg>; count: Option.Option<number> }>): ReturnType<
+  Html.H<Msg>["span"]["attr"]
+> =>
   pipe(
     count,
     Option.match({

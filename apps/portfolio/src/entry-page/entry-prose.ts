@@ -1,5 +1,4 @@
 import { Prose } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,7 +9,7 @@ import type { Entry } from "#/entry/index.ts";
 export const EntryProse = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Prose(html.div)
     .attr("translate", "no")
     .children(

@@ -1,5 +1,4 @@
 import { mapTree } from "@r_masseater/entry-markdown/remark-tree";
-import type { Transform } from "@r_masseater/entry-markdown/remark-tree";
 import type { Predicate } from "effect";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { PhrasingContent, Root, RootContent, Text } from "mdast";
@@ -22,7 +21,7 @@ const isInline: Predicate.Refinement<RootContent, LeafDirective | TextDirective>
 
 const isText: Predicate.Refinement<PhrasingContent, Text> = (node) => node.type === "text";
 
-const restored: Transform<LeafDirective | TextDirective, Text> = (node) => ({
+const restored = (node: LeafDirective | TextDirective): Text => ({
   type: "text",
   value: pipe(
     node.children,
@@ -33,7 +32,7 @@ const restored: Transform<LeafDirective | TextDirective, Text> = (node) => ({
   ),
 });
 
-const speechOf: Transform<ContainerDirective, Option.Option<MdxJsxFlowElement>> = (node) =>
+const speechOf = (node: ContainerDirective): Option.Option<MdxJsxFlowElement> =>
   pipe(
     decodeSpeaker(node.name),
     Option.map((speaker) => ({
@@ -44,7 +43,7 @@ const speechOf: Transform<ContainerDirective, Option.Option<MdxJsxFlowElement>> 
     })),
   );
 
-const converted: Transform<RootContent, RootContent> = (node) =>
+const converted = (node: RootContent): RootContent =>
   pipe(
     Option.liftPredicate(node, isContainer),
     Option.flatMap(speechOf),

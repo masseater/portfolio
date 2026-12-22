@@ -27,14 +27,6 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "alchemy-state-ls": {
-        command: `alchemy state ls --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input --recursive "$STATE_PATH"`,
-        cache: false,
-      },
-      "alchemy-state-rm": {
-        command: `alchemy state rm --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"`,
-        cache: false,
-      },
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [

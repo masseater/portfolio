@@ -153,7 +153,7 @@ export const projects: readonly Project[] = [
     name: "cc-jev-teacher",
     tags: ["plugin"],
     description: "Claude Code が仕事を終える前に「終わった」と報告するのを止めるプラグイン",
-    href: `${GITHUB}/cc-jev-teacher`,
+    href: `${GITHUB}/agent-plugins/tree/main/plugins/cc-jev-teacher`,
     links: [],
     blogs: [],
   },

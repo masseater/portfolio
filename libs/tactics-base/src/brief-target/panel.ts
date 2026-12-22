@@ -166,7 +166,12 @@ const fillActs = (acts: Acts, card: Card): void => {
   }
 };
 
-const announcementOf = (card: Card): string => `${card.name}（${card.label}） ${card.description}`;
+const announcementOf = (card: Option.Option<Card>): string =>
+  pipe(
+    card,
+    Option.map(({ name, label, description }) => `${name}（${label}） ${description}`),
+    Option.getOrElse(() => EMPTY),
+  );
 
 const placeBand = (info: Info, acts: Acts, placement: Placement): void => {
   if (placement.status === "band") {
@@ -206,11 +211,7 @@ export const createPanel = (host: HTMLElement): Panel => {
       };
     },
     show: (card): void => {
-      live.textContent = pipe(
-        card,
-        Option.map(announcementOf),
-        Option.getOrElse(() => EMPTY),
-      );
+      live.textContent = announcementOf(card);
       for (const shown of Option.toArray(card)) {
         fillInfo(info, shown);
         fillActs(acts, shown);

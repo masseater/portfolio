@@ -1,7 +1,6 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runStandardSite } = await import("#/standard-site-command.ts");
-
-runStandardSite();
+start(manifest, import("#/standard-site-command.ts"));

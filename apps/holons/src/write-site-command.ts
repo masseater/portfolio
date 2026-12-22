@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, FileSystem, Path } from "effect";
+import { Command } from "effect/cli";
 
 import { ASSETS_DIR, OUTDIR, SITE_DIR } from "#/config/index.ts";
 import { pageHeaders } from "#/write-site/index.ts";
@@ -22,6 +22,8 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.writeFileString(path.join(OUTDIR, HEADERS_FILE), headers);
 });
 
-export const runWriteSite = (): void => {
-  program.pipe(Effect.scoped, runMain("holons-write-site"));
-};
+/**
+ * @hime5 holons.write-site-command.command
+ * @internal
+ */
+export const command = Command.make("write-site", {}, () => program.pipe(Effect.scoped));

@@ -1,5 +1,5 @@
 import { Database as D1Database } from "@alchemy.run/cloudflare/D1";
-import { JAPAN_DATABASE_HINT } from "@r_masseater/cloudflare-site/japan";
+import { japanDatabaseHint } from "@r_masseater/cloudflare-site/japan";
 import { japanDatabase } from "@r_masseater/cloudflare-site/japan-database";
 import { RemovalPolicy, makeRandom } from "alchemy";
 import { Random } from "alchemy/Random";
@@ -21,7 +21,7 @@ export const stars = Effect.fn(function* stars(production: boolean) {
   if (production) {
     return yield* D1Database("StarsJapan", {
       name: LIVE_DATABASE_NAME,
-      primaryLocationHint: JAPAN_DATABASE_HINT,
+      primaryLocationHint: japanDatabaseHint(),
       migrations: "./drizzle",
     }).pipe(RemovalPolicy.protect());
   }

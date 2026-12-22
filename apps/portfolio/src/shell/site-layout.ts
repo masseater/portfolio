@@ -1,5 +1,4 @@
 import { Stage, Main } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Option } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -20,7 +19,7 @@ export const SiteLayout = <Msg>({
   page: string;
   current: Option.Option<Section>;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stage(html, {
     children: [
       SiteHeader({ html, current }),

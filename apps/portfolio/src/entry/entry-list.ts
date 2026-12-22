@@ -1,5 +1,4 @@
 import { Cluster, Grid, Link, Morph, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -41,7 +40,7 @@ const EntryListItem = <Msg>({
   html: Html.H<Msg>;
   entry: Entry;
   stars: Option.Option<number>;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const title = Morph(
     Text(html.span, { size: "xl", display: true }),
     entryTitleTransition(entry),

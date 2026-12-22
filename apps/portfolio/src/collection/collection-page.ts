@@ -8,9 +8,8 @@ import {
   Stack,
   Surface,
   Text,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -46,10 +45,10 @@ const FeedView = <Msg>({
   html: Html.H<Msg>;
   category: Category;
   entries: readonly Entry[];
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const title = verbatim(categoryMeta[category].title);
   const lede = messages.text("feedLede");
-  const note = Surface(html.p, { tone: Tone.muted, padding: "sm" });
+  const note = Surface(html.p, { tone: tones().muted, padding: "sm" });
   return Page(html.div, { width: "sm", gap: "xl" }).children(
     Stack(html.header, { gap: "md" }).children(
       Heading(html, { level: 1, size: "xl" }).children(title),
@@ -67,7 +66,7 @@ const IdeaList = <Msg>({
   html: Html.H<Msg>;
   ideas: readonly Entry[];
   starCounts: StarCounts;
-}>): HtmlElement<Msg, "details"> | null =>
+}>): ReturnType<Html.H<Msg>["details"]["attr"]> | null =>
   pipe(
     Option.liftPredicate(ideas, Arr.isReadonlyArrayNonEmpty),
     Option.map((items) =>
@@ -91,7 +90,7 @@ const CardsView = <Msg>({
   entries: readonly Entry[];
   activeTag: Option.Option<string>;
   starCounts: StarCounts;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const counts = tagCounts(entries);
   const shown = withTag(activeTag)(entries);
   const ideas = pipe(

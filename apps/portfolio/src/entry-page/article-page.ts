@@ -8,7 +8,6 @@ import {
   Stack,
   TitleBar,
 } from "@r_masseater/plover/ui";
-import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -18,7 +17,10 @@ import type { Entry } from "#/entry/index.ts";
 
 import { EntryProse } from "./entry-prose.ts";
 
-const tocView = <Msg>(html: Html.H<Msg>, entry: Entry): HtmlElement<Msg, "nav"> | null =>
+const tocView = <Msg>(
+  html: Html.H<Msg>,
+  entry: Entry,
+): ReturnType<Html.H<Msg>["nav"]["attr"]> | null =>
   pipe(
     findLoadedBody(entry),
     Option.flatMap((body) => EntryToc({ html, headings: tocOf(body) })),
@@ -30,14 +32,17 @@ export const ArticlePage = <Msg>({
   html,
   entry,
   star,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry; star: View.Content<Msg> }>): HtmlElement<
-  Msg,
-  "article"
+}: Readonly<{ html: Html.H<Msg>; entry: Entry; star: View.Content<Msg> }>): ReturnType<
+  Html.H<Msg>["article"]["attr"]
 > => {
-  const heading = ReadingTitle<HeadingElement<Msg>>(Heading(html, { level: 1, size: "xl" }));
-  const title = Morph<HeadingElement<Msg>>(heading, entryTitleTransition(entry), "text").children(
-    verbatim(entry.title),
-  );
+  const heading = ReadingTitle<
+    ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]>
+  >(Heading(html, { level: 1, size: "xl" }));
+  const title = Morph<ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]>>(
+    heading,
+    entryTitleTransition(entry),
+    "text",
+  ).children(verbatim(entry.title));
   const header = Stack(html.header, { gap: "lg" }).children(title, EntryMeta({ html, entry }));
   return Reading(html.article).children(
     TitleBar(html.div).children(verbatim(entry.title)),

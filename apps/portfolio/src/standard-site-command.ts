@@ -1,5 +1,4 @@
 import { entryDates } from "@r_masseater/entry-markdown/git-date";
-import type { Dates } from "@r_masseater/entry-markdown/git-date";
 import { runMain } from "@r_masseater/node-repo/node-main";
 import { withoutLeadingNewline } from "@r_masseater/quinvaro";
 import type { PlatformError } from "effect";
@@ -67,6 +66,8 @@ const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmat
 type Blog = typeof BlogFrontmatter.Type;
 
 const isPublic = ({ published, stage }: Blog): boolean => published && stage !== "idea";
+
+type Dates = Effect.Success<ReturnType<typeof entryDates>>;
 
 const render = (frontmatter: Blog, { date, updated }: Dates, body: string): string =>
   `---\n${stringify(

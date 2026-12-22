@@ -1,7 +1,9 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { messages } from "#/messages.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 portfolio.star-songs.star-state.stars-schema

@@ -1,9 +1,15 @@
-import type { PageHead, Site, Visibility } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { AppRoute, site } from "#/config/index.ts";
 import { categories, entries } from "#/entry/index.ts";
 import { messages } from "#/messages.ts";
+
+type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
+
+type Site = Parameters<typeof pages>[1]["site"];
+
+type Visibility = Parameters<typeof pages>[1]["visibility"];
 
 /** @stability experimental */
 export { theme } from "./theme.ts";

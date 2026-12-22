@@ -5,10 +5,13 @@ import {
   deployCheckedBy,
   servesPage,
 } from "@r_masseater/cloudflare-site/run-tasks";
-import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { lockedCache } from "@r_masseater/msch/locked-inputs";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/vite/index.ts";
+
+/** @hime5 portfolio.vite.config.home-url */
+const HOME_URL = `${portfolio().url}/`;
 
 /** @hime5 portfolio.vite.config.og-title */
 const OG_TITLE = 'property="og:title"';
@@ -26,19 +29,19 @@ export default defineConfig({
   },
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [
-          servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
+          servesPage({ url: HOME_URL, marker: OG_TITLE }),
           'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
         ],
       }),
       build: {
         command: "vp build",
-        cache: LOCKED,
+        cache: lockedCache(),
       },
-      ...d1Tasks,
+      ...d1Tasks(),
       "standard-site": {
         command: "node bin/standard-site.ts && node bin/standard-site-paths.ts && sequoia publish",
         cache: false,

@@ -7,10 +7,10 @@ export const BASE_DIR = "nikogori";
 export const BASE_PATH = `/${BASE_DIR}`;
 
 /** @hime5 nikogori.site.site-url */
-export const SITE_URL = `${portfolio.url}${BASE_PATH}`;
+export const SITE_URL = `${portfolio().url}${BASE_PATH}`;
 
 /** @hime5 nikogori.site.display-host */
-export const DISPLAY_HOST = `${new URL(portfolio.url).host}${BASE_PATH}`;
+export const DISPLAY_HOST = `${new URL(portfolio().url).host}${BASE_PATH}`;
 
 /** @hime5 nikogori.site.assets-dir */
 export const ASSETS_DIR = `${BASE_DIR}/assets`;

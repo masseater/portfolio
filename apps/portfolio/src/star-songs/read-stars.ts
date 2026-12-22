@@ -1,4 +1,4 @@
-import { Access, Query, withHttpClient } from "@r_masseater/plover";
+import { publicAccess, queryService, withHttpClient } from "@r_masseater/plover";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
 
@@ -17,8 +17,8 @@ const readStars = (
   );
 
 /** @stability experimental */
-export class ReadStars extends Query.Service<ReadStars>()({
-  access: Access.public,
+export class ReadStars extends queryService<ReadStars>()({
+  access: publicAccess(),
   args: StarTargetFields,
   success: StarsSchema,
   error: StarsUnavailable,

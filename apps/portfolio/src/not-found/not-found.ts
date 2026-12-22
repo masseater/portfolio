@@ -1,12 +1,11 @@
 import { Heading, Link, Page, Surface, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
 import { Arrow } from "#/ui/index.ts";
 
 /** @stability experimental */
-export const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+export const NotFound = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const heading = Heading(html, { level: 1, size: "xl" }).children(messages.text("notFound"));
   const message = Text(html.p, { quiet: true }).children(messages.text("notFoundMessage"));
   const home = Link(html, { href: "/", quiet: true }).children(

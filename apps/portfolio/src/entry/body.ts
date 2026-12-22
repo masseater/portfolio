@@ -1,9 +1,9 @@
 import { bodyStore } from "@r_masseater/entry-markdown/body-store";
-import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
 import type { Effect, Option } from "effect";
 
 import { contentPath } from "./content.ts";
 import type { Entry } from "./entry.ts";
+import type { MarkdownModule } from "./markdown.ts";
 
 /** @stability experimental */
 export type Location = Readonly<Pick<Entry, "category" | "slug">>;

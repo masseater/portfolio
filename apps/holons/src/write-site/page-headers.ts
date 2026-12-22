@@ -1,7 +1,4 @@
-import {
-  SECURITY_HEADERS_CREDENTIALLESS,
-  contentSecurityPolicy,
-} from "@r_masseater/workers-otel/security-headers";
+import { contentSecurityPolicy, securityHeaders } from "@r_masseater/workers-otel/security-headers";
 import {
   headerLines,
   inlineScriptHashes,
@@ -23,7 +20,7 @@ export const pageHeaders = Effect.fn(function* pageHeaders(html: string) {
   return pipe(
     [
       `${BASE_PATH}/*`,
-      ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+      ...headerLines(securityHeaders({ credentialless: true })),
       `  Content-Security-Policy: ${policy}`,
       "",
     ],

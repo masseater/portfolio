@@ -1,4 +1,4 @@
-import type { D1Drizzle } from "@r_masseater/plover/d1";
+import type { d1Outbox } from "@r_masseater/plover/d1";
 import { and, count, eq } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
@@ -7,6 +7,8 @@ import { Array as Arr, Context, Effect, Number as Num, Record, pipe } from "effe
 import type { Entry } from "#/entry/index.ts";
 import type { CountsState, StarState } from "#/star-songs/star-state.ts";
 import { star } from "#/star-songs/star.table.ts";
+
+type D1Drizzle = Parameters<typeof d1Outbox>[0];
 
 export type Target = Readonly<Pick<Entry, "category" | "slug">>;
 

@@ -1,5 +1,4 @@
 import { TopBar } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,5 +9,6 @@ import { SectionLinkList, SiteLogo } from "#/site-nav/index.ts";
 export const SiteHeader = <Msg>({
   html,
   current,
-}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "header"> =>
-  TopBar(html.header).children(SiteLogo(html), SectionLinkList({ html, current }));
+}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): ReturnType<
+  Html.H<Msg>["header"]["attr"]
+> => TopBar(html.header).children(SiteLogo(html), SectionLinkList({ html, current }));

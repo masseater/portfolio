@@ -1,11 +1,12 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Frontmatter as ArticleFrontmatter } from "@r_masseater/sloppedia/schema";
+import { frontmatterSchema } from "@r_masseater/sloppedia/schema";
 import { Effect, Schema } from "effect";
 
 import { sectionPath } from "#/config/index.ts";
 
 import type { Category } from "./category.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portfolio.entry.entry.stage-schema */
 export const StageSchema = Schema.Enum({ article: "article", idea: "idea" } as const);
@@ -18,7 +19,7 @@ const Stage = StageSchema.pipe(
  * @hime5 portfolio.entry.entry.frontmatter
  * @stability experimental
  */
-export const Frontmatter = Schema.Struct({ ...ArticleFrontmatter.fields, stage: Stage });
+export const Frontmatter = Schema.Struct({ ...frontmatterSchema().fields, stage: Stage });
 
 /**
  * @hime5 portfolio.entry.entry

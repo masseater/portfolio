@@ -8,11 +8,10 @@ import {
   DiagramEdges,
   DiagramGroup,
   DiagramNode,
-  DiagramStates,
+  diagramStates,
   Stack,
   Text,
 } from "@r_masseater/plover/ui";
-import type { DiagramState, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Mount, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -32,6 +31,8 @@ import { FLOW_HEIGHT, STAGE_WIDTH } from "./cascade-frame.ts";
 import { edgeShapes, serviceBoxes, stageBoxes } from "./cascade-layout.ts";
 import type { EdgeShape, ServiceBox, StageBox, Status } from "./cascade-layout.ts";
 
+type DiagramState = Parameters<typeof DiagramEdge>[1]["state"];
+
 /** @hime5 portfolio.cascade-figure.arrow */
 const ARROW = "cascade-arrow";
 
@@ -48,8 +49,8 @@ const ARROW_TIP = "4";
 const GRID_CELL = 24;
 
 const DIAGRAM_STATE = {
-  running: DiagramStates.ok,
-  stopped: DiagramStates.failed,
+  running: diagramStates().ok,
+  stopped: diagramStates().failed,
 } as const satisfies Record<Status, DiagramState>;
 
 /** @hime5 portfolio.cascade-figure.marker-end */
@@ -87,7 +88,7 @@ const PlayOnView = Mount.make("PlayOnView", {}, (node: HTMLElement) =>
 const StageView = <Msg>({
   html,
   stage,
-}: Readonly<{ html: Html.H<Msg>; stage: StageBox }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; stage: StageBox }>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   DiagramGroup(html.div.key(stage.id), stage.box).children(verbatim(stage.label));
 
 const ServiceView = <Msg>({
@@ -100,7 +101,7 @@ const ServiceView = <Msg>({
   service: ServiceBox;
   round: number;
   onClick: (id: string) => Msg;
-}>): HtmlElement<Msg, "button"> => {
+}>): ReturnType<Html.H<Msg>["button"]["attr"]> => {
   const label = html.span.children(
     html.span.children(verbatim(service.node.label)),
     Text(html.span, { quiet: true }).children(verbatim(service.node.detail)),

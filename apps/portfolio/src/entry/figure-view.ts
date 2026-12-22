@@ -1,10 +1,10 @@
-import type { Component } from "@r_masseater/entry-markdown/effect-ui";
 import { Stack, Text } from "@r_masseater/plover/ui";
 import { Match, Option, String as Str, pipe } from "effect";
 
 import type { FigureName } from "#/entry/figure.ts";
 
 import { CascadeFailure } from "./cascade-figure.ts";
+import type { Component } from "./markdown.ts";
 
 /**
  * @hime5 portfolio.entry.figure-view.figure-props

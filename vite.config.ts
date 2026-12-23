@@ -1,10 +1,7 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
-import { defineConfig } from "vite-plus";
+import { defineConfig } from "@r_masseater/msch";
 
-/** @hime5 portfolio-repository.vite-config.built */
-const built = await repositoryConfig({
-  root: import.meta.dirname,
-  usage: { endpoint: "https://telemetry.masseater.dev" },
+export default defineConfig({
+  msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
   fallow: {
     production: true,
     framework: [
@@ -14,31 +11,15 @@ const built = await repositoryConfig({
         entryPointRole: "runtime",
         entryPoints: ["src/entry.{server,client}.ts"],
       },
-      {
-        name: "plover",
-        enablers: ["@r_masseater/plover"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/**/*.server.ts"],
-        alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
-      },
     ],
     rules: {
       "coverage-gaps": "off",
     },
-    typeAware: {
-      apiEntryPoints: ["vite.config.ts"],
-    },
   },
   textlint: {
-    properNouns: ["個人情報保護法", "国立情報学研究所", "Beat This!"],
+    filters: { allowlist: { allow: ["個人情報保護法", "国立情報学研究所", "Beat This!"] } },
   },
-  run: {
-    remoteCache: "https://task-cache.masseater.dev/projects/portfolio",
-  },
-});
-
-export default defineConfig({
-  ...built,
+  run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
   skills: {
     "artouc/stop-describe-ui": {
       commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",

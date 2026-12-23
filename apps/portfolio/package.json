@@ -46,7 +46,6 @@
     "alchemy": "catalog:stack",
     "budoux": "catalog:",
     "drizzle-kit": "catalog:stack",
-    "happy-dom": "catalog:",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "miniflare": "catalog:",

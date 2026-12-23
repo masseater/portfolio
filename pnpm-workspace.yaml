@@ -13,9 +13,9 @@ catalogMode: prefer
 catalog:
   "@atproto/api": 0.34.2
   "@cloudflare/workers-types": 5.20261217.1
-  "@effect/platform-node": 4.2.1
-  "@effect/platform-node-shared": 4.2.1
-  "@effect/vitest": 4.2.1
+  "@effect/platform-node": 4.2.2
+  "@effect/platform-node-shared": 4.2.2
+  "@effect/vitest": 4.2.2
   "@fontsource/biz-udpgothic": 5.3.1
   "@fontsource/dotgothic16": 5.3.2
   "@mdx-js/rollup": 3.1.1
@@ -71,12 +71,12 @@ catalogs:
   stack:
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
-    "@effect/sql-d1": 4.2.1
+    "@effect/sql-d1": 4.2.2
     "@effect/tsgo": 0.79.0
     alchemy: 2.0.0-beta.88
     drizzle-kit: 1.0.0-rc.6
     drizzle-orm: 1.0.0-rc.6
-    effect: 4.2.1
+    effect: 4.2.2
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
     tsrs: 7.1.0
@@ -134,7 +134,7 @@ audit:
 patchedDependencies:
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
-  "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
+  "effect@^4.2.2": patches/effect.patch # exit: npm:effect@>=4.3.0
   "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:

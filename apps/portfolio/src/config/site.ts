@@ -18,8 +18,6 @@ export const site = {
   ogImage: { path: "/og.png", width: 1200, height: 630, type: "image/png" },
   feedPath: "/feed.xml",
   starsApiPath: "/api/stars",
-  tracesPath: portfolio().traces.path,
-  telemetryService: portfolio().traces.service,
   robotsPath: "/robots.txt",
   securityTxtPath: "/.well-known/security.txt",
   securityContact: "https://github.com/masseater/portfolio/security/advisories/new",

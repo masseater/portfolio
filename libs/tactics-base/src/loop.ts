@@ -38,6 +38,9 @@ const UNSEEN = -1;
 /** @hime5 tactics-base.loop.empty */
 const EMPTY: Tally = { count: NONE, total: NONE, worst: NONE };
 
+/** @hime5 tactics-base.loop.before-others */
+const BEFORE_OTHERS = { capture: true };
+
 const ticker = (pace: Pace): (() => Due) => {
   let seen = UNSEEN;
   let heard = UNSEEN;
@@ -106,11 +109,11 @@ export const runLoop = (pace: Pace): Loop => {
       request = requestAnimationFrame(frame);
     }
   };
-  document.addEventListener("visibilitychange", watch);
+  document.addEventListener("visibilitychange", watch, BEFORE_OTHERS);
   watch();
   return {
     stop: (): void => {
-      document.removeEventListener("visibilitychange", watch);
+      document.removeEventListener("visibilitychange", watch, BEFORE_OTHERS);
       cancelAnimationFrame(request);
       gauge.flush();
     },

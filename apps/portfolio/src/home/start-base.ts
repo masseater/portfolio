@@ -1,4 +1,3 @@
-import { browserRuntime } from "@r_masseater/cloudflare-site/portfolio";
 import { DateTime, Effect } from "effect";
 import { mountBase } from "tactics-base";
 
@@ -25,10 +24,10 @@ const attributesOf = (event: BaseEvent): Readonly<Record<string, number>> => {
   return {};
 };
 
-const record = (event: BaseEvent): void => {
-  const span = Effect.withSpan(`tactics-base.${event.event}`, { attributes: attributesOf(event) });
-  browserRuntime().runFork(span(Effect.void));
-};
+const recorded = (event: BaseEvent): Effect.Effect<void> =>
+  Effect.void.pipe(
+    Effect.withSpan(`tactics-base.${event.event}`, { attributes: attributesOf(event) }),
+  );
 
 const localHour = (): number => {
   const here = DateTime.setZone(DateTime.nowUnsafe(), DateTime.zoneMakeLocal());
@@ -43,12 +42,18 @@ const motionOf = (): Brief["motion"] => {
 };
 
 /** @stability experimental */
-export const startBase = (host: HTMLElement): (() => void) =>
-  mountBase(host)({
-    lead,
-    units,
-    facilities,
-    clock: { hour: localHour(), now: () => performance.now() },
-    motion: motionOf(),
-    report: record,
-  });
+export const startBase = (host: HTMLElement): Effect.Effect<() => void> =>
+  Effect.context().pipe(
+    Effect.map((context) =>
+      mountBase(host)({
+        lead,
+        units,
+        facilities,
+        clock: { hour: localHour(), now: () => performance.now() },
+        motion: motionOf(),
+        report: (event) => {
+          Effect.runForkWith(context)(recorded(event));
+        },
+      }),
+    ),
+  );

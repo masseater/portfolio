@@ -26,7 +26,7 @@ type Destination = Readonly<{ name: string; description: string; href: string }>
 const StartBase = Mount.make("StartBase", {}, (host: HTMLElement) =>
   untilUnmount(
     Effect.promise(() => import("#/home/start-base.ts")).pipe(
-      Effect.map(({ startBase }) => startBase(host)),
+      Effect.flatMap(({ startBase }) => startBase(host)),
     ),
   ),
 );

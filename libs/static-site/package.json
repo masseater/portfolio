@@ -1,0 +1,18 @@
+{
+  "name": "static-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The paths and the address of a static site that takes one directory of masseater.dev.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@r_masseater/cloudflare-site": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}

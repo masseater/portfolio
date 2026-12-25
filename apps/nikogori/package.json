@@ -24,6 +24,7 @@
     "effect": "catalog:stack",
     "react": "catalog:",
     "satori": "catalog:",
+    "static-site": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

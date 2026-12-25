@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools by masseater</title>
+    <meta
+      name="description"
+      content="Linters, a Cloudflare framework, agent hooks and a song format, all made by one person, with a map of how they use each other."
+    />
+    <link rel="canonical" href="https://masseater.dev/tools/" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="home" href="/">masseater</a>
+      <nav aria-label="Page">
+        <a href="#map">Map</a>
+        <a href="#start">Start</a>
+        <a href="https://github.com/masseater">GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <h1>One person’s toolchain from lint to music</h1>
+          <p class="lead">
+            Add one package and every file in your repository gets a checker of its own. The rest of
+            the set ships Cloudflare apps, guards coding agents and writes songs as text.
+          </p>
+          <pre
+            class="command"
+            tabindex="0"
+            aria-label="Install command"
+          ><code>vp add -D @r_masseater/msch</code></pre>
+          <a class="go" href="#map">See how the tools connect</a>
+        </div>
+        <figure class="findings">
+          <figcaption>What six of the tools said about a small sample shop</figcaption>
+          <ul>
+            <li>
+              <p class="file"><span>README.md</span> <a href="#y8">y8</a></p>
+              <code tabindex="0"><mark>### Setup</mark></code>
+              <p class="says">Heading levels should only increment by one level at a time</p>
+            </li>
+            <li>
+              <p class="file"><span>.github/workflows/ci.yml</span> <a href="#fu4">fu4</a></p>
+              <code tabindex="0"
+                >run: echo "New order ${{ <mark>github.event.issue.title</mark> }}"</code
+              >
+              <p class="says">"github.event.issue.title" is potentially untrusted</p>
+            </li>
+            <li>
+              <p class="file"><span>src/cart/total.ts</span> <a href="#hime5">hime5</a></p>
+              <code tabindex="0">type Status = <mark>"open" | "paid" | "shipped"</mark>;</code>
+              <p class="says">
+                The values "open" | "paid" | "shipped" are also declared at src/checkout/index.ts:3
+              </p>
+            </li>
+            <li>
+              <p class="file"><span>src/checkout/index.ts</span> <a href="#wism">wism</a></p>
+              <code tabindex="0">import { total } from <mark>"../cart/total.ts"</mark>;</code>
+              <p class="says">reaches into src/cart past its entry file</p>
+            </li>
+            <li>
+              <p class="file"><span>src/checkout/stripe.ts</span> <a href="#h56m">h56m</a></p>
+              <code tabindex="0">const key = <mark>"sk_live_••••••••••••"</mark>;</code>
+              <p class="says">Found a Stripe Access Token</p>
+            </li>
+            <li>
+              <p class="file">
+                <span>git commit</span> <a href="#vpa-commitlint">vpa-commitlint</a>
+              </p>
+              <code tabindex="0"><mark>Fixed Stuff.</mark></code>
+              <p class="says">type may not be empty</p>
+            </li>
+          </ul>
+        </figure>
+      </section>
+      <section class="mapped" id="map" aria-labelledby="map-title">
+        <div class="intro">
+          <h2 id="map-title">Every tool and what it stands on</h2>
+          <p>
+            Each curve joins a tool to one it uses. Point at a name to follow its curves, or open it
+            to read more.
+          </p>
+          <p class="key">
+            <span class="key-uses">it uses</span> <span class="key-user">it is used by</span>
+          </p>
+          <nav class="jump" aria-label="Groups">
+            <a href="#in-made-with-the-set">Made with the set</a>
+            <a href="#in-check-a-repository">Check a repository</a>
+            <a href="#in-run-it-from-one-config-file">Run it from one config file</a>
+            <a href="#in-ship-on-cloudflare">Ship on Cloudflare</a>
+            <a href="#in-work-with-agents">Work with agents</a>
+            <a href="#in-write-documents-and-formats">Write documents and formats</a>
+            <a href="#in-make-music">Make music</a>
+            <a href="#in-build-a-desktop-app">Build a desktop app</a>
+            <a href="#in-stand-on-common-ground">Stand on common ground</a>
+          </nav>
+        </div>
+        <div class="map">
+          <svg class="arcs" aria-hidden="true"></svg>
+          <section class="group" aria-labelledby="apps">
+            <h3 id="in-made-with-the-set">Made with the set</h3>
+            <details class="tool" id="masseater-dev" name="tool">
+              <summary>
+                <span class="name">masseater.dev</span>
+                <span class="does"
+                  >This site, with its blog, its encyclopedia and the page you are reading</span
+                >
+              </summary>
+              <div class="more">
+                <p>
+                  The pages render on Cloudflare Workers with plover, and the other tools draw the
+                  preview images, read the articles and trace the requests.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a> <a href="#plover">plover</a>
+                  <a href="#cloudflare-site">cloudflare-site</a> <a href="#d1-test">d1-test</a>
+                  <a href="#og-card">og-card</a> <a href="#entry-markdown">entry-markdown</a>
+                  <a href="#sloppedia">sloppedia</a> <a href="#workers-otel">workers-otel</a>
+                  <a href="#workers-tracing">workers-tracing</a>
+                  <a href="#web-vitals-flow">web-vitals-flow</a>
+                  <a href="#intent-book">intent-book</a> <a href="#react-ui">react-ui</a>
+                  <a href="#node-repo">node-repo</a> <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links"><a href="https://github.com/masseater/portfolio">Source</a></p>
+              </div>
+            </details>
+            <details class="tool" id="mirucord" name="tool">
+              <summary>
+                <span class="name">mirucord</span>
+                <span class="does">Lets an AI search the past of your Discord servers</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A read-only MCP server. It finds old conversations by keyword or by meaning, and
+                  only in channels you can already read.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a>
+                  <a href="#workers-otel">workers-otel</a>
+                  <a href="#workers-tracing">workers-tracing</a> <a href="#react-ui">react-ui</a>
+                </p>
+                <p class="links">
+                  <a href="https://mirucord.masseater.dev">Open it</a>
+                  <a href="https://github.com/masseater/mirucord">Source</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="aredoko" name="tool">
+              <summary>
+                <span class="name">aredoko</span>
+                <span class="does">Finds Unity assets by the words for how they look</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A search inside the Unity editor, backed by an index that stays on your own PC.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a>
+                  <a href="#workers-otel">workers-otel</a> <a href="#tarquelo">tarquelo</a>
+                  <a href="#desktop-shell">desktop-shell</a> <a href="#react-ui">react-ui</a>
+                  <a href="#morvexa">morvexa</a> <a href="#node-repo">node-repo</a>
+                </p>
+                <p class="links"><a href="https://github.com/masseater/aredoko">Source</a></p>
+              </div>
+            </details>
+            <details class="tool" id="fushi" name="tool">
+              <summary>
+                <span class="name">fushi</span>
+                <span class="does">Finds the habits that a style of songs shares</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A desktop app that reads chord progressions and mixes, then writes what it found
+                  as fumx style rules.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a> <a href="#fumx">fumx</a>
+                  <a href="#desktop-shell">desktop-shell</a> <a href="#react-ui">react-ui</a>
+                </p>
+                <p class="links"><a href="https://github.com/masseater/fushi">Source</a></p>
+              </div>
+            </details>
+            <details class="tool" id="pod-rattle" name="tool">
+              <summary>
+                <span class="name">Pod Rattle</span>
+                <span class="does">A rattle of seed pods as a synthesizer</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A VST3 and CLAP instrument with no samples. The pods collide in a physics
+                  simulation and each hit rings its own tones.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a> <a href="#node-repo">node-repo</a>
+                </p>
+                <p class="links">
+                  <a href="https://masseater.dev/pod-rattle/">Open it</a>
+                  <a href="https://github.com/masseater/pod-rattle">Source</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="sts2" name="tool">
+              <summary>
+                <span class="name">sts2</span>
+                <span class="does">Lets an agent play Slay the Spire 2</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Mods for the game and an MCP server that plays it in a virtual machine, so a mod
+                  gets checked in the real game.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a> <a href="#tarquelo">tarquelo</a>
+                  <a href="#node-repo">node-repo</a> <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links"><a href="https://github.com/masseater/sts2">Source</a></p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="check">
+            <h3 id="in-check-a-repository">Check a repository</h3>
+            <details class="tool" id="msch" name="tool">
+              <summary>
+                <span class="name">msch</span>
+                <span class="does">One package that turns on every check below</span>
+              </summary>
+              <div class="more">
+                <p>
+                  The policy all of these repositories share. It installs the linters, sets their
+                  rules and runs them with one command.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#y8">y8</a> <a href="#mdlct">mdlct</a>
+                  <a href="#fu4">fu4</a> <a href="#hime5">hime5</a> <a href="#wism">wism</a>
+                  <a href="#h56m">h56m</a> <a href="#oxlint-typed-rules">oxlint-typed-rules</a>
+                  <a href="#oxlint-plugin-decision">oxlint-plugin-decision</a>
+                  <a href="#textlint-rule-preset-ja">textlint-rule-preset-ja</a>
+                  <a href="#vpa">vpa</a> <a href="#vpa-lintframe">vpa-lintframe</a>
+                  <a href="#vpa-fallow">vpa-fallow</a> <a href="#vpa-textlint">vpa-textlint</a>
+                  <a href="#vpa-commitlint">vpa-commitlint</a> <a href="#vpa-attw">vpa-attw</a>
+                  <a href="#vpa-git-hooks">vpa-git-hooks</a> <a href="#vpa-skills">vpa-skills</a>
+                  <a href="#vpa-dependencies">vpa-dependencies</a>
+                  <a href="#agent-effect-plugins">agent-effect-plugins</a>
+                  <a href="#node-repo">node-repo</a> <a href="#kestrion">kestrion</a>
+                  <a href="#dravonel">dravonel</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/msch">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/msch">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="y8" name="tool">
+              <summary>
+                <span class="name">y8</span> <span class="does">Reads Markdown</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Headings, links, READMEs and the instruction files of coding agents. Rules come
+                  from markdownlint and agnix, or from you.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/y8">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/y8">y8 on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/y8-rules">y8-rules on npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="mdlct" name="tool">
+              <summary>
+                <span class="name">mdlct</span>
+                <span class="does">Keeps agent skills and AGENTS.md in one shape</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A dialect of Markdown for skills, checked by y8. Skill references resolve and
+                  links stay pinned.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#y8">y8</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/mdlct">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="fu4" name="tool">
+              <summary>
+                <span class="name">fu4</span> <span class="does">Reads GitHub Actions</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Workflows, action files and Dependabot configs, with the checks of actionlint and
+                  the audits of zizmor.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/fu4">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/fu4">fu4 on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/fu4-rules"
+                    >fu4-rules on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="hime5" name="tool">
+              <summary>
+                <span class="name">hime5</span>
+                <span class="does">Finds one idea written in two places</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Every constant and type in a TypeScript repository names the concept it holds, and
+                  every copy has to derive from its owner.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#node-repo">node-repo</a>
+                  <a href="#repo-kit">repo-kit</a> <a href="#kestrion">kestrion</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/hime5">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/hime5">hime5 on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/hime5-rules"
+                    >hime5-rules on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="wism" name="tool">
+              <summary>
+                <span class="name">wism</span>
+                <span class="does">Reads where files sit and what they import</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It builds one graph of imports and links, then reports a module that reaches past
+                  the entry of another.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/wism">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/wism">wism on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/wism-rules"
+                    >wism-rules on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="h56m" name="tool">
+              <summary>
+                <span class="name">h56m</span>
+                <span class="does">Finds leaked keys and tokens</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It scans the files of a repository, the staged changes and the lines that each
+                  commit adds.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/h56m">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/h56m">h56m on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/h56m-rules"
+                    >h56m-rules on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="oxlint-typed-rules" name="tool">
+              <summary>
+                <span class="name">oxlint-typed-rules</span>
+                <span class="does">Gives Oxlint rules the types of TypeScript 7</span>
+              </summary>
+              <div class="more">
+                <p>Includes the rules of ESLint React, TanStack and Drizzle.</p>
+                <p class="links">
+                  <a href="https://github.com/masseater/oxlint-typed-rules">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-typed-rules"
+                    >oxlint-typed-rules on npm</a
+                  >
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-typed-rules-react"
+                    >oxlint-typed-rules-react on npm</a
+                  >
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-typed-rules-tanstack"
+                    >oxlint-typed-rules-tanstack on npm</a
+                  >
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-typed-rules-drizzle"
+                    >oxlint-typed-rules-drizzle on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="oxlint-plugin-decision" name="tool">
+              <summary>
+                <span class="name">oxlint-plugin-decision</span>
+                <span class="does">Lints code with questions in plain English</span>
+              </summary>
+              <div class="more">
+                <p>
+                  You write a question about the code and a decision model answers it for each
+                  match.
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/oxlint-plugin-decision">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-plugin-decision"
+                    >oxlint-plugin-decision on npm</a
+                  >
+                  <a href="https://www.npmjs.com/package/@r_masseater/oxlint-plugin-decision-preset"
+                    >oxlint-plugin-decision-preset on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="textlint-rule-preset-ja" name="tool">
+              <summary>
+                <span class="name">textlint-rule-preset-ja</span>
+                <span class="does">Reads Japanese prose</span>
+              </summary>
+              <div class="more">
+                <p>
+                  textlint rules that ban sentences cut off at a noun, with a tokenizer of its own.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/textlint-rule-preset-ja"
+                    >npm</a
+                  >
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="vpa">
+            <h3 id="in-run-it-from-one-config-file">Run it from one config file</h3>
+            <details class="tool" id="vpa" name="tool">
+              <summary>
+                <span class="name">vpa</span>
+                <span class="does">Puts every tool into vite.config.ts</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Each tool gets one typed key and one task, and all of them print findings in the
+                  same format.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#kestrion">kestrion</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-lintframe" name="tool">
+              <summary>
+                <span class="name">vpa-lintframe</span>
+                <span class="does">The frame that every linter here stands on</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It reads the settings, picks the files, remembers findings and loads rules, so a
+                  linter only says how to read a file.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#kestrion">kestrion</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-lintframe">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-fallow" name="tool">
+              <summary>
+                <span class="name">vpa-fallow</span>
+                <span class="does">Finds dead code and duplicates</span>
+              </summary>
+              <div class="more">
+                <p>Runs fallow as a vpa tool.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-fallow">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-textlint" name="tool">
+              <summary>
+                <span class="name">vpa-textlint</span> <span class="does">Lints prose</span>
+              </summary>
+              <div class="more">
+                <p>Runs textlint as a vpa tool.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-textlint">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-commitlint" name="tool">
+              <summary>
+                <span class="name">vpa-commitlint</span>
+                <span class="does">Lints commit messages</span>
+              </summary>
+              <div class="more">
+                <p>Runs commitlint as a vpa tool.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-commitlint">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-attw" name="tool">
+              <summary>
+                <span class="name">vpa-attw</span>
+                <span class="does">Checks the types a package publishes</span>
+              </summary>
+              <div class="more">
+                <p>Runs arethetypeswrong as a vpa tool.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#kestrion">kestrion</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-attw">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-git-hooks" name="tool">
+              <summary>
+                <span class="name">vpa-git-hooks</span>
+                <span class="does">Writes the Git hooks</span>
+              </summary>
+              <div class="more">
+                <p>The commands under one key become the hooks of the repository.</p>
+                <p class="uses"><span>Uses</span> <a href="#vpa">vpa</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-git-hooks">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-skills" name="tool">
+              <summary>
+                <span class="name">vpa-skills</span> <span class="does">Installs agent skills</span>
+              </summary>
+              <div class="more">
+                <p>Skills come from pinned GitHub commits or from local folders.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-skills">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="vpa-dependencies" name="tool">
+              <summary>
+                <span class="name">vpa-dependencies</span>
+                <span class="does">Installs command-line tools and apt packages</span>
+              </summary>
+              <div class="more">
+                <p>A new clone gets the same tools as the last one.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/vpa">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/vpa-dependencies">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="cloudflare">
+            <h3 id="in-ship-on-cloudflare">Ship on Cloudflare</h3>
+            <details class="tool" id="plover" name="tool">
+              <summary>
+                <span class="name">plover</span>
+                <span class="does">Full-stack apps on Workers, written with Effect</span>
+              </summary>
+              <div class="more">
+                <p>
+                  The server side of a query is one file. The build prerenders pages and fails when
+                  the output breaks a Cloudflare limit.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#workers-otel">workers-otel</a>
+                  <a href="#node-repo">node-repo</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/plover">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/plover">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="cloudflare-site" name="tool">
+              <summary>
+                <span class="name">cloudflare-site</span>
+                <span class="does">Deploys a site and checks that it answers</span>
+              </summary>
+              <div class="more">
+                <p>Stack parts for Alchemy, with traces, access rules and storage in Japan.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#plover">plover</a> <a href="#og-card">og-card</a>
+                  <a href="#workers-otel">workers-otel</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/plover">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/cloudflare-site">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="d1-test" name="tool">
+              <summary>
+                <span class="name">d1-test</span> <span class="does">Real D1 and R2 for tests</span>
+              </summary>
+              <div class="more">
+                <p>Migrated once and reset for each test.</p>
+                <p class="uses"><span>Uses</span> <a href="#workers-otel">workers-otel</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/plover">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/d1-test">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="like-pattern" name="tool">
+              <summary>
+                <span class="name">like-pattern</span>
+                <span class="does">Search patterns that match literally on D1</span>
+              </summary>
+              <div class="more">
+                <p>It escapes what a visitor types before it reaches a LIKE clause.</p>
+                <p class="links">
+                  <a href="https://github.com/masseater/plover">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/like-pattern">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="og-card" name="tool">
+              <summary>
+                <span class="name">og-card</span>
+                <span class="does">Draws link previews at build time</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A Vite plugin that turns a title and a description into the image and its head
+                  tags.
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/plover">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/og-card">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="entry-markdown" name="tool">
+              <summary>
+                <span class="name">entry-markdown</span>
+                <span class="does">Compiles the articles of this site</span>
+              </summary>
+              <div class="more">
+                <p>Markdown becomes pages with dates, a table of contents and footnote previews.</p>
+                <p class="uses"><span>Uses</span> <a href="#plover">plover</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/masseater.dev">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/entry-markdown">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="sloppedia" name="tool">
+              <summary>
+                <span class="name">sloppedia</span>
+                <span class="does">A personal encyclopedia that looks like Wikipedia</span>
+              </summary>
+              <div class="more">
+                <p>Article pages, infoboxes and categories from Markdown files.</p>
+                <p class="uses"><span>Uses</span> <a href="#plover">plover</a></p>
+                <p class="links">
+                  <a href="https://masseater.dev/sloppedia/">Open it</a>
+                  <a href="https://github.com/masseater/masseater.dev">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/sloppedia">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="workers-otel" name="tool">
+              <summary>
+                <span class="name">workers-otel</span>
+                <span class="does">OpenTelemetry for Workers and their tests</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It records the spans of an app, and lets a test assert the telemetry it received.
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/workers-otel">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="workers-tracing" name="tool">
+              <summary>
+                <span class="name">workers-tracing</span>
+                <span class="does">Fails a deploy that lost its traces</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It reads recorded spans back from Cloudflare and reports the ones that are
+                  missing.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/workers-tracing">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="web-vitals-flow" name="tool">
+              <summary>
+                <span class="name">web-vitals-flow</span>
+                <span class="does">Measures Core Web Vitals across a visit</span>
+              </summary>
+              <div class="more">
+                <p>Page loads and link transitions, with the median of several runs.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/web-vitals-flow">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="agents">
+            <h3 id="in-work-with-agents">Work with agents</h3>
+            <details class="tool" id="agent-plugins" name="tool">
+              <summary>
+                <span class="name">agent-plugins</span>
+                <span class="does">The skills and hooks that these projects run on</span>
+              </summary>
+              <div class="more">
+                <p>
+                  A marketplace of Claude Code plugins, from writing rules to guards on shell
+                  commands.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a>
+                  <a href="#agent-effect-plugins">agent-effect-plugins</a>
+                  <a href="#morvexa">morvexa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#dravonel">dravonel</a> <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links"><a href="https://github.com/masseater/agent-plugins">Source</a></p>
+              </div>
+            </details>
+            <details class="tool" id="agent-effect-plugins" name="tool">
+              <summary>
+                <span class="name">agent-effect-plugins</span>
+                <span class="does">Write a hook once for Claude Code and Antigravity</span>
+              </summary>
+              <div class="more">
+                <p>
+                  Typed input for every event, typed answers, and both plugin files generated from
+                  the same code.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#kestrion">kestrion</a> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/agent-effect-plugins">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="kogane" name="tool">
+              <summary>
+                <span class="name">kogane</span>
+                <span class="does">Tells an agent what the repository already has</span>
+              </summary>
+              <div class="more">
+                <p>
+                  For each prompt it suggests the workspaces that may already do the job. Nothing
+                  leaves the machine.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#agent-effect-plugins">agent-effect-plugins</a>
+                  <a href="#morvexa">morvexa</a> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/masseater.dev">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/kogane">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="injection-bisect" name="tool">
+              <summary>
+                <span class="name">injection-bisect</span>
+                <span class="does">Finds the sentence that hides a prompt injection</span>
+              </summary>
+              <div class="more">
+                <p>Give it a page, a mail or a file before an agent reads it.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#dravonel">dravonel</a> <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://masseater.dev/injection-bisect/">Open it</a>
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/injection-bisect">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="veltrion" name="tool">
+              <summary>
+                <span class="name">veltrion</span>
+                <span class="does">Turns a remote MCP server into one executable</span>
+              </summary>
+              <div class="more">
+                <p>Every tool of the server becomes a command with its own help.</p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/veltrion">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="watashi" name="tool">
+              <summary>
+                <span class="name">watashi</span>
+                <span class="does">Sends agent transcripts to a personal archive</span>
+              </summary>
+              <div class="more">
+                <p>Secrets are masked on the machine first.</p>
+                <p class="uses"><span>Uses</span> <a href="#h56m">h56m</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/masseater.dev">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/watashi">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="documents">
+            <h3 id="in-write-documents-and-formats">Write documents and formats</h3>
+            <details class="tool" id="quorvane" name="tool">
+              <summary>
+                <span class="name">quorvane</span>
+                <span class="does">Turns a schema into a small language</span>
+              </summary>
+              <div class="more">
+                <p>
+                  People and agents write it as TypeScript, and every mistake comes back with a line
+                  and a column. Nothing gets executed.
+                </p>
+                <p class="uses"><span>Uses</span> <a href="#node-repo">node-repo</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/quorvane">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="tako" name="tool">
+              <summary>
+                <span class="name">tako</span>
+                <span class="does">Draws infographics from a few lines</span>
+              </summary>
+              <div class="more">
+                <p>You write what the figure says. The parts decide the layout and the colors.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#quorvane">quorvane</a>
+                  <a href="#node-repo">node-repo</a> <a href="#kestrion">kestrion</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/tako">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="calduren" name="tool">
+              <summary>
+                <span class="name">calduren</span>
+                <span class="does">Builds a documentation site or a slide deck</span>
+              </summary>
+              <div class="more">
+                <p>One outline and a folder of plain files.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#quorvane">quorvane</a>
+                  <a href="#node-repo">node-repo</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/calduren">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="intent-book" name="tool">
+              <summary>
+                <span class="name">intent-book</span>
+                <span class="does">Builds docs from the skills a package ships</span>
+              </summary>
+              <div class="more">
+                <p>People and agents read the same source.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#kestrion">kestrion</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/intent-book">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="lumbrixa" name="tool">
+              <summary>
+                <span class="name">lumbrixa</span>
+                <span class="does">Imports your own file format with exact types</span>
+              </summary>
+              <div class="more">
+                <p>One definition serves Vite, Node.js, the editor and the type checker.</p>
+                <p class="uses"><span>Uses</span> <a href="#quinvaro">quinvaro</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/lumbrixa">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="tarquelo" name="tool">
+              <summary>
+                <span class="name">tarquelo</span>
+                <span class="does">Writes Effect schemas as types in other languages</span>
+              </summary>
+              <div class="more">
+                <p>Rust and C# files stay in step with the schema they came from.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#node-repo">node-repo</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/tarquelo">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="music">
+            <h3 id="in-make-music">Make music</h3>
+            <details class="tool" id="fumx" name="tool">
+              <summary>
+                <span class="name">fumx</span>
+                <span class="does">Songs as text, with an editor and a linter</span>
+              </summary>
+              <div class="more">
+                <p>
+                  It reads keys and chords, converts MIDI and Ableton Live Sets, and checks a song
+                  against musical rules.
+                </p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#vpa">vpa</a>
+                  <a href="#vpa-lintframe">vpa-lintframe</a> <a href="#lumbrixa">lumbrixa</a>
+                  <a href="#node-repo">node-repo</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/fumx">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/fumx">fumx on npm</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/fumx-rules"
+                    >fumx-rules on npm</a
+                  >
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="rpp-kit" name="tool">
+              <summary>
+                <span class="name">rpp-kit</span>
+                <span class="does">Reads REAPER projects from TypeScript</span>
+              </summary>
+              <div class="more">
+                <p>Tempo, markers, tracks and notes arrive as plain values.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#msch">msch</a> <a href="#plover">plover</a>
+                  <a href="#cloudflare-site">cloudflare-site</a> <a href="#og-card">og-card</a>
+                  <a href="#workers-otel">workers-otel</a>
+                  <a href="#web-vitals-flow">web-vitals-flow</a> <a href="#lumbrixa">lumbrixa</a>
+                  <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://masseater.dev/rpp-kit/">Open it</a>
+                  <a href="https://github.com/masseater/rpp-kit">Source</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="desktop">
+            <h3 id="in-build-a-desktop-app">Build a desktop app</h3>
+            <details class="tool" id="desktop-shell" name="tool">
+              <summary>
+                <span class="name">desktop-shell</span>
+                <span class="does">What every Tauri app needs around its own screens</span>
+              </summary>
+              <div class="more">
+                <p>Telemetry, release commands and the screens for media notes.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#react-ui">react-ui</a>
+                  <a href="#node-repo">node-repo</a> <a href="#quinvaro">quinvaro</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/desktop-shell">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="react-ui" name="tool">
+              <summary>
+                <span class="name">react-ui</span>
+                <span class="does">Buttons, headings and a theme</span>
+              </summary>
+              <div class="more">
+                <p>The shared React parts and their screenshot tests.</p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/react-ui">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="morvexa" name="tool">
+              <summary>
+                <span class="name">morvexa</span>
+                <span class="does">Keeps one server running for many commands</span>
+              </summary>
+              <div class="more">
+                <p>
+                  The first question starts it, only its owner can connect, and it stops when nobody
+                  asks.
+                </p>
+                <p class="uses"><span>Uses</span> <a href="#node-repo">node-repo</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/morvexa">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+          <section class="group" aria-labelledby="ground">
+            <h3 id="in-stand-on-common-ground">Stand on common ground</h3>
+            <details class="tool" id="node-repo" name="tool">
+              <summary>
+                <span class="name">node-repo</span>
+                <span class="does">What a Node.js command needs around its work</span>
+              </summary>
+              <div class="more">
+                <p>Traces, exit codes, child processes and files kept between runs.</p>
+                <p class="uses"><span>Uses</span> <a href="#quinvaro">quinvaro</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/node-repo">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="repo-kit" name="tool">
+              <summary>
+                <span class="name">repo-kit</span>
+                <span class="does">Reads a repository for a check</span>
+              </summary>
+              <div class="more">
+                <p>The files that Git lists and the TypeScript projects among them.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#kestrion">kestrion</a>
+                  <a href="#quinvaro">quinvaro</a> <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/repo-kit">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="kestrion" name="tool">
+              <summary>
+                <span class="name">kestrion</span>
+                <span class="does">Reads and changes the files of npm and pnpm</span>
+              </summary>
+              <div class="more">
+                <p>It goes through the readers that npm and pnpm publish.</p>
+                <p class="uses">
+                  <span>Uses</span> <a href="#quinvaro">quinvaro</a>
+                  <a href="#glossary">glossary</a>
+                </p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/kestrion">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="dravonel" name="tool">
+              <summary>
+                <span class="name">dravonel</span>
+                <span class="does">Lists every program a shell line would start</span>
+              </summary>
+              <div class="more">
+                <p>It sees through sudo, xargs, substitutions and variables.</p>
+                <p class="uses"><span>Uses</span> <a href="#quinvaro">quinvaro</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/dravonel">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="quinvaro" name="tool">
+              <summary>
+                <span class="name">quinvaro</span>
+                <span class="does">Small functions that run anywhere</span>
+              </summary>
+              <div class="more">
+                <p>Paths, globs, hashing and text for Node.js, Workers and browsers.</p>
+                <p class="uses"><span>Uses</span> <a href="#glossary">glossary</a></p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/quinvaro">npm</a>
+                </p>
+              </div>
+            </details>
+            <details class="tool" id="glossary" name="tool">
+              <summary>
+                <span class="name">glossary</span>
+                <span class="does">Names for values that mean the same everywhere</span>
+              </summary>
+              <div class="more">
+                <p>File extensions, file names and Git refs.</p>
+                <p class="links">
+                  <a href="https://github.com/masseater/ecosystems">Source</a>
+                  <a href="https://www.npmjs.com/package/@r_masseater/glossary">npm</a>
+                </p>
+              </div>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section class="start" id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Four ways in</h2>
+        <ul>
+          <li>
+            <div>
+              <h3>Check a repository</h3>
+              <p>
+                Add one package and call one function. The linters, their rules and the Git hooks
+                come with it.
+              </p>
+              <p class="links">
+                <a href="https://www.npmjs.com/package/@r_masseater/msch">Read the msch guide</a>
+              </p>
+            </div>
+            <pre tabindex="0" aria-label="Check a repository"><code>vp add -D @r_masseater/msch
+
+// vite.config.ts
+import { defineConfig } from "@r_masseater/msch";
+
+export default defineConfig();</code></pre>
+          </li>
+          <li>
+            <div>
+              <h3>Ship a Cloudflare app</h3>
+              <p>
+                The plugin writes the Worker, the browser entry and the HTML page from where your
+                files sit.
+              </p>
+              <p class="links">
+                <a href="https://www.npmjs.com/package/@r_masseater/plover"
+                  >Read the plover guide</a
+                >
+              </p>
+            </div>
+            <pre
+              tabindex="0"
+              aria-label="Ship a Cloudflare app"
+            ><code>vp add @r_masseater/plover effect alchemy \
+  @alchemy.run/cloudflare @effect/platform-node
+
+// vite.config.ts
+import { plover } from "@r_masseater/plover/vite";
+import { defineConfig } from "vite-plus";
+
+export default defineConfig({ plugins: [plover()] });</code></pre>
+          </li>
+          <li>
+            <div>
+              <h3>Stop an agent before it acts</h3>
+              <p>
+                One hook, typed from the tool it watches, runs in Claude Code and in Antigravity.
+              </p>
+              <p class="links">
+                <a href="https://www.npmjs.com/package/@r_masseater/agent-effect-plugins"
+                  >Read the agent-effect-plugins guide</a
+                >
+              </p>
+            </div>
+            <pre
+              tabindex="0"
+              aria-label="Stop an agent before it acts"
+            ><code>vp add @r_masseater/agent-effect-plugins effect \
+  @effect/platform-node-shared @effect/sql-sqlite-node
+
+export const guard = defineHook({
+  entry: import.meta.url,
+  on: { PreToolUse: { tools: ["Bash"] } },
+  run: (input) =&gt;
+    Effect.succeed(
+      input.tool_input.command.startsWith("rm -rf") ? deny("Not here.") : {},
+    ),
+});</code></pre>
+          </li>
+          <li>
+            <div>
+              <h3>Read a song as data</h3>
+              <p>
+                A song is a text file. Read it, ask for its notes, keys and chords, or lint it like
+                code.
+              </p>
+              <p class="links">
+                <a href="https://www.npmjs.com/package/@r_masseater/fumx">Read the fumx guide</a>
+              </p>
+            </div>
+            <pre
+              tabindex="0"
+              aria-label="Read a song as data"
+            ><code>vp add @r_masseater/fumx @r_masseater/vpa \
+  @r_masseater/vpa-lintframe effect vite-plus
+
+const source = await Effect.runPromise(
+  readSong({ path: "/song.fumx", read: () =&gt; Effect.succeed(text) }),
+);
+if (source.status === "valid") {
+  const tooHigh = source.song.notes.filter((note) =&gt; note.midi &gt; 79);
+}</code></pre>
+          </li>
+        </ul>
+        <p class="needs">
+          You need Node.js 26 and <a href="https://viteplus.dev">Vite+</a>. These are personal
+          projects with no ties to Vite+, VoidZero or the other products they work with.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="/projects">All projects</a>
+      <a href="https://github.com/masseater">GitHub</a>
+      <a href="https://www.npmjs.com/~r_masseater">npm</a>
+    </footer>
+    <script type="module">
+      import "#/page/main.ts";
+    </script>
+  </body>
+</html>

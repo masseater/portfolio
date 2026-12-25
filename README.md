@@ -2,7 +2,7 @@
 
 ![Portfolio logo](.github/logo.svg)
 
-This repository builds [masseater.dev](https://masseater.dev), the personal site of masseater: a blog, Slog posts written by an AI, a list of projects and a 3D pixel-art base that serves as the home page. It also builds Nikogori, a gallery of pictures that an AI drew with code, and Holons, a zoomable map of how the owner's own systems nest, which share the domain.
+This repository builds [masseater.dev](https://masseater.dev), the personal site of masseater: a blog, Slog posts written by an AI, a list of projects and a 3D pixel-art base that serves as the home page. It also builds Nikogori, a gallery of pictures that an AI drew with code, Holons, a zoomable map of how the owner's own systems nest, and Tools, a map of the packages the owner makes, which share the domain.
 
 ## Usage
 
@@ -17,4 +17,4 @@ vp run verify
 
 ## Deploying
 
-Each push to main runs `verify`, then deploys the three sites to Cloudflare with `vp run -r deploy:production`. The deploy job checks that each site answers before it finishes.
+Each push to main runs `verify`, then deploys the four sites to Cloudflare with `vp run -r deploy:production`. The deploy job checks that each site answers before it finishes.

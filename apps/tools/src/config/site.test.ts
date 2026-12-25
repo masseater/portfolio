@@ -62,6 +62,25 @@ describe("page", () => {
   );
 
   it.live(
+    "names every section after a heading that exists",
+    () =>
+      Effect.gen(function* labels() {
+        const page = yield* loaded;
+        const ids = new Set(idsOf(page, "[id]"));
+        const missing = pipe(
+          Arr.fromIterable(page.querySelectorAll("[aria-labelledby]")),
+          Arr.map((section) => section.getAttribute("aria-labelledby") ?? ""),
+          Arr.filter((id) => !ids.has(id)),
+        );
+
+        expect(missing).toStrictEqual([]);
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("map", () => {
+  it.live(
     "draws as many curves as the rows name tools, once from each side",
     () =>
       Effect.gen(function* curves() {

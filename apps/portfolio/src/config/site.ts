@@ -22,7 +22,7 @@ export const site = {
   securityTxtPath: "/.well-known/security.txt",
   securityContact: "https://github.com/masseater/portfolio/security/advisories/new",
   sitemapFile: "sitemap.xml",
-  externalPaths: ["/decision-bench/", ...externalPaths],
+  externalPaths: ["/decision-bench/", "/tools/", ...externalPaths],
   xHandle: `@${portfolio().xUser}`,
   links: portfolio().links,
 } as const;

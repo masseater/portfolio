@@ -35,6 +35,14 @@ const blog = (slug: string): BlogRef => ({ category: "slog", slug });
 /** @hime5 portfolio.projects.projects */
 export const projects: readonly Project[] = [
   {
+    name: "Tools",
+    tags: ["site"],
+    description: "自作ツールの一覧と、どれがどれを使っているかを曲線で追える英語のページ",
+    href: `${SITE}/tools/`,
+    links: [],
+    blogs: [],
+  },
+  {
     name: "Pod Rattle",
     tags: ["site", "plugin"],
     description: "紐で吊った殻がぶつかる音を、録音を使わず物理演算とモーダル合成で鳴らすシンセ",

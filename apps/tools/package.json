@@ -1,0 +1,34 @@
+{
+  "name": "tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "masseater.dev/tools, a page that introduces the owner's tools and maps how they use each other.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@effect/platform-node": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@fontsource-variable/archivo": "catalog:",
+    "@fontsource/commit-mono": "catalog:",
+    "@opentelemetry/api": "catalog:",
+    "@r_masseater/cloudflare-site": "catalog:",
+    "@r_masseater/og-card": "catalog:",
+    "@r_masseater/plover": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
+    "@resvg/resvg-js": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "alchemy": "catalog:stack",
+    "dejavu-fonts-ttf": "catalog:",
+    "effect": "catalog:stack",
+    "react": "catalog:",
+    "satori": "catalog:",
+    "static-site": "workspace:*",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

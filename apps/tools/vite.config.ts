@@ -25,7 +25,7 @@ export default defineConfig({
     },
   },
   ...browser,
-  test: { ...browser.test, dir: import.meta.dirname, include: ["src/**/*.test.ts"] },
+  test: { ...browser.test, root: import.meta.dirname, include: ["src/**/*.test.ts"] },
   run: ownerSiteRun([servesPage({ url: `${SITE_URL}/`, marker: NAME })]),
   root: "pages",
   build: {

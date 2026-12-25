@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { BASE_PATH } from "./site.ts";
+import { BASE_DIR } from "./site.ts";
 
 /** @hime5 tools.site.test.timeout-ms */
 const TIMEOUT_MS = 20_000;
@@ -15,7 +15,7 @@ const framed = Effect.callback<HTMLIFrameElement>((resume) => {
   frame.addEventListener("load", () => {
     resume(Effect.succeed(frame));
   });
-  frame.src = `${BASE_PATH}/`;
+  frame.src = `/pages/${BASE_DIR}/`;
   document.body.append(frame);
 });
 

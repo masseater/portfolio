@@ -11,7 +11,7 @@ fetchRetryMaxtimeout: 120000
 catalogMode: prefer
 
 catalog:
-  "@atproto/api": 0.34.2
+  "@atproto/api": 0.34.3
   "@cloudflare/workers-types": 5.20261217.1
   "@effect/platform-node": 4.2.2
   "@effect/platform-node-shared": 4.2.2
@@ -23,27 +23,27 @@ catalog:
   "@mdx-js/rollup": 3.1.1
   "@opentelemetry/api": 1.10.0
   "@opentelemetry/exporter-trace-otlp-http": 0.303.0
-  "@r_masseater/cloudflare-site": 0.3.5
+  "@r_masseater/cloudflare-site": 0.4.2
   "@r_masseater/d1-test": 0.2.2
   "@r_masseater/entry-markdown": 0.2.9
-  "@r_masseater/intent-book": 0.19.0
+  "@r_masseater/intent-book": 0.19.5
   "@r_masseater/msch": 0.203.0
   "@r_masseater/node-repo": 0.20.1
-  "@r_masseater/og-card": 0.3.2
-  "@r_masseater/plover": 0.5.5
+  "@r_masseater/og-card": 0.3.3
+  "@r_masseater/plover": 0.6.2
   "@r_masseater/quinvaro": 0.5.1
-  "@r_masseater/react-ui": 0.8.0
+  "@r_masseater/react-ui": 0.8.1
   "@r_masseater/sloppedia": 0.3.9
-  "@r_masseater/web-vitals-flow": 0.15.1
-  "@r_masseater/workers-otel": 0.20.1
-  "@r_masseater/workers-tracing": 0.23.0
+  "@r_masseater/web-vitals-flow": 0.15.5
+  "@r_masseater/workers-otel": 0.20.3
+  "@r_masseater/workers-tracing": 0.23.4
   "@resvg/resvg-js": 2.6.2
-  "@shikijs/rehype": 4.6.2
+  "@shikijs/rehype": 4.8.2
   "@stefanprobst/rehype-extract-toc": 3.0.0
   "@types/mdast": 4.0.4
   "@types/node": 26.6.12
   "@types/react": 19.3.4
-  "@types/three": 0.187.0
+  "@types/three": 0.188.0
   "@vitest/browser-playwright": 5.1.2
   budoux: 0.11.0
   chrome-launcher: 1.2.3
@@ -51,7 +51,7 @@ catalog:
   feed: 6.0.0
   mdast-util-directive: 3.2.1
   mdast-util-mdx-jsx: 3.2.2
-  miniflare: 5.20261216.0
+  miniflare: 5.20261217.1
   oxlint-tsgolint: 7.1.2000
   playwright-core: 1.66.1
   puppeteer-core: 26.3.0
@@ -65,7 +65,7 @@ catalog:
   satori: 0.67.1
   sequoia-cli: 0.5.8
   simple-git: 4.3.0
-  three: 0.187.0
+  three: 0.188.0
   unified: 11.0.5
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   yaml: 2.9.1

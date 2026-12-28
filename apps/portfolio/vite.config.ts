@@ -18,7 +18,9 @@ const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({
   msch: {
-    fallow: { ignoreDependencies: ["@r_masseater/workers-tracing", "@r_masseater/intent-book"] },
+    fallow: {
+      ignoreDependencies: ["@r_masseater/workers-tracing", "@r_masseater/agent-visualize"],
+    },
     devDependencies: {
       "@r_masseater/workers-otel and plover list the OpenTelemetry packages as peers": {
         use: ["instrumentation"],

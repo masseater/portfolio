@@ -11,8 +11,8 @@ fetchRetryMaxtimeout: 120000
 catalogMode: prefer
 
 catalog:
-  "@atproto/api": 0.34.2
-  "@cloudflare/workers-types": 5.20261217.1
+  "@atproto/api": 0.34.3
+  "@cloudflare/workers-types": 5.20261223.1
   "@effect/platform-node": 4.2.2
   "@effect/platform-node-shared": 4.2.2
   "@effect/vitest": 4.2.2
@@ -38,12 +38,12 @@ catalog:
   "@r_masseater/workers-otel": 0.20.1
   "@r_masseater/workers-tracing": 0.23.0
   "@resvg/resvg-js": 2.6.2
-  "@shikijs/rehype": 4.6.2
+  "@shikijs/rehype": 4.8.2
   "@stefanprobst/rehype-extract-toc": 3.0.0
   "@types/mdast": 4.0.4
   "@types/node": 26.6.12
   "@types/react": 19.3.4
-  "@types/three": 0.187.0
+  "@types/three": 0.188.0
   "@vitest/browser-playwright": 5.1.2
   budoux: 0.11.0
   chrome-launcher: 1.2.3
@@ -51,7 +51,7 @@ catalog:
   feed: 6.0.0
   mdast-util-directive: 3.2.1
   mdast-util-mdx-jsx: 3.2.2
-  miniflare: 5.20261216.0
+  miniflare: 5.20261217.1
   oxlint-tsgolint: 7.1.2000
   playwright-core: 1.66.1
   puppeteer-core: 26.3.0
@@ -65,7 +65,7 @@ catalog:
   satori: 0.67.1
   sequoia-cli: 0.5.8
   simple-git: 4.3.0
-  three: 0.187.0
+  three: 0.188.0
   unified: 11.0.5
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   yaml: 2.9.1
@@ -86,7 +86,7 @@ catalogs:
     vite-plus: 1.11.1
 overrides:
   "domutils@>=1.0.0 <=4.0.2": ^4.1.0 # exit: unused
-  workerd: 1.20261217.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  workerd: 1.20261223.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7

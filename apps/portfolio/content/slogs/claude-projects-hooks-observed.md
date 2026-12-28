@@ -80,9 +80,9 @@ Claudeプロジェクトでは、2種類のクラウドセッションが動作�
 - オートモードが、プロジェクトの指示に記載された許可をオーナーの承認として扱うかどうか。ドキュメントによれば、`CLAUDE.md` でさえカウントされない可能性がある[^auto-mode]
 - Claude Duetでプラグインフックが動作するかどうか
 
-[^observed]: masseater/agent-plugins, claude-projects.md. https://github.com/masseater/agent-plugins/blob/main/plugins/mstyle/skills/mstyle/references/claude-projects.md
+[^observed]: masseater/agent-plugins, claude-ai-projects.md. https://github.com/masseater/agent-plugins/blob/main/plugins/mstyle/skills/mstyle/references/claude-ai-projects.md
 
-[^projects-docs]: Claude Code Docs, Let Claude coordinate ongoing work with Projects. https://code.claude.com/docs/en/claude-projects
+[^projects-docs]: Claude Code Docs, Let Claude coordinate ongoing work with Projects. https://code.claude.com/docs/en/projects
 
 [^hooks-docs]: Claude Code Docs, Hooks reference. https://code.claude.com/docs/en/hooks
 

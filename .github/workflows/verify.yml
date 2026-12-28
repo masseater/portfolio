@@ -28,11 +28,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           cache: "true"
           toolchain: tools
-      - uses: masseater/ecosystems/.github/shared-actions/verify@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/verify@c5575a651f42958103a80f01b224b2ae95cadcbf
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -41,7 +41,7 @@ jobs:
           shard: "0"
           shards: "1"
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@a1ff7634b2cb881f063a27d764b03c981986b2c2
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           suffix: ""
 
@@ -60,10 +60,10 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           cache: "true"
           toolchain: none
@@ -90,10 +90,10 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           only: atproto
-      - uses: masseater/ecosystems/.github/shared-actions/setup@a1ff7634b2cb881f063a27d764b03c981986b2c2
+      - uses: masseater/ecosystems/.github/shared-actions/setup@c5575a651f42958103a80f01b224b2ae95cadcbf
         with:
           cache: "true"
           toolchain: none
@@ -107,4 +107,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@a1ff7634b2cb881f063a27d764b03c981986b2c2
+    uses: masseater/ecosystems/.github/workflows/finished.yml@c5575a651f42958103a80f01b224b2ae95cadcbf

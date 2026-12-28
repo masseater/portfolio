@@ -1,4 +1,4 @@
-import type { d1Outbox } from "@r_masseater/plover/d1";
+import type { drizzleD1Layer } from "@r_masseater/tarnivel";
 import { and, count, eq } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
@@ -8,7 +8,7 @@ import type { Entry } from "#/entry/index.ts";
 import type { CountsState, StarState } from "#/star-songs/star-state.ts";
 import { star } from "#/star-songs/star.table.ts";
 
-type D1Drizzle = Parameters<typeof d1Outbox>[0];
+type D1Drizzle = Context.Service.Shape<Parameters<typeof drizzleD1Layer<never>>[0]>;
 
 export type Target = Readonly<Pick<Entry, "category" | "slug">>;
 

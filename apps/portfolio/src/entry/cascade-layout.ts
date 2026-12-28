@@ -1,13 +1,7 @@
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
-import { cascadeNodes, linkDirection, stages, stopDelays } from "#/entry/cascade.ts";
-import type {
-  CascadeLink,
-  CascadeNode,
-  CascadeState,
-  Column,
-  StopDelays,
-} from "#/entry/cascade.ts";
+import { cascadeNodes, columnX, linkDirection, stages, stopDelays } from "#/entry/cascade.ts";
+import type { CascadeLink, CascadeNode, CascadeState, StopDelays } from "#/entry/cascade.ts";
 
 import { ROW_HEIGHT, STAGE_HEADER, STAGE_WIDTH, stageHeight, stageTops } from "./cascade-frame.ts";
 
@@ -52,9 +46,6 @@ const NO_DELAY = 0;
 
 /** @hime5 portfolio.cascade-layout.origin */
 const ORIGIN = 0;
-
-/** @hime5 portfolio.cascade-layout.column-x */
-const columnX = { left: 16, right: 276 } as const satisfies Record<Column, number>;
 
 const stageTopOf = (stage: string): number =>
   pipe(

@@ -1,13 +1,11 @@
-import { boldWeight, japaneseFont, latinFont } from "@r_masseater/og-card/render";
-import { backdropPalette } from "@r_masseater/react-ui/backdrop-palette";
+import { block, boldWeight, japaneseFont, latinFont, picture } from "@r_masseater/og-card/render";
 import { loadDefaultJapaneseParser } from "budoux";
 import { Array as Arr, String as Str, pipe } from "effect";
-import { createElement } from "react";
-import type { ReactNode } from "react";
 
 import { sectionMeta, sections, site } from "#/config/index.ts";
 import { categoryMeta } from "#/entry/index.server.ts";
 import type { Category } from "#/entry/index.server.ts";
+import { theme } from "#/theme.ts";
 
 /** @hime5 portfolio.og-card.title-lines */
 const TITLE_LINES = 4;
@@ -47,59 +45,67 @@ const colors = {
   shadow: "rgba(99, 102, 241, 0.12)",
 } as const;
 
+/** @hime5 portfolio.og-card.base-colors */
+const BASE_COLORS = 1;
+
+/** @hime5 portfolio.og-card.glows */
+const GLOWS = [
+  { center: "12% 18%", reach: "55%" },
+  { center: "88% 12%", reach: "50%" },
+  { center: "50% 50%", reach: "60%" },
+  { center: "85% 90%", reach: "55%" },
+  { center: "15% 85%", reach: "55%" },
+] as const;
+
 /** @hime5 portfolio.og-card.backdrop */
 const backdrop = pipe(
-  [
-    `radial-gradient(circle at 12% 18%, ${backdropPalette().sky}, transparent 55%)`,
-    `radial-gradient(circle at 88% 12%, ${backdropPalette().pink}, transparent 50%)`,
-    `radial-gradient(circle at 50% 50%, ${backdropPalette().amber}, transparent 60%)`,
-    `radial-gradient(circle at 85% 90%, ${backdropPalette().indigo}, transparent 55%)`,
-    `radial-gradient(circle at 15% 85%, ${backdropPalette().mint}, transparent 55%)`,
-  ],
+  theme.backdrop,
+  Arr.drop(BASE_COLORS),
+  Arr.zipWith(
+    GLOWS,
+    ({ lightness, chroma, hue }, { center, reach }) =>
+      `radial-gradient(circle at ${center}, oklch(${lightness} ${chroma} ${hue}), transparent ${reach})`,
+  ),
   Arr.join(", "),
 );
 
 /** @hime5 portfolio.og-card.phrases */
 const phrases = loadDefaultJapaneseParser();
 
+export type Block = ReturnType<typeof block>;
+
 /** @hime5 portfolio.og.og-card.card */
 export type Card = Readonly<{ category: Category; slug: string; title: string }>;
 
-const stage = (backgroundImage: string, child: ReactNode): ReactNode =>
-  createElement(
-    "div",
+const stage = (backgroundImage: string, child: Block): Block =>
+  block(
     {
-      style: {
-        display: "flex",
-        width: "100%",
-        height: "100%",
-        backgroundColor: backdropPalette().base,
-        backgroundImage,
-        color: colors.foreground,
-        fontFamily: `${latinFont()}, ${japaneseFont()}`,
-      },
+      display: "flex",
+      width: "100%",
+      height: "100%",
+      backgroundColor: colors.surface,
+      backgroundImage,
+      color: colors.foreground,
+      fontFamily: `${latinFont()}, ${japaneseFont()}`,
     },
     child,
   );
 
-const tracked = (text: string, fontSize: number): ReactNode =>
-  createElement(
-    "div",
+const tracked = (text: string, fontSize: number): Block =>
+  block(
     {
-      style: {
-        display: "flex",
-        fontSize,
-        fontWeight: boldWeight(),
-        letterSpacing: "0.2em",
-        color: colors.muted,
-        textTransform: "uppercase",
-      },
+      display: "flex",
+      fontSize,
+      fontWeight: boldWeight(),
+      letterSpacing: "0.2em",
+      color: colors.muted,
+      textTransform: "uppercase",
     },
     text,
   );
 
-const avatarImage = (avatar: string, size: number): ReactNode =>
-  createElement("img", {
+const avatarImage = (avatar: string, size: number): ReturnType<typeof picture> =>
+  picture({
     src: avatar,
     width: size,
     height: size,
@@ -113,48 +119,34 @@ const titleSize = (title: string): number => {
   return sizes.titleShort;
 };
 
-const phrase = (text: string): ReactNode =>
-  createElement("div", { style: { display: "flex", whiteSpace: "pre" } }, text);
+const phrase = (text: string): Block => block({ display: "flex", whiteSpace: "pre" }, text);
 
-const phraseLines = (title: string): ReactNode => {
+const phraseLines = (title: string): Block => {
   const fontSize = titleSize(title);
-  return createElement(
-    "div",
+  return block(
     {
-      style: {
-        display: "flex",
-        flexWrap: "wrap",
-        maxHeight: fontSize * TITLE_LINE_HEIGHT * TITLE_LINES,
-        overflow: "hidden",
-        fontSize,
-        fontWeight: boldWeight(),
-        lineHeight: TITLE_LINE_HEIGHT,
-      },
+      display: "flex",
+      flexWrap: "wrap",
+      maxHeight: fontSize * TITLE_LINE_HEIGHT * TITLE_LINES,
+      overflow: "hidden",
+      fontSize,
+      fontWeight: boldWeight(),
+      lineHeight: TITLE_LINE_HEIGHT,
     },
     ...pipe(phrases.parse(title), Arr.map(phrase)),
   );
 };
 
-const titleText = (card: Card): ReactNode =>
-  createElement(
-    "div",
-    { style: { display: "flex", flexGrow: 1, alignItems: "center" } },
-    phraseLines(card.title),
-  );
+const titleText = (card: Card): Block =>
+  block({ display: "flex", flexGrow: 1, alignItems: "center" }, phraseLines(card.title));
 
-const byline = (avatar: string): ReactNode =>
-  createElement(
-    "div",
-    { style: { display: "flex", alignItems: "center", gap: 20 } },
+const byline = (avatar: string): Block =>
+  block(
+    { display: "flex", alignItems: "center", gap: 20 },
     avatarImage(avatar, sizes.avatar),
-    createElement(
-      "div",
-      { style: { display: "flex", fontSize: sizes.author, fontWeight: boldWeight() } },
-      site.name,
-    ),
-    createElement(
-      "div",
-      { style: { display: "flex", marginLeft: "auto", fontSize: sizes.host, color: colors.muted } },
+    block({ display: "flex", fontSize: sizes.author, fontWeight: boldWeight() }, site.name),
+    block(
+      { display: "flex", marginLeft: "auto", fontSize: sizes.host, color: colors.muted },
       new URL(site.url).host,
     ),
   );
@@ -167,25 +159,22 @@ const panelBox = {
   borderRadius: sizes.cardRadius,
 } as const;
 
-const glassPanel = (...children: readonly ReactNode[]): ReactNode =>
-  createElement(
-    "div",
+const glassPanel = (...children: readonly Block[]): Block =>
+  block(
     {
-      style: {
-        ...panelBox,
-        flexDirection: "column",
-        padding: "48px 64px",
-        backgroundColor: colors.glass,
-        border: `1px solid ${colors.ring}`,
-      },
+      ...panelBox,
+      flexDirection: "column",
+      padding: "48px 64px",
+      backgroundColor: colors.glass,
+      border: `1px solid ${colors.ring}`,
     },
     ...children,
   );
 
 /** @hime5 portfolio.og-card.card-backdrop-element */
-export const cardBackdropElement: ReactNode = stage(
+export const cardBackdropElement: Block = stage(
   backdrop,
-  createElement("div", { style: { ...panelBox, boxShadow: `0 24px 64px ${colors.shadow}` } }),
+  block({ ...panelBox, boxShadow: `0 24px 64px ${colors.shadow}` }),
 );
 
 /** @hime5 portfolio.og.og-card.card-art */
@@ -193,7 +182,7 @@ export type CardArt = Readonly<{ avatar: string; backdrop: string }>;
 
 export const cardElement =
   ({ avatar, backdrop: backdropPng }: CardArt) =>
-  (card: Card): ReactNode =>
+  (card: Card): Block =>
     stage(
       `url(${backdropPng})`,
       glassPanel(
@@ -211,35 +200,29 @@ const sectionTitles = pipe(
 );
 
 /** @hime5 portfolio.og-card.site-name */
-const siteName = createElement(
-  "div",
+const siteName = block(
   {
-    style: {
-      display: "flex",
-      fontSize: sizes.siteName,
-      fontWeight: boldWeight(),
-      letterSpacing: "-0.02em",
-    },
+    display: "flex",
+    fontSize: sizes.siteName,
+    fontWeight: boldWeight(),
+    letterSpacing: "-0.02em",
   },
   site.name,
 );
 
-const siteColumn = (avatar: string): ReactNode =>
-  createElement(
-    "div",
+const siteColumn = (avatar: string): Block =>
+  block(
     {
-      style: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: sizes.siteGap,
-        flexGrow: 1,
-      },
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: sizes.siteGap,
+      flexGrow: 1,
     },
     avatarImage(avatar, sizes.siteAvatar),
     siteName,
     tracked(sectionTitles, sizes.sections),
   );
 
-export const siteElement = (avatar: string): ReactNode => stage(backdrop, siteColumn(avatar));
+export const siteElement = (avatar: string): Block => stage(backdrop, siteColumn(avatar));

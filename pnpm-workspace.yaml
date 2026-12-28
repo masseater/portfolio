@@ -28,7 +28,7 @@ catalog:
   "@r_masseater/d1-test": 0.2.2
   "@r_masseater/entry-markdown": 0.3.0
   "@r_masseater/agent-visualize": 0.2.0
-  "@r_masseater/msch": 0.207.1
+  "@r_masseater/msch": 0.212.0
   "@r_masseater/node-repo": 0.20.1
   "@r_masseater/og-card": 0.4.0
   "@r_masseater/plover": 0.6.3
@@ -52,7 +52,6 @@ catalog:
   mdast-util-directive: 3.2.1
   mdast-util-mdx-jsx: 3.2.2
   miniflare: 5.20261217.1
-  oxlint-tsgolint: 7.1.2000
   playwright-core: 1.66.1
   puppeteer-core: 26.3.0
   rehype-slug: 6.0.0
@@ -147,13 +146,11 @@ minimumReleaseAgeExclude:
   - "@distilled.cloud/*"
   - vite-plus
   - oxlint
-  - oxlint-tsgolint
   - oxfmt
   - tsrs
   - vitest
   - "@voidzero-dev/*"
   - "@oxlint/*"
-  - "@oxlint-tsgolint/*"
   - "@oxfmt/*"
   - "@oxc-project/*"
   - "@tsrs/*"

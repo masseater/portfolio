@@ -224,7 +224,8 @@ mark {
   gap: 1.5rem;
 }
 
-.key span::before {
+.key-uses::before,
+.key-user::before {
   display: inline-block;
   width: 1.75rem;
   margin-right: 0.6rem;
@@ -233,7 +234,7 @@ mark {
   vertical-align: 0.25em;
 }
 
-.key .key-user::before {
+.key-user::before {
   border-top: 2px dashed var(--ink);
 }
 
@@ -246,6 +247,11 @@ mark {
 .map {
   position: relative;
   padding: 0 var(--edge) 0 calc(var(--edge) + var(--gutter));
+}
+
+.map[data-active] {
+  --arc-opacity: 0.05;
+  --tool-opacity: 0.4;
 }
 
 .arcs {
@@ -262,24 +268,20 @@ mark {
   fill: none;
   stroke: var(--ink);
   stroke-width: 1;
-  opacity: 0.2;
+  opacity: var(--arc-opacity, 0.2);
 }
 
 .arcs circle {
   fill: var(--ink);
 }
 
-.map[data-active] .arcs path {
-  opacity: 0.05;
-}
-
-.map[data-active] .arcs path.out {
+.arcs path.out {
   stroke: var(--signal);
   stroke-width: 1.75;
   opacity: 1;
 }
 
-.map[data-active] .arcs path.in {
+.arcs path.in {
   stroke-width: 1.5;
   stroke-dasharray: 5 4;
   opacity: 0.85;
@@ -303,6 +305,7 @@ mark {
   padding: 0.5rem 0;
   cursor: pointer;
   list-style: none;
+  opacity: var(--tool-opacity, 1);
 }
 
 .tool summary::-webkit-details-marker {
@@ -321,8 +324,10 @@ mark {
   line-height: 1.4;
 }
 
-.map[data-active] .tool:not(.self, .out, .in) summary {
-  opacity: 0.4;
+.tool.self,
+.tool.out,
+.tool.in {
+  --tool-opacity: 1;
 }
 
 .tool.self .name,
@@ -363,16 +368,13 @@ mark {
 
 .start li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem clamp(2rem, 6vw, 6rem);
   padding: 2.25rem 0;
   border-top: 1px solid var(--line);
 }
 
-.start li > * {
-  min-width: 0;
-}
-
-.start li > div {
+.start div {
   display: grid;
   gap: 0.75rem;
   align-content: start;

@@ -83,32 +83,49 @@ const EMPTY = "";
 
 const part = <Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,
-  name: string,
+  names: { readonly className: string },
   ...children: readonly (Node | string)[]
 ): HTMLElementTagNameMap[Tag] => {
-  const element = document.createElement(tag);
-  element.className = `tactics-base-${name}`;
+  const element = Object.assign(document.createElement(tag), names);
   element.append(...children);
   return element;
 };
 
 const buildInfo = (): Info => {
-  const label = part("p", "info-label");
-  const name = part("h2", "info-name");
-  const text = part("p", "info-text");
-  const toLabel = part("b", "info-to-label");
-  const toValue = part("span", "info-to-value");
-  const to = part("p", "info-to", toLabel, toValue);
-  const root = part("section", "info", label, name, part("div", "info-rule"), text, to);
+  const label = part("p", { className: "tactics-base-info-label" });
+  const name = part("h2", { className: "tactics-base-info-name" });
+  const text = part("p", { className: "tactics-base-info-text" });
+  const toLabel = part("b", { className: "tactics-base-info-to-label" });
+  const toValue = part("span", { className: "tactics-base-info-to-value" });
+  const to = part("p", { className: "tactics-base-info-to" }, toLabel, toValue);
+  const root = part(
+    "section",
+    { className: "tactics-base-info" },
+    label,
+    name,
+    part("div", { className: "tactics-base-info-rule" }),
+    text,
+    to,
+  );
   root.hidden = true;
   return { root, label, name, text, to, toLabel, toValue };
 };
 
 const buildActs = (): Acts => {
-  const word = part("span", "acts-word");
-  const go = part("a", "acts-go", part("kbd", "acts-key", KEYS.go), word);
-  const back = part("button", "acts-back", part("kbd", "acts-key", KEYS.back), WORDS.back);
-  const root = part("div", "acts", back, go);
+  const word = part("span", { className: "tactics-base-acts-word" });
+  const go = part(
+    "a",
+    { className: "tactics-base-acts-go" },
+    part("kbd", { className: "tactics-base-acts-key" }, KEYS.go),
+    word,
+  );
+  const back = part(
+    "button",
+    { className: "tactics-base-acts-back" },
+    part("kbd", { className: "tactics-base-acts-key" }, KEYS.back),
+    WORDS.back,
+  );
+  const root = part("div", { className: "tactics-base-acts" }, back, go);
   back.type = "button";
   root.hidden = true;
   return { root, back, go, word };
@@ -197,7 +214,7 @@ const placeWindow = (info: Info, acts: Acts, placement: Placement): void => {
 export const createPanel = (host: HTMLElement): Panel => {
   const info = buildInfo();
   const acts = buildActs();
-  const live = part("p", "live");
+  const live = part("p", { className: "tactics-base-live" });
   live.setAttribute("aria-live", "polite");
   host.append(live);
   let filled = false;

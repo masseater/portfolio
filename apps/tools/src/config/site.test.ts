@@ -100,7 +100,7 @@ describe("map", () => {
         only(page, "#vpa summary").dispatchEvent(new Event("pointerover", { bubbles: true }));
 
         expect(idsOf(page, ".tool.self")).toStrictEqual(["vpa"]);
-        expect(idsOf(page, ".tool.out")).toContain("kestrion");
+        expect(idsOf(page, ".tool.out")).toContain("pnpm-files");
         expect(idsOf(page, ".tool.in")).toContain("msch");
       }),
     TIMEOUT_MS,

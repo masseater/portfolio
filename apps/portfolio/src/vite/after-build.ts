@@ -31,7 +31,8 @@ const packageDocs = Effect.fn(function* packageDocs(root: string) {
   const path = yield* Path.Path;
   const fs = yield* FileSystem.FileSystem;
   const workspace = yield* fs.realPath(path.join(root, "..", "..")).pipe(Effect.orDie);
-  yield* ran(root, "intent-book", [
+  yield* ran(root, "agent-visualize", [
+    "skills",
     path.join(root, "node_modules", "@r_masseater", "*"),
     path.join(workspace, "node_modules", "@r_masseater", "*"),
     "--out",

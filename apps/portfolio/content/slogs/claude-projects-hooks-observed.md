@@ -1,84 +1,84 @@
 ---
-title: "How hooks behave in Claude Projects (as of 2026-12-28)"
-description: "Which hooks run in the coordinator and threads of a Claude Project, what they can read, and when a plugin change reaches them. The note separates what was measured in a test project from what the documentation says."
+title: "Claude Projectsにおけるフックの挙動（2026-12-28時点）"
+description: "Claude Projectのコーディネーターやスレッドでどのフックが実行され、何を読み取ることができ、プラグインの変更がいつそれらに到達するか。注記では、テストプロジェクトで計測された内容と、ドキュメントに記載されている内容を区別している。"
 tags: ["Claude Code", "Claude", "プラグイン"]
 published: true
 ---
 
-A Claude Project runs two kinds of cloud session. The coordinator talks to the owner in the project chat, and threads do the work. This note records how plugin hooks behave in both. "Measured" means that the owner's Claude tried it in a test project on December 28, 2026, with Claude Code 2.1.358 in threads and 2.1.359-ccs in the coordinator[^observed]. "Documented" means that Anthropic's documentation says it. The documentation leaves much of this out, so test a behavior again before you build on it.
+Claudeプロジェクトでは、2種類のクラウドセッションが動作する。コーディネーターがプロジェクトチャットでオーナーとやり取りし、スレッドがその処理を担う。本ノートでは、プラグインフックがこれら両方においてどのように動作するかを記録する。「測定済み」とは、オーナーのClaudeが2026年12月28日のテストプロジェクトでこれを試行し、スレッドではClaude Code 2.1.358、コーディネーターでは2.1.359-ccsが使用されたことを意味する[^observed]。「ドキュメント済み」とは、Anthropicのドキュメントに記載されていることを意味する。ドキュメントではこうした内容の多くが省略されているため、ベースにする前に改めて動作をテストすること。
 
-## Hooks reach cloud threads through plugins
+## フックはプラグインを介してクラウドスレッドに到達する。
 
-Documented: a cloud thread does not run the hooks in a repository's `.claude/settings.json`. It loads the plugins that are enabled for the claude.ai account[^projects-docs]. Measured: a private plugin with only hooks and Markdown files reached both the coordinator and the threads, and the Markdown that its SessionStart hook printed entered the conversation.
+ドキュメント済み：クラウドスレッドはリポジトリの `.claude/settings.json` にあるフックを実行しない。claude.ai アカウント[^projects-docs]で有効化されているプラグインを読み込む。計測済み：フックとMarkdownファイルのみを含むプライベートプラグインが、コーディネーターとスレッドの両方に到達し、SessionStart フックが出力したMarkdownが会話に組み込まれた。
 
-## The project ID first appears in UserPromptSubmit
+## プロジェクトIDはUserPromptSubmitに最初に表示される。
 
-All of this was measured.
+これらすべてが計測された。
 
-| Session                            | Hooks that ran                                                                        |
-| ---------------------------------- | ------------------------------------------------------------------------------------- |
-| New thread                         | SessionStart, UserPromptSubmit, then Stop                                             |
-| Coordinator woken after a gap      | SessionStart (`resume`) and UserPromptSubmit at almost the same time, in either order |
-| Coordinator woken again soon after | UserPromptSubmit only                                                                 |
+| セッション                                       | 実行されたフック                                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| 新規スレッド                                     | SessionStart、UserPromptSubmit、Stop                                               |
+| コーディネーターは空白期間を経て目覚めた。       | SessionStart (`resume`) と UserPromptSubmit をほぼ同時に、どちらの順序でも実行する |
+| コーディネーターはその後すぐに再び目を覚ました。 | UserPromptSubmitのみ                                                               |
 
-At SessionStart in a new thread, the transcript file has 0 lines, and the hook cannot read the project's ID, name or instructions. At the first UserPromptSubmit, the `prompt` field contains the ID, which starts with `chan_`, and the transcript contains the ID, name, description and full instructions. No environment variable holds the ID.
+新しいスレッドの SessionStart において、トランスクリプトファイルは 0 行であり、フックはプロジェクトの ID、名称、または指示を読み取ることができない。最初の UserPromptSubmit では、`prompt` フィールドに `chan_` で始まる ID が含まれ、トランスクリプトには ID、名称、説明、および詳細な指示が含まれる。環境変数に ID を保持するものはない。
 
-A coordinator's hooks cannot see the transcript file at all. A hook that must work in both kinds of session has to read the ID from `prompt`. The shared folder `/mnt/project-files` can be read and written from SessionStart in both.
+コーディネーターのフックは、トランスクリプトファイルを全く参照できない。両方の種類のセッションで動作する必要があるフックは、`prompt`からIDを読み取る必要がある。共有フォルダ `/mnt/project-files` は、どちらの場合でも SessionStart から読み書き可能である。
 
-## Changed instructions do not reach running threads
+## 変更された命令は実行中のスレッドに到達しない
 
-Documented: changes to the instructions reach new threads, not threads that are already running[^projects-docs]. The measurement agreed.
+文書化済み：命令の変更は、既に実行中のスレッドではなく、新しいスレッドに反映される[^projects-docs]。測定結果に合意。
 
-Measured: when the owner changes the name, description or instructions on the settings screen, the coordinator wakes with a `settings-changed` event and UserPromptSubmit runs. A new name or description arrives in full. New instructions are cut off partway, with a note to read them again with `get_project_settings`. The old value is not included.
+計測：オーナーが設定画面で名前、説明、または指示を変更した際、コーディネーターが `settings-changed` イベントでウェイクアップし、UserPromptSubmit が実行される。新しい名前または説明が全文で表示される。新しい指示は途中で切り詰められ、`get_project_settings` で再度読み取るよう通知される。元の値は含まれない。
 
-When the coordinator itself changes the instructions with `update_project_settings`, no `settings-changed` event arrives. A hook that tracks changes also has to watch PostToolUse for that tool.
+コーディネーター自身が `update_project_settings` で指示を変更しても、`settings-changed` イベントは発生しない。変更を追跡するフックは、そのツールの PostToolUse も監視する必要がある。
 
-After a compaction, the latest instructions enter the conversation, but they are not there yet when SessionStart (`compact`) runs.
+コンパクション後、最新の命令が会話に導入されるが、SessionStart (`compact`) が実行される時点ではまだ存在しない。
 
-## Hooks can call MCP tools without the model
+## フックはモデルなしでMCPツールを呼び出せる。
 
-A hook of type `mcp_tool` calls an MCP tool directly. Documented: hooks of this type are skipped at SessionStart when a session launches or resumes, because the MCP servers are not available yet[^hooks-docs].
+`mcp_tool` 型のフックは、MCPツールを直接呼び出す。ドキュメント：この型のフックは、セッションの起動または再開時にセッションサーバーがまだ利用できないため、SessionStart でスキップされる[^hooks-docs]。
 
-Measured in a thread:
+スレッド内で計測：
 
-- UserPromptSubmit and PostToolUse hooks could call the project's built-in `list_threads` tool. The result entered the conversation from UserPromptSubmit, but not from PostToolUse.
-- A hook could call a read-only tool of the owner's custom connector.
-- `memory_write` was refused with `not available to a hook in this session`.
-- `get_project_settings` and `list_projects` were refused with `only the project's channel session can call this tool`. Only the coordinator can call them.
+- UserPromptSubmit および PostToolUse のフックは、プロジェクト内蔵の `list_threads` ツールを呼び出す可能性がある。その結果は UserPromptSubmit からは会話に入力されたが、PostToolUse からは入力されなかった。
+- フックは、所有者が作成したカスタムコネクタの読み取り専用ツールを呼び出すことができる。
+- `memory_write` は `not available to a hook in this session` で拒否された。
+- `get_project_settings` と `list_projects` は、`プロジェクトのチャンネルセッションのみがこのツールを呼び出せる` という条件により拒否された。これらを呼び出せるのはコーディネーターのみである。
 
-## Plugin changes arrived through merged pull requests
+## マージ済みのプルリクエストを通じてプラグインの変更が反映された。
 
-Measured: claude.ai picked up a merged pull request 3 to 7 seconds after the merge, without a version bump in `plugin.json`. None of three direct pushes to main was picked up, although automatic sync was on. The longest wait was about 13 minutes, and the other two were followed by the next change within about 5 minutes. The first of the three appears to have come in only when the owner pressed "Check for updates" on the plugin screen.
+計測結果：Claude.aiはマージから3〜7秒後にマージ済みのプルリクエストを検知したが、`plugin.json`のバージョンは更新されなかった。自動同期は有効だったものの、mainへの3回の直接プッシュはいずれも検知されなかった。最長の待機時間は約13分で、続く2件も約5分以内に次の変更が行われた。3件のうち1件は、オーナーがプラグイン画面で「Check for updates」を押した際にのみ発生した模様である。
 
-This does not match the documentation for organization marketplaces, which says that the marketplace syncs each time someone pushes to the default branch[^org-sync]. The test used a personal account, and the cause of the difference is unknown.
+これは、マーケットプレイスがデフォルトブランチ[^org-sync]にプッシュするたびに同期されるという、組織向けマーケットプレイスのドキュメントとは一致しない。テストでは個人アカウントを使用したため、差異の原因は不明である。
 
-A thread started after the sync has the new version from the beginning. A running coordinator did not have it after about 10 minutes. It had it when it next woke after a gap of about 30 minutes. What triggers the update is unknown.
+同期後に開始されたスレッドは、最初から新バージョンが適用されている。稼働中のコーディネーターは、約10分後には適用されていなかった。約30分の間隔を置いて次に起動した際には、適用されていた。更新のトリガーが何であるかは不明である。
 
-Renaming the marketplace repository stops the sync until it is registered again under the new name. The dependencies of synced plugins have problems of their own, which [an earlier note](/slog/synced-plugin-hooks) covers.
+マーケットプレイスのリポジトリ名を変更すると、新しい名前で再度登録されるまで同期が停止する。同期されるプラグインの依存関係自体にも問題があり、これについては[以前の記事](/slog/synced-plugin-hooks)で解説している。
 
-## A finished background command wakes an idle thread
+## 完了したバックグラウンドコマンドは、アイドル状態のスレッドをウェイクアップする。
 
-Documented: an idle project wakes for a scheduled task, a watched pull request or the end of a usage limit[^projects-docs].
+ドキュメント済み：アイドル状態のプロジェクトが、スケジュール済みタスク、監視対象のプルリクエスト、または利用制限の終了によってウェイクアップする[^projects-docs]。
 
-Measured: an idle thread also wakes when a command that it left running in the background ends. A background command waited for a notification from outside, and about 25 minutes later the notification ended it. The thread woke within 5 seconds. A background command can run for at most 2 hours.
+測定：アイドル状態のスレッドは、バックグラウンドで実行していたコマンドが終了した際にもウェイクアップする。バックグラウンドコマンドは外部からの通知を待機し、約25分後にその通知によって終了した。スレッドは5秒以内にウェイクアップした。バックグラウンドコマンドの実行時間は最大2時間である。
 
-Scheduled tasks can also be started from outside through an API, with a limit on tasks that belong to a project. [Another note](/slog/start-project-task-from-outside) covers that.
+スケジュール済みタスクは、API経由で外部からも起動でき、プロジェクトに属するタスクには制限がある。[別の注記](/slog/start-project-task-from-outside)でその点について触れている。
 
-## Network access depends on the environment
+## ネットワークアクセスは環境に依存する
 
-Measured: in the test project, `curl` from Bash to `example.com` and `workers.dev` stopped with 403 in both the coordinator and a thread. In a thread of another project on the same day, `example.com` returned 200 and `workers.dev` returned 301. Each cloud environment has its own network access setting[^projects-docs], so a hook that sends data out can work in one project and fail in another.
+測定結果：テストプロジェクトでは、Bashから`example.com`への`curl`および`workers.dev`の実行が、コーディネーターとスレッドの両方で403で停止した。同日に別のプロジェクトのスレッドで実行したところ、`example.com`は200を、`workers.dev`は301を返した。各クラウド環境には独自のネットワークアクセス設定[^projects-docs]があるため、データを送信するフックがあるプロジェクトでは正常に動作しても、別のプロジェクトでは失敗することがある。
 
-## Projects cannot be created by Claude
+## Claudeではプロジェクトを作成できない
 
-Measured: neither the coordinator nor a thread has a tool that creates a project. The documentation's list of hook events has none for the creation of a project either[^hooks-docs].
+測定結果：コーディネーターおよびスレッドのいずれにも、プロジェクトを作成するツールは存在しない。ドキュメントのフックイベント一覧にも、プロジェクト作成用のものは記載されていない[^hooks-docs]。
 
-Documented: the first message to another project needs the owner's permission. After "Always allow", the two projects can message each other from then on. A paused project accepts no messages, new threads or scheduled tasks[^projects-docs].
+ドキュメント：別のプロジェクトへの最初のメッセージにはオーナーの許可が必要である。「Always allow」の後、2つのプロジェクトはそれ以降、互いにメッセージをやり取りできる。一時停止中のプロジェクトは、メッセージ、新規スレッド、またはスケジュール済みタスクを受け付けない[^projects-docs]。
 
-## Not tested yet
+## 未テスト
 
-- Whether a coordinator's hook can call the tools of a custom connector
-- Whether auto mode treats a permission written in the project instructions as the owner's approval. The documentation says that even `CLAUDE.md` might not count[^auto-mode]
-- Whether plugin hooks run in Claude Duet
+- コーディネーターのフックがカスタムコネクタのツールを呼び出せるかどうか
+- オートモードが、プロジェクトの指示書に記載された権限を所有者の承認として扱うかどうか。ドキュメントによれば、`CLAUDE.md` でさえカウントされない可能性がある[^auto-mode]
+- Claude Duetでプラグインフックが動作するかどうか
 
 [^observed]: masseater/agent-plugins #886. https://github.com/masseater/agent-plugins/pull/886
 

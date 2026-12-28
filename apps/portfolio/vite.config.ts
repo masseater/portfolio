@@ -50,7 +50,6 @@ export default defineConfig({
       },
     },
   },
-  build: { assetsInlineLimit: 0 },
   preview: { host: "127.0.0.1" },
   test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [...portfolioPlugins()],

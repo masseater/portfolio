@@ -38,7 +38,7 @@
     "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@r_masseater/agent-visualize": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
-    "@r_masseater/d1-test": "catalog:",
+    "@r_masseater/kelvorin": "catalog:",
     "@resvg/resvg-js": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",

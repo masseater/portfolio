@@ -1,9 +1,9 @@
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 
-/** @hime5 portfolio.entry.cascade.column-x */
+/** @hime5 portfolio.cascade.column-x */
 export const columnX = { left: 16, right: 276 } as const;
 
-export type Column = keyof typeof columnX;
+type Column = keyof typeof columnX;
 
 /** @hime5 portfolio.entry.cascade.stage */
 export type Stage = Readonly<{ id: string; label: string; rows: number }>;

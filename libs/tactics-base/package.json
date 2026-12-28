@@ -19,7 +19,6 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@r_masseater/react-ui": "catalog:",
     "@types/three": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "dejavu-fonts-ttf": "catalog:",

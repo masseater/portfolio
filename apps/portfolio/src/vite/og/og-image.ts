@@ -1,7 +1,6 @@
 import { loadFonts, renderPng, sansFontFiles } from "@r_masseater/og-card/render";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
-import type { ReactNode } from "react";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
 
@@ -9,7 +8,7 @@ import { site } from "#/config/index.ts";
 import { categories, categoryDirectory, entryOgImagePath } from "#/entry/index.server.ts";
 
 import { cardBackdropElement, cardElement, siteElement } from "./og-card.ts";
-import type { Card, CardArt } from "./og-card.ts";
+import type { Block, Card, CardArt } from "./og-card.ts";
 
 /** @hime5 portfolio.og-image.client-environment */
 const CLIENT_ENVIRONMENT = "client";
@@ -115,7 +114,7 @@ const toFileName = (path: string): string => {
 
 const itemsOf =
   (cards: readonly Card[]) =>
-  (art: CardArt): readonly Readonly<{ element: ReactNode; fileName: string }>[] =>
+  (art: CardArt): readonly Readonly<{ element: Block; fileName: string }>[] =>
     pipe(
       cards,
       Arr.map((card) => ({
@@ -135,8 +134,7 @@ const renderCards = (source: Source): Effect.Effect<readonly Png[]> =>
     { concurrency: 1 },
   ).pipe(
     Effect.flatMap(({ cards, avatar, fonts }) => {
-      const pngOf = (element: ReactNode): Effect.Effect<Uint8Array> =>
-        renderPng({ fonts, element });
+      const pngOf = (element: Block): Effect.Effect<Uint8Array> => renderPng({ fonts, element });
       return pngOf(cardBackdropElement).pipe(
         Effect.map((png) => itemsOf(cards)({ avatar, backdrop: dataUrlOf(png) })),
         Effect.flatMap((items) =>

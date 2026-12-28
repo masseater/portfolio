@@ -1,4 +1,4 @@
-import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
+import { browserTest } from "@r_masseater/msch/browser-test";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({

@@ -1,7 +1,7 @@
 import { ownerSiteRun, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
+import { browserTest } from "@r_masseater/msch/browser-test";
 import { ogImageTags } from "@r_masseater/og-card/head";
 import { siteOgImage } from "@r_masseater/og-card/vite";
-import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
 import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";

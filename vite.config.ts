@@ -4,17 +4,6 @@ export default defineConfig({
   msch: { usage: { endpoint: "https://telemetry.masseater.dev" } },
   fallow: {
     production: true,
-    framework: [
-      {
-        name: "effect-ui-site",
-        enablers: ["effect"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/entry.{server,client}.ts"],
-      },
-    ],
-    rules: {
-      "coverage-gaps": "off",
-    },
   },
   textlint: {
     filters: { allowlist: { allow: ["個人情報保護法", "国立情報学研究所", "Beat This!"] } },

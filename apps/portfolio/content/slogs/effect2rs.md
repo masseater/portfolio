@@ -5,7 +5,7 @@ tags: ["Effect", "Rust", "TypeScript", "Tauri"]
 published: true
 ---
 
-[effect2rs](https://github.com/masseater/schema-bindings/tree/main/libs/schema-bindings) は、Effect Schema から serde derive を用いて Rust の型を生成する。私のデスクトップアプリは Tauri で構築されており、Rust プロセスの前に TypeScript のウェブ側を配置し、両者間のすべてのメッセージは 2 回型付けされていた。1 回は Effect Schema として、そしてもう 1 回は手書きの Rust 構造体としてだ。effect2rs は Effect Schema を唯一の定義とし、そこから Rust 側を生成する。自分用に構築したため、npm には掲載していない。
+[effect2rs](https://github.com/masseater/schema-bindings/tree/main/libs/schema-bindings) はEffect Schema から serde derive を用いて Rust の型を生成する。私のデスクトップアプリは Tauri で構築されており、Rust プロセスの前に TypeScript のウェブ側を配置し、両者間のすべてのメッセージは 2 回型付けされていた。1 回は Effect Schema として、そしてもう 1 回は手書きの Rust 構造体としてだ。effect2rs は Effect Schema を唯一の定義とし、そこから Rust 側を生成する。自分用に構築したため、npm には掲載していない。
 
 ## Effect SchemaからRustモジュールへ
 
@@ -85,7 +85,7 @@ impl Stem {
 
 ## 何が何になるか
 
-effect2rsは、SchemaをまずJSON Schemaに変換するのではなく、Effect v4独自のスキーマ表現である`SchemaRepresentation`を読み込む。これにより、識別子や整数チェックは記述されたままRust側に引き継がれる。
+effect2rsはSchemaをまずJSON Schemaに変換するのではなく、Effect v4独自のスキーマ表現である`SchemaRepresentation`を読み込む。これにより、識別子や整数チェックは記述されたままRust側に引き継がれる。
 
 | Effect Schema                                  | Rust                                                                            |
 | ---------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -102,11 +102,11 @@ Rustのキーワードは生の識別子になる。生の識別子にならな�
 
 ## 拒否するケース
 
-effect2rsは、推測ではなく`UnsupportedSchema`とスキーマのパスを指定して失敗する。独自の`identifier`を持たず別の構造体の中にネストされた構造体は、Rustが名前を必要とするため、`Track.meta`で失敗する。文字列と数値のユニオンは失敗し、数値リテラルのユニオンも同様に失敗する。Effectは、同じ識別子を持つ2つ目のスキーマをひっそりと`Name_1`にリネームするため、effect2rsもそれをエラーとして報告する。
+effect2rsは推測ではなく`UnsupportedSchema`とスキーマのパスを指定して失敗する。独自の`identifier`を持たず別の構造体の中にネストされた構造体は、Rustが名前を必要とするため、`Track.meta`で失敗する。文字列と数値のユニオンは失敗し、数値リテラルのユニオンも同様に失敗する。Effectは同じ識別子を持つ2つ目のスキーマをひっそりと`Name_1`にリネームするため、effect2rsもそれをエラーとして報告する。
 
-## チェックでは、古い出力や手書きのコピーは拒否される
+## チェックでは古い出力や手書きのコピーは拒否される
 
-`checkRust` は、生成された各ファイルを、現在のスキーマが生成する内容と比較する。ファイルが欠落しているか異なっている場合は `StaleRust` で失敗し、生成済みファイルが既に宣言している名前を同一ディレクトリ内の別の `.rs` ファイルも宣言している場合は `HandWrittenCopies` で失敗する。2つ目の失敗により、Rust 開発者または AI が生成済みの構造体の隣に構造体を手入力できなくなる。
+`checkRust` は生成された各ファイルを、現在のスキーマが生成する内容と比較する。ファイルが欠落しているか異なっている場合は `StaleRust` で失敗し、生成済みファイルが既に宣言している名前を同一ディレクトリ内の別の `.rs` ファイルも宣言している場合は `HandWrittenCopies` で失敗する。2つ目の失敗により、Rust 開発者または AI が生成済みの構造体の隣に構造体を手入力できなくなる。
 
 ## 両者の違い
 

@@ -67,7 +67,7 @@ Microsoft の `microsoft/skills`（約175本）にも監査系は無く、ある
 
 各社で「セキュリティスキル」の指すものがかなり違う。Cloudflare と OpenAI はコードを読む監査・レビューの型、Google はクラウド運用、Sentry は自分たちの開発現場の型、Cisco は自社製品の操作だ。同じ SKILL.md という器でも、中身はその会社の本業の写し絵になっている。
 
-個人的に一番持ち帰る価値があったのは、Cloudflare の「検証役は発見者と分ける」「証拠が無ければ深刻度を付けない」という規律だった。スキルは、プロンプトの束から仕事の作法を配る形へ移りつつある。
+個人的に一番持ち帰る価値があったのは、Cloudflare の「検証役は発見者と分ける」「証拠が無ければ深刻度を付けない」という規律だった。スキルはプロンプトの束から仕事の作法を配る形へ移りつつある。
 
 [^cloudflare-skill]: Cloudflare, security-audit-skill https://github.com/cloudflare/security-audit-skill
 

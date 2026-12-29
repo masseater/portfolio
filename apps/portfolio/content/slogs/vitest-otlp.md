@@ -5,7 +5,7 @@ tags: ["OpenTelemetry", "Vitest", "Vite+", "Testing"]
 published: true
 ---
 
-[@r_masseater/vitest-otlp](https://www.npmjs.com/package/@r_masseater/vitest-otlp) は、テスト中に OTLP を受け取る Vitest プラグインである。これにより、テストでは、テスト対象のコードが実際にネットワーク経由でエクスポートしたスパン、ログレコード、およびメトリクスをアサートできる。また、こうしたテストは、自動インストルメンテーションや `OTEL_*` 環境変数が機能していることも示すが、これはインメモリエクスポーターを用いたテストでは確認できない。ここで説明するバージョンは 0.2.0 であり、[Vite+](https://viteplus.dev/) および Node.js 26 以降を必要とする。
+[@r_masseater/vitest-otlp](https://www.npmjs.com/package/@r_masseater/vitest-otlp) はテスト中に OTLP を受け取る Vitest プラグインである。これにより、テストでは、テスト対象のコードが実際にネットワーク経由でエクスポートしたスパン、ログレコード、およびメトリクスをアサートできる。また、こうしたテストは、自動インストルメンテーションや `OTEL_*` 環境変数が機能していることも示すが、これはインメモリエクスポーターを用いたテストでは確認できない。ここで説明するバージョンは 0.2.0 であり、[Vite+](https://viteplus.dev/) および Node.js 26 以降を必要とする。
 
 ```ts
 import { otlp } from "@r_masseater/vitest-otlp";
@@ -30,7 +30,7 @@ export default defineConfig({
 
 短い遅延は、見た目以上に重要である。OpenTelemetryの仕様では、バッチスパンプロセッサのデフォルト遅延は5,000 ms[^otel-env]に設定されている。このデフォルト設定では、バッチがまだ送信されていないため、1つのスパンを5秒間待機するテストは失敗する。実際に`OTEL_BSP_SCHEDULE_DELAY=5000`でこのテストを実行したところ、`Expected 1 spans within 5s, received 0 matching of 0.`と表示され、失敗した。
 
-レシーバーは、gzip圧縮の有無にかかわらずprotobufおよびJSONを読み込み、opentelemetry-proto v1.11.1のprotobuf-esによって生成されたコードを用いてprotobufをデコードする。モックコレクターパッケージやDockerコンテナは使用しない。
+レシーバーはgzip圧縮の有無にかかわらずprotobufおよびJSONを読み込み、opentelemetry-proto v1.11.1のprotobuf-esによって生成されたコードを用いてprotobufをデコードする。モックコレクターパッケージやDockerコンテナは使用しない。
 
 ## テストは想定通りに待機する
 
@@ -56,7 +56,7 @@ test("checkout is traced", () =>
   }).pipe(Effect.runPromise));
 ```
 
-上記の`NodeSDK`はオプションを一切指定しない。セットアップファイルが書き込んだ環境からエンドポイントとエクスポーターを読み込み、テストの結果、その動作が確認されている。`clearTelemetry`は、同一ファイル内のケース間でレシーバーを空にする。
+上記の`NodeSDK`はオプションを一切指定しない。セットアップファイルが書き込んだ環境からエンドポイントとエクスポーターを読み込み、テストの結果、その動作が確認されている。`clearTelemetry`は同一ファイル内のケース間でレシーバーを空にする。
 
 ## テストに約60 ms追加される
 
@@ -84,7 +84,7 @@ test("checkout is traced", () =>
 
 ## Weaverによるセマンティック規約の確認
 
-`otlp({ semconv: true })` は、受信したすべてのアイテムを OpenTelemetry のセマンティック規約に照らして検証する。グローバル設定で 1 つの [Weaver](https://github.com/open-telemetry/weaver) ライブチェックを開始し、各レシーバーが受信した内容を gRPC 経由で転送する。最終的に、レポートの判定結果が `failOn` 以上となった場合に実行は失敗する。デフォルトのレジストリはセマンティック規約 v1.45.0 であり、`weaver` バイナリを `PATH` に含める必要がある。
+`otlp({ semconv: true })` は受信したすべてのアイテムを OpenTelemetry のセマンティック規約に照らして検証する。グローバル設定で 1 つの [Weaver](https://github.com/open-telemetry/weaver) ライブチェックを開始し、各レシーバーが受信した内容を gRPC 経由で転送する。最終的に、レポートの判定結果が `failOn` 以上となった場合に実行は失敗する。デフォルトのレジストリはセマンティック規約 v1.45.0 であり、`weaver` バイナリを `PATH` に含める必要がある。
 
 ## Miniflare 配下の Cloudflare Workers
 
@@ -116,6 +116,6 @@ test("caching writes to KV", () =>
   }).pipe(Effect.runPromise));
 ```
 
-ローカルでは、Miniflare はワーカーのスクリプト名を tail に報告しないため、これらのスパンの `service.name` は `worker` となる。
+ローカルではMiniflare はワーカーのスクリプト名を tail に報告しないため、これらのスパンの `service.name` は `worker` となる。
 
 [^otel-env]: [Environment Variable Specification, OpenTelemetry](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/)

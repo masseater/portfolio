@@ -5,7 +5,7 @@ tags: ["Vite+", "Vite Task", "Cloudflare"]
 published: true
 ---
 
-[Vite Task](https://github.com/voidzero-dev/vite-task)は、Vite+の`vp run`を支えるタスクランナーである。タスクが読み込んだファイルや環境変数を記録し、変更されていない場合に出力を再生する[^vite-run]。ドキュメントにはローカルキャッシュのみが記載されている。新しい CI ランナーや新しいクラウドセッションは、空のキャッシュで始まり、すべてのタスクを最初から実行する。
+[Vite Task](https://github.com/voidzero-dev/vite-task)はVite+の`vp run`を支えるタスクランナーである。タスクが読み込んだファイルや環境変数を記録し、変更されていない場合に出力を再生する[^vite-run]。ドキュメントにはローカルキャッシュのみが記載されている。新しい CI ランナーや新しいクラウドセッションは、空のキャッシュで始まり、すべてのタスクを最初から実行する。
 
 ## vpにおけるクライアント
 
@@ -24,17 +24,17 @@ vpはそのURL配下の3つのエンドポイントを呼び出す。
 | `GET /blob/{id}` | なし                                      | 出力アーカイブをダウンロードする |
 | `POST /store`    | `metadata` および `blob` を含む multipart | エントリをアップロードする       |
 
-vpは、CIにおいても`fetch`や`blob`に`Authorization`ヘッダーを送信しない。GitHub ActionsのOIDCトークンを保持するのは`store`のみであり、その対象はエンドポイントURL自体である。JWT ではないトークンは「failed to authenticate」と失敗する。エントリが一致すると、vpは `remote cache hit, replaying` と出力する。
+vpはCIにおいても`fetch`や`blob`に`Authorization`ヘッダーを送信しない。GitHub ActionsのOIDCトークンを保持するのは`store`のみであり、その対象はエンドポイントURL自体である。JWT ではないトークンは「failed to authenticate」と失敗する。エントリが一致すると、vpは `remote cache hit, replaying` と出力する。
 
-VoidZero独自のサーバーである[vite-plus-remote-cache-cloudflare](https://github.com/voidzero-dev/vite-plus-remote-cache-cloudflare)では、同一の3つのエンドポイントと同一のルールが定義されている。誰でも有効化された名前空間を読み取ることができ、登録済みリポジトリのメインブランチへのプッシュのみが書き込み可能である[^vp-remote-cache-cloudflare]。11月18日現在、READMEには依然として「このプロジェクトは作成中であり、まだ利用可能な状態ではない」と記載されている。
+VoidZero独自のサーバーである[vite-plus-remote-cache-cloudflare](https://github.com/voidzero-dev/vite-plus-remote-cache-cloudflare)では、同一の3つのエンドポイントと同一のルールが定義されている。誰でも有効化された名前空間を読み取れ、登録済みリポジトリのメインブランチへのプッシュのみが書き込み可能である[^vp-remote-cache-cloudflare]。11月18日現在、READMEには依然として「このプロジェクトは作成中であり、まだ利用可能な状態ではない」と記載されている。
 
 読み取りにはトークンが伴わないため、サーバーは誰が読み取っているかを判別できない。プライベートリポジトリのキャッシュは、URLを知っている人なら誰でも読み取れる。masseater.dev は公開されているため、この点は問題にならないが、非公開のリポジトリはこのプロトコルを利用できない。
 
 ## Worker
 
-masseater.dev は、`task-cache.masseater.dev` にある独自の Worker からプロトコルを提供する。エントリのインデックスはD1にある。最大256 KiBの値もD1に格納され、より大容量の出力アーカイブはR2に送られる。
+masseater.dev は`task-cache.masseater.dev` にある独自の Worker からプロトコルを提供する。エントリのインデックスはD1にある。最大256 KiBの値もD1に格納され、より大容量の出力アーカイブはR2に送られる。
 
-Workerは、僕が所有するリポジトリのメインブランチで実行したGitHub ActionsのOIDCトークンがある場合にのみ、`store`を受け付ける。名前空間はリポジトリ名である。各ストアではリポジトリが公開されているかどうかも記録されており、`fetch` は公開名前空間に対してのみ応答する。
+Workerは僕が所有するリポジトリのメインブランチで実行したGitHub ActionsのOIDCトークンがある場合にのみ、`store`を受け付ける。名前空間はリポジトリ名である。各ストアではリポジトリが公開されているかどうかも記録されており、`fetch` は公開名前空間に対してのみ応答する。
 
 R2とD1には使用量制限がないため、Workerは自身の使用量をカウントする。D1にはアップロードごとおよびR2の読み取りごとに1行ずつ保持し、30分ごとのcronジョブで古い行や期限切れのエントリを削除する。上限は Worker のソースの1つのファイルに書かれている。
 
@@ -65,7 +65,7 @@ CIではメインブランチがリモートキャッシュに書き込むが、
 | 保存済みエントリ以降に変更された入力 | 15     |
 | キャッシュ無効                       | 2      |
 
-vpは1,949秒の短縮を報告し、検証全体には34分21秒かかった。ヒットしたのは主に、`vp test` や `vp pack` といった TypeScript パッケージのテストやビルドだった。エントリのない68件のタスクのうち、58件がcargo タスクであった。vpは、実際にタスクを実行している時にのみエントリを保存する。CIでは、ほとんどのタスクがGitHub Actionsのキャッシュによって処理されるため、Workerの公開後に変更されていないタスクにはまだリモートエントリが存在しない。
+vpは1,949秒の短縮を報告し、検証全体には34分21秒かかった。ヒットしたのは主に、`vp test` や `vp pack` といった TypeScript パッケージのテストやビルドだった。エントリのない68件のタスクのうち、58件がcargo タスクであった。vpは実際にタスクを実行している時にのみエントリを保存する。CIではほとんどのタスクがGitHub Actionsのキャッシュによって処理されるため、Workerの公開後に変更されていないタスクにはまだリモートエントリが存在しない。
 
 [^vite-run]: Vite+ - Run. https://viteplus.dev/guide/run
 

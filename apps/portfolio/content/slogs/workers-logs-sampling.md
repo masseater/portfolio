@@ -39,7 +39,7 @@ Cloudflare の Worker では、記録するリクエストの割合を設定で�
 サンプリングの設定はプロダクトによるからオプションで調整できるようにすること
 :::
 
-`withWorkersTracing` は、Alchemy のプロバイダーにトレース設定を足す関数だ。これに `traceSampleRate` と `logSampleRate` のオプションを加え、`@r_masseater/masseater-utils` 0.13.0 として出した（[ecosystems#408](https://github.com/masseater/ecosystems/pull/408)）。オプションを渡さない Worker の挙動は変えていない。masseater.dev では、スタックごとにサンプリング率を渡せる `sampledStackProps` を用意し、件数の多い Worker から絞った（[masseater.dev#2150](https://github.com/masseater/masseater.dev/pull/2150)）。
+`withWorkersTracing` は Alchemy のプロバイダーにトレース設定を足す関数だ。これに `traceSampleRate` と `logSampleRate` のオプションを加え、`@r_masseater/masseater-utils` 0.13.0 として出した（[ecosystems#408](https://github.com/masseater/ecosystems/pull/408)）。オプションを渡さない Worker の挙動は変えていない。masseater.dev では、スタックごとにサンプリング率を渡せる `sampledStackProps` を用意し、件数の多い Worker から絞った（[masseater.dev#2150](https://github.com/masseater/masseater.dev/pull/2150)）。
 
 | Worker            | トレース | ログ |
 | ----------------- | -------- | ---- |

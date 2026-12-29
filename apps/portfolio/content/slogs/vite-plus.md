@@ -5,7 +5,7 @@ tags: ["Vite+", "TypeScript", "ツールチェーン"]
 published: true
 ---
 
-TypeScriptのリポジトリには、[ESLint](https://eslint.org/)、[Prettier](https://prettier.io/)、[Vitest](https://vitest.dev/)、[lint-staged](https://github.com/lint-staged/lint-staged)、Node.jsのバージョンマネージャー、そしてタスクランナーが共存しており、それぞれに独自の設定ファイルが用意されている。[Vite+](https://viteplus.dev/)では、これらが `vp` という単一のコマンドと、`vite.config.ts`[^vite-guide-getting-started] という単一の設定ファイルにまとめられている。[VoidZero](https://voidzero.dev/)によって開発され、MITライセンス[^announcing-vite-1-0]で公開されている。Viteの後継ではなく、単一のコマンドでVite、Vitest、Oxc、および[Rolldown](https://rolldown.rs/)を呼び出すためのレイヤーである[^announcing-vite-1-0]。
+TypeScriptのリポジトリには、[ESLint](https://eslint.org/)、[Prettier](https://prettier.io/)、[Vitest](https://vitest.dev/)、[lint-staged](https://github.com/lint-staged/lint-staged)、Node.jsのバージョンマネージャー、そしてタスクランナーが共存しており、それぞれに独自の設定ファイルが用意されている。[Vite+](https://viteplus.dev/)ではこれらが `vp` という単一のコマンドと、`vite.config.ts`[^vite-guide-getting-started] という単一の設定ファイルにまとめられている。[VoidZero](https://voidzero.dev/)によって開発され、MITライセンス[^announcing-vite-1-0]で公開されている。Viteの後継ではなく、単一のコマンドでVite、Vitest、Oxc、および[Rolldown](https://rolldown.rs/)を呼び出すためのレイヤーである[^announcing-vite-1-0]。
 
 | コマンド                        | 内部で動作するもの                                                                                                   |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -64,7 +64,7 @@ src/bad.ts:3:12: error eslint(eqeqeq): Expected === and instead saw ==
 
 ## Vite Task
 
-`vp run <name>` は、`package.json` 内のスクリプトと `run.tasks` で定義されたタスクの両方を実行できる。違いはキャッシュだ。`run.tasks` のタスクはデフォルトでキャッシュされるが、スクリプトは `--cache` を指定したときのみキャッシュされる[^vite-run]。
+`vp run <name>` は `package.json` 内のスクリプトと `run.tasks` で定義されたタスクの両方を実行できる。違いはキャッシュだ。`run.tasks` のタスクはデフォルトでキャッシュされるが、スクリプトは `--cache` を指定したときのみキャッシュされる[^vite-run]。
 
 上記の設定では、`gen` は `src/words.txt` を読み込み `out/count.json` を書き込み、`report` はそれを読み込む。1回目は両方とも動く。
 
@@ -103,7 +103,7 @@ $ node report.mjs ○ cache miss: 'out/count.json' modified, executing
 report: {"count":4}
 ```
 
-設定には `src/words.txt` が入力として記載されていない。これは、タスク実行中に読み込まれたファイル、存在確認されたパス、および列挙されたディレクトリが記録され、次のキャッシュ判定に利用されるためである[^vite-task-caching]。`cache.output` で記述された `out/**` はキャッシュヒット時に復元されるため、`report` は `gen` が生成したものを読み取ることができる。
+設定には `src/words.txt` が入力として記載されていない。これはタスク実行中に読み込まれたファイル、存在確認されたパス、および列挙されたディレクトリが記録され、次のキャッシュ判定に利用されるためである[^vite-task-caching]。`cache.output` で記述された `out/**` はキャッシュヒット時に復元されるため、`report` は `gen` が生成したものを読み取れる。
 
 環境変数の読み取り値のみは実行時に記録できないため、キャッシュキーに含めるものは `cache.env`、キーに含めずタスクへ渡すものは `cache.untrackedEnv` で指定する[^vite-task-caching]。`dependsOn` では、`package#task` という形式で他のパッケージのタスクも指定でき、`vp run -r <task>` を実行すると、ワークスペース全体を依存関係の順に実行する[^vite-run]。
 

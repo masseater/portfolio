@@ -5,7 +5,7 @@ tags: ["Effect", "TypeScript", "tsrs", "Rust"]
 published: true
 ---
 
-masseater.dev は、TypeScript 7 の Rust 移植版である [tsrs](https://github.com/oxc-project/tsrs) で型チェックを行っており、そのコードの大部分は [Effect](https://effect.website/) で記述されている。これが機能するのは、`floatingEffect`（作成されて実行されることのない Effect）といった Effect の診断が tsrs 内で実行されるからに他ならない。誰がどのようにしてそれを実現したのかを知りたかったため、2026年11月18日までのリポジトリ、Issue、プルリクエストを読み込んだ。
+masseater.dev はTypeScript 7 の Rust 移植版である [tsrs](https://github.com/oxc-project/tsrs) で型チェックを行っており、そのコードの大部分は [Effect](https://effect.website/) で記述されている。これが機能するのは、`floatingEffect`（作成されて実行されることのない Effect）といった Effect の診断が tsrs 内で実行されるからに他ならない。誰がどのようにしてそれを実現したのかを知りたかったため、2026年11月18日までのリポジトリ、Issue、プルリクエストを読み込んだ。
 
 ## 起点：tsrsにはプラグインAPIがない
 
@@ -36,7 +36,7 @@ tsrsにはフックがないため、Effectはそれに対して[33件のパッ�
 
 11月3日: [#999](https://github.com/Effect-TS/tsgo/pull/999) が、tsgolintのtsrs移植版である `tsrs --lint` に対し、Effect のものを含む Oxlint の型認識ルールを適用した。これにより、未リリースの tsrs ブランチを必要としていた実験 ([#945](https://github.com/Effect-TS/tsgo/pull/945)) が置き換えられた。
 
-11月11日: [#1032](https://github.com/Effect-TS/tsgo/pull/1032) は、ユーザーからの報告から1日後、`--tsrs-lint --type-check` が Effect の提案をエラーとして報告するのを停止した。
+11月11日: [#1032](https://github.com/Effect-TS/tsgo/pull/1032) はユーザーからの報告から1日後、`--tsrs-lint --type-check` が Effect の提案をエラーとして報告するのを停止した。
 
 10月20日から11月17日にかけて、リポジトリには121件のコミットと31件のリリースが寄せられ、1日あたり約1件のペースで更新が行われた。コミットのうち、65件はMattiaによるもので、55件はアップストリームにバンプしてバージョンを公開するボットによるものだった。GoとRustの両方のコードに次々と新しいルールが導入されており、多くの場合、1日に数件のペースで更新されている。
 
@@ -46,11 +46,11 @@ tsrsにはフックがないため、Effectはそれに対して[33件のパッ�
 
 ユーザーが問題を報告し、修正している。あるユーザーは、macOS上でCLIプロキシが64 KiBに達した時点でパイプ経由のtsrs出力を途中で切ってしまう問題を報告した。別のユーザーは、tsrsが直接取り込まないため、条件型とインデックスアクセス型に関するチェッカーの修正をEffectのパッチセットに送った。
 
-ユーザーが結果を測定した。#883では、パッチ適用済みのtypescript-goでビルド時間378秒、メモリ7.9GBだったのに対し、tsrsでは92 CPU秒、3.7GBでビルド完了したと報告したユーザーがいた。別のユーザーは、壁時間（wall time）およびCPU・メモリ使用量がTypeScript 7.1の約3分の1だったと報告した。
+ユーザーが結果を測定した。#883ではパッチ適用済みのtypescript-goでビルド時間378秒、メモリ7.9GBだったのに対し、tsrsでは92 CPU秒、3.7GBでビルド完了したと報告したユーザーがいた。別のユーザーは、壁時間（wall time）およびCPU・メモリ使用量がTypeScript 7.1の約3分の1だったと報告した。
 
 これをベースに構築されたその他のもの：[effect-tsrs](https://github.com/yielded-dev/effect-tsrs)（診断機能をCLIとしてRustに独立して移植したもの）や、Effectでパッチ適用されたtsrsを言語サーバーとして利用する[Zed拡張機能](https://github.com/NoksLabs/effect-tsrs-lsp)などがある。
 
-tsrs側では、VoidZeroのBoshen氏が10月28日に[oxc-project/tsrs#834](https://github.com/oxc-project/tsrs/issues/834)「Support Effect diagnostics」をオープンした。同プロジェクトでは、Effectのtsrsパッチを起点として挙げている。トリアージボットは、TypeScriptとのパリティ外であるとして「対応不可」と判定し、コメントの末尾では2つのチームがDiscordで協議する旨が記されている。それ以降、プラグインAPIやアップストリーム化に関する発表は行われていない。
+tsrs側ではVoidZeroのBoshen氏が10月28日に[oxc-project/tsrs#834](https://github.com/oxc-project/tsrs/issues/834)「Support Effect diagnostics」をオープンした。同プロジェクトでは、Effectのtsrsパッチを起点として挙げている。トリアージボットはTypeScriptとのパリティ外であるとして「対応不可」と判定し、コメントの末尾では2つのチームがDiscordで協議する旨が記されている。それ以降、プラグインAPIやアップストリーム化に関する発表は行われていない。
 
 ## 私のようなプロジェクトにおけるこれが意味すること
 
@@ -60,4 +60,4 @@ tsrsは11月12日にTypeScript準拠のバージョンに移行した ([#973](ht
 
 これを確認したところ、すべてのEffectの検出結果が2回ずつ報告されていることも分かった。1回は `@effect/language-service` プラグインによる型チェックで、もう1回は `effecttsgo/*` のリントルールによるものだ。Effectの [Oxlintガイド](https://github.com/Effect-TS/tsgo/blob/main/docs/README.md) では、このケースではプラグインの `"diagnostics": false` が推奨されている。現在は masseater.dev でこれが設定されており、私のチェックツールである msch は、これをオンのままにしている tsconfig を報告している。
 
-リポジトリ全体のチェック時間は、tsgolintでは193〜212秒かかっていたが、Effectルールを含めるとtsrsでは約70秒になった。当面は、プラグインAPIを待つよりも、1人のメンテナーと厳格なパリティポリシーに頼る方がいいと考えており、ルールがtsrs本体へ移る日に向けて#834を追うつもりだ。
+リポジトリ全体のチェック時間は、tsgolintでは193〜212秒かかっていたが、Effectルールを含めるとtsrsでは約70秒になった。当面はプラグインAPIを待つよりも、1人のメンテナーと厳格なパリティポリシーに頼る方がいいと考えており、ルールがtsrs本体へ移る日に向けて#834を追うつもりだ。

@@ -5,7 +5,7 @@ tags: ["Rust", "Kingfisher", "Vectorscan", "シークレット検出"]
 published: true
 ---
 
-h56mは、[Kingfisher](https://github.com/mongodb/kingfisher)のkingfisher-rulesとkingfisher-scannerをベースにRustで書かれたシークレット検出器である。TOMLのBetterleaksプリセットから474個のルールを読み込む。Claude Codeの会話をwatashi-mcpに送信するwatashiは、送信前にh56mでシークレットをマスクする。
+h56mは[Kingfisher](https://github.com/mongodb/kingfisher)のkingfisher-rulesとkingfisher-scannerをベースにRustで書かれたシークレット検出器である。TOMLのBetterleaksプリセットから474個のルールを読み込む。Claude Codeの会話をwatashi-mcpに送信するwatashiは、送信前にh56mでシークレットをマスクする。
 
 ## 3秒の内訳
 
@@ -16,7 +16,7 @@ watashiをh56mに切り替えたら、watashiのテストがタイムアウト�
 | ディスクキャッシュからメインのVectorscanデータベースを読み込み、ルールの正規表現をコンパイルする | 60 ms    |
 | Betterleaksの`matchesAny`および`findMatch`フィルタ向けのVectorscanデータベースのコンパイル       | 約3秒    |
 
-kingfisher-rules 3.2.1 は、メインの Vectorscan データベースを `~/.cache/kingfisher/rule-cache` に保存し、次の起動時に再利用する[^kingfisher-rules-database]。フィルタデータベースはこのキャッシュに格納されず、`BetterleaksFilterEngine::compile_for_rules` は検出器がビルドされるたびにそれらを再コンパイルする[^kingfisher-betterleaks-filter]。3秒の大半はこのコンパイルだった。
+kingfisher-rules 3.2.1 はメインの Vectorscan データベースを `~/.cache/kingfisher/rule-cache` に保存し、次の起動時に再利用する[^kingfisher-rules-database]。フィルタデータベースはこのキャッシュに格納されず、`BetterleaksFilterEngine::compile_for_rules` は検出器がビルドされるたびにそれらを再コンパイルする[^kingfisher-betterleaks-filter]。3秒の大半はこのコンパイルだった。
 
 ## プロセス内で一度だけビルドする
 

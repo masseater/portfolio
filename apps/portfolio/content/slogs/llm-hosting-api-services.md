@@ -118,7 +118,7 @@ Ollama Cloud は 2026年8月31日に、5 時間と 1 週間の上限からトー
 | opencode Zen                     | 主要各社のモデル     | クレジット購入ごとに 4.6% と $0.31              | なし。OpenCode のほか Anthropic 互換や Gemini 互換の API で使える[^opencode-zen]                |
 | NanoGPT                          | 画像や動画も含め多数 | テキストは定価。事業者の固定指定と自前キーは 5% | なし[^nanogpt]                                                                                  |
 
-`openrouter/auto` はプロンプトを約 30 種類のタスクに分け、直近 7 日間に OpenRouter の利用者がそのタスクでどのモデルに支払ったかを基準に選ぶ[^openrouter-auto]。モデルの選定には Not Diamond の技術を使っている[^notdiamond]。2026年8月には、Stripe が OpenRouter を 70 億ドル超で買収することに合意したと報じられた[^stripe-openrouter]。
+`openrouter/auto` はプロンプトを約 30 種類のタスクに分け、直近 7 日間に OpenRouter の利用者がそのタスクでどのモデルに支払ったかを基準に選ぶ[^openrouter-auto]。モデルの選定には Not Diamond の技術を使っている[^notdiamond]。2026年8月には Stripe が OpenRouter を 70 億ドル超で買収することに合意したと報じられた[^stripe-openrouter]。
 
 ## 対象外にしたサービス
 

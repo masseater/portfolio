@@ -5,7 +5,7 @@ tags: ["decision-model", "oxlint", "lint"]
 published: true
 ---
 
-一部のリントルールは、構文木上にパターンとして記述できない。「この呼び出しはログに個人データを書き込むか」や「この関数名は読み取りを約束しているのに、本体は書き込みもしているか」などがその例である。人間や大規模言語モデルが、レビュー時にこれらを判定する必要があった。現在では、[oxlint-plugin-decision](https://github.com/masseater/oxlint-plugin-decision/tree/main/libs/oxlint-plugin-decision) を用いて、リント実行のたびにdecision modelがこれらを判定している。
+一部のリントルールは、構文木上にパターンとして記述できない。「この呼び出しはログに個人データを書き込むか」や「この関数名は読み取りを約束しているのに、本体は書き込みもしているか」などがその例である。人間や大規模言語モデルが、レビュー時にこれらを判定する必要があった。現在では[oxlint-plugin-decision](https://github.com/masseater/oxlint-plugin-decision/tree/main/libs/oxlint-plugin-decision) を用いて、リント実行のたびにdecision modelがこれらを判定している。
 
 ## なぜ decision model なのか
 
@@ -15,7 +15,7 @@ decision modelはテキストを書き込まない。入力と質問を1回の�
 
 ## プラグインの仕組み
 
-ルールとは、固定された回答セットを持つ質問のことだ。`defineDecisionRule` で記述し、関数や呼び出し、JSX 要素、あるいはファイル全体など、参照対象を選択してカットオフ値を設定する。プラグインは、ルールが対象とする回答の確率がカットオフ値をクリアした際にエラーを報告する[^plugin-readme]。
+ルールとは固定された回答セットを持つ質問のことだ。`defineDecisionRule` で記述し、関数や呼び出し、JSX 要素、あるいはファイル全体など、参照対象を選択してカットオフ値を設定する。プラグインはルールが対象とする回答の確率がカットオフ値をクリアした際にエラーを報告する[^plugin-readme]。
 
 有効化されたルールは、ファイルおよびモデルごとに1つのリクエストを共有する。ルールをさらに有効化しても、リクエストが追加されることはない。本プラグインには、ログ内の個人データ、プロンプトインジェクション、ハードコードされたシークレット用の `recommended` と、コーディングエージェントが残すパディング用の `ai-slop` といったプリセットが同梱されている[^plugin-readme]。
 
@@ -37,7 +37,7 @@ decision modelはテキストを書き込まない。入力と質問を1回の�
 
 新しいモデルが次々と登場している。これを書く前の週、GoogleはGemini Decision 1を、Perplexityはオープンウェイト版のDecider v1.3をリリースした。Liquid AIはd1.2を、そしてMicrosoftはMicrosoft-Decision-1.1をリリースした[^sloppedia-decision-model]。Liquid d1.2は入力100万トークンあたり0.02米ドルで、Clef Flashの約半額となっている[^liquid-docs]。
 
-ベンチマークでは、依然として言語モデルが上位に位置している。DecideBench v2では、Claude Opus 4.8に匹敵するdecision modelはなく、数値を用いたルール適用で74%を突破したモデルも存在しなかった[^decidebench]。リントプラグインのルールは、まさにそうした類のものだ。
+ベンチマークでは依然として言語モデルが上位に位置している。DecideBench v2ではClaude Opus 4.8に匹敵するdecision modelはなく、数値を用いたルール適用で74%を突破したモデルも存在しなかった[^decidebench]。リントプラグインのルールは、まさにそうした類のものだ。
 
 ## 次にやること
 

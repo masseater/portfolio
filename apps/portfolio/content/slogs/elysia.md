@@ -5,7 +5,7 @@ tags: ["Elysia", "TypeScript", "Bun"]
 published: true
 ---
 
-REST API のクライアントを書く際は、サーバーのコードから手作業でコピーするか、OpenAPI からコードを生成してレスポンスタイプを用意する。いずれにせよ、サーバーが変わった途端に古くなってしまう。[Elysia](https://elysiajs.com/)では、クライアント側でサーバーの`app`の型をインポートするだけで、コード生成なしにパス、パラメータ、ボディ、ステータスごとのレスポンスの型を取得できる[^eden-overview]。
+REST API のクライアントを書く際は、サーバーのコードから手作業でコピーするか、OpenAPI からコードを生成してレスポンスタイプを用意する。いずれにせよ、サーバーが変わった途端に古くなってしまう。[Elysia](https://elysiajs.com/)ではクライアント側でサーバーの`app`の型をインポートするだけで、コード生成なしにパス、パラメータ、ボディ、ステータスごとのレスポンスの型を取得できる[^eden-overview]。
 
 ElysiaはBun向けに設計されたバックエンドフレームワークだが、[WinterTC](https://wintertc.org/)に準拠しているため、アダプター[^elysia-at-glance]を介してNode.js、Deno、Cloudflare Workersでも動作する。
 
@@ -77,7 +77,7 @@ if (error) {
 await api.api.users.post({ name: "bob" });
 ```
 
-`api.api.users({ id: 1 }).get()` は、パス `/api/users/:id` をプロパティの連鎖に直接マッピングする呼び出しであり、`{ data, error }`[^eden-overview] のペアを返す。`error` が存在するブランチでは `error.status` が `404` に、`error.value` が `{ message: string }` に絞り込まれ、`data` ブランチでは 200 スキーマの型が適用される。
+`api.api.users({ id: 1 }).get()` はパス `/api/users/:id` をプロパティの連鎖に直接マッピングする呼び出しであり、`{ data, error }`[^eden-overview] のペアを返す。`error` が存在するブランチでは `error.status` が `404` に、`error.value` が `{ message: string }` に絞り込まれ、`data` ブランチでは 200 スキーマの型が適用される。
 
 存在しないプロパティへの参照とbodyキーの打ち間違いは、いずれもコンパイル時に検出される。
 
@@ -104,7 +104,7 @@ const invalid = await api.api.users.post({ name: "" });
 console.log(invalid.status, invalid.error?.value);
 ```
 
-`minLength: 1` に違反するリクエストには 422 が返される。これには、どのプロパティが何に違反したかが含まれる。
+`minLength: 1` に違反するリクエストには 422 が返される。これにはどのプロパティが何に違反したかが含まれる。
 
 ```text
 422 {

@@ -5,7 +5,7 @@ tags: ["syncpack", "pnpm", "monorepo"]
 published: true
 ---
 
-モノレポでは、`packages/web` が react 19.1.0 なのに `packages/api` が react 18.3.1 といった不一致は、誰にも気づかれない傾向にある。[syncpack](https://syncpack.dev/) は、ワークスペース内のすべての `package.json` を読み込み、同一依存関係のバージョンが一致しない箇所を報告して修正する CLI だ[^syncpack-readme]。npm パッケージとして、optionalDependencies を通じて各 OS 用のネイティブバイナリが同梱されており、現在のバージョンは 15.3.3[^npm-syncpack-www-npmjs-com-package-syncpack] である。
+モノレポでは `packages/web` が react 19.1.0 なのに `packages/api` が react 18.3.1 といった不一致は、誰にも気づかれない傾向にある。[syncpack](https://syncpack.dev/) はワークスペース内のすべての `package.json` を読み込み、同一依存関係のバージョンが一致しない箇所を報告して修正する CLI だ[^syncpack-readme]。npm パッケージとして、optionalDependencies を通じて各 OS 用のネイティブバイナリが同梱されており、現在のバージョンは 15.3.3[^npm-syncpack-www-npmjs-com-package-syncpack] である。
 
 | コマンド | 機能                                                           |
 | -------- | -------------------------------------------------------------- |
@@ -83,7 +83,7 @@ $ syncpack lint
 
 ### Catalog
 
-[pnpm カタログ](https://pnpm.io/catalogs) は、バージョンを `pnpm-workspace.yaml` という一箇所に記述し、各 `package.json` が `catalog:` で参照する仕組みだ。既存のリポジトリをカタログに移動するには、`policy: "catalog"` のグループを作成する。
+[pnpm カタログ](https://pnpm.io/catalogs) はバージョンを `pnpm-workspace.yaml` という一箇所に記述し、各 `package.json` が `catalog:` で参照する仕組みだ。既存のリポジトリをカタログに移動するには、`policy: "catalog"` のグループを作成する。
 
 ```json
 {
@@ -115,7 +115,7 @@ catalog:
 
 ## Semver Groupで範囲を記述する方法を決める
 
-Semver Groupsは、バージョンそのものではなく、`^`や`~`の付け方を決定する。本番環境の依存関係には固定、devDependencies には `~`、peerDependencies には `^` というように、依存関係の種類ごとに範囲を指定する[^syncpack-semver-groups]。
+Semver Groupsはバージョンそのものではなく、`^`や`~`の付け方を決定する。本番環境の依存関係には固定、devDependencies には `~`、peerDependencies には `^` というように、依存関係の種類ごとに範囲を指定する[^syncpack-semver-groups]。
 
 ```json
 {

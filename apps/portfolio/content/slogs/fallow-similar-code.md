@@ -5,11 +5,11 @@ tags: ["fallow", "TypeScript", "静的解析"]
 published: true
 ---
 
-`fallow dupes` は、コピーされた後に名前が変更されたコードを検出する。あるファイルには `for` ループ、別のファイルには `reduce` があるといった、異なるスタイルで記述された同一の計算は検出されない。`fallow similar-code` がその隙間を埋めている。各関数をローカル埋め込みモデルでベクトルに変換し、ベクトルが近接しているペアを列挙する[^fallow-similar-code-docs]。[fallowの記事](/slog/fallow)では、その他のコマンドについて解説している。
+`fallow dupes` はコピーされた後に名前が変更されたコードを検出する。あるファイルには `for` ループ、別のファイルには `reduce` があるといった、異なるスタイルで記述された同一の計算は検出されない。`fallow similar-code` がその隙間を埋めている。各関数をローカル埋め込みモデルでベクトルに変換し、ベクトルが近接しているペアを列挙する[^fallow-similar-code-docs]。[fallowの記事](/slog/fallow)では、その他のコマンドについて解説している。
 
 ## dupesが見落とすもの
 
-テストプロジェクトには、カートの合計を計算する関数が3つある。`orderTotal` は `cartTotal` の変数名を変更したものである。`invoiceAmount` は `reduce` で同じ値を計算する。
+テストプロジェクトにはカートの合計を計算する関数が3つある。`orderTotal` は `cartTotal` の変数名を変更したものである。`invoiceAmount` は `reduce` で同じ値を計算する。
 
 ```ts
 export function cartTotal(items: readonly Item[]): number {
@@ -44,7 +44,7 @@ dupesのデフォルトモードでは、名前を残したままトークン列
 
 ## スコアは判定ではない
 
-`similar-code` のデフォルトの閾値は 0.8 なので、デフォルト設定では `reduce` ペアは表示されない。上記の結果は `--threshold 0.5` の場合である。候補リストの前に、コマンドは「モデルスコアはコサイン類似度であり、確率やリファクタリング判定ではない」と出力し、各候補を未検証としてラベル付けする。ドキュメントでは、作業分担について「固定されたローカルモデルがそれらを見つけ、人間が判断する」と一行で説明されている[^fallow-similar-code-docs]。
+`similar-code` のデフォルトの閾値は 0.8 なので、デフォルト設定では `reduce` ペアは表示されない。上記の結果は `--threshold 0.5` の場合である。候補リストの前に、コマンドは「モデルスコアはコサイン類似度であり、確率やリファクタリング判定ではない」と出力し、各候補を未検証としてラベル付けする。ドキュメントでは作業分担について「固定されたローカルモデルがそれらを見つけ、人間が判断する」と一行で説明されている[^fallow-similar-code-docs]。
 
 モデルは Apache-2.0 ライセンスの `jinaai/jina-embeddings-v2-base-code` で、1 つのリビジョンに固定されている。明示的な同意を得て一度だけダウンロードするセットアップの後、解析はオフラインで実行され、ソースコードはマシンの外に出ない[^fallow-similar-code-docs]。モデルファイルはユーザーキャッシュで310 MBを占めた。
 
@@ -70,7 +70,7 @@ function cartTotal(items: readonly Item[]): number {
 }
 ```
 
-判定結果は候補リストではなく、別のJSONドキュメントに記載されている。各判定には3つの独立した軸と結果がある。`refactor_safe: true` には `behaviorally_equivalent: true` が必要であり、さらにそれには `candidate_worthy: true` が必要となる[^fallow-similar-code-skill]。結果は、`same-responsibility`、`related-but-distinct`、`intentional-duplication`、`unrelated`、および `needs-human-review` のいずれかとなる。意図的な重複は想定される回答の1つだ。
+判定結果は候補リストではなく、別のJSONドキュメントに記載されている。各判定には3つの独立した軸と結果がある。`refactor_safe: true` には `behaviorally_equivalent: true` が必要であり、さらにそれには `candidate_worthy: true` が必要となる[^fallow-similar-code-skill]。結果は`same-responsibility`、`related-but-distinct`、`intentional-duplication`、`unrelated`、および `needs-human-review` のいずれかとなる。意図的な重複は想定される回答の1つだ。
 
 ```json
 {
@@ -89,7 +89,7 @@ function cartTotal(items: readonly Item[]): number {
 }
 ```
 
-`fallow similar-code review` は、いずれのファイルも変更することなく、候補と判定結果を結合する。3つの候補のうち2つに判定がある場合、3つ目は `needs-human-review` と報告される。`--require-verdict-for-each-candidate` を付けると、"a verdict is required for every candidate" と出して失敗する。
+`fallow similar-code review` はいずれのファイルも変更することなく、候補と判定結果を結合する。3つの候補のうち2つに判定がある場合、3つ目は `needs-human-review` と報告される。`--require-verdict-for-each-candidate` を付けると、"a verdict is required for every candidate" と出して失敗する。
 
 ```text
 src/invoice.ts:3 invoiceAmount
@@ -105,7 +105,7 @@ Reviewed: 3 candidates, 2 matched verdicts, 1 unmatched candidate
 
 ## ビルドを停止するチェックからは除外される
 
-fallowは、引数なしの解析、`audit`の合否判定、SARIF、エディタの診断機能、および自動修正から`similar-code`を除外している[^fallow-changelog]。その終了コードは候補に対して失敗しない。この設計は上記の判定リストに合致している。スコア0.83は、忘れられたコピーか、あるいは個別に変更すべき2つの関数のいずれかであり、両方を読まなければどちらであるか判別できない。`similar-code`は、候補を読み込み判定を記録する通常のレビューに適しており、dupesはビルドを失敗させるチェックとして残っている。
+fallowは引数なしの解析、`audit`の合否判定、SARIF、エディタの診断機能、および自動修正から`similar-code`を除外している[^fallow-changelog]。その終了コードは候補に対して失敗しない。この設計は上記の判定リストに合致している。スコア0.83は忘れられたコピーか、あるいは個別に変更すべき2つの関数のいずれかであり、両方を読まなければどちらであるか判別できない。`similar-code`は候補を読み込み判定を記録する通常のレビューに適しており、dupesはビルドを失敗させるチェックとして残っている。
 
 ## モノレポ上の数値
 

@@ -5,7 +5,7 @@ tags: ["fallow", "TypeScript", "静的解析"]
 published: true
 ---
 
-TypeScriptのプロジェクトで、どこからもインポートされていないファイルや一度も使用されていないエクスポートを探す一般的な方法は、[knip](https://knip.dev/) を使うことだった。`package.json` に残されているが一度もインポートされていない依存関係も同じだ。用途ごとに別々のツールが必要だった：コピペされた関数を検出する [jscpd](https://github.com/kucherenko/jscpd)、CSSをチェックする [stylelint](https://stylelint.io/) などだ。[fallow](https://fallow.tools/)は、これらのチェックをRustで書かれた単一のバイナリに集約する解析ツールであり、パースには[Oxc](https://oxc.rs/)を使用している[^fallow-readme]。Node.js プロセスを起動しないため、next.js モノレポ（20,558 ファイル）内で未使用のコードを検出する処理は 2.95 秒で完了する[^fallow-readme]。
+TypeScriptのプロジェクトで、どこからもインポートされていないファイルや一度も使用されていないエクスポートを探す一般的な方法は、[knip](https://knip.dev/) を使うことだった。`package.json` に残されているが一度もインポートされていない依存関係も同じだ。用途ごとに別々のツールが必要だった：コピペされた関数を検出する [jscpd](https://github.com/kucherenko/jscpd)、CSSをチェックする [stylelint](https://stylelint.io/) などだ。[fallow](https://fallow.tools/)はこれらのチェックをRustで書かれた単一のバイナリに集約する解析ツールであり、パースには[Oxc](https://oxc.rs/)を使用している[^fallow-readme]。Node.js プロセスを起動しないため、next.js モノレポ（20,558 ファイル）内で未使用のコードを検出する処理は 2.95 秒で完了する[^fallow-readme]。
 
 ## 検出できること
 
@@ -120,7 +120,7 @@ mainに既にあった`legacy.ts`はレポートに含まれていない。既�
 
 ## AIエージェントのコミットを阻止するフック
 
-`fallow agent install` を実行すると、検出された Claude Code、Codex、Cursor のいずれかのフックが設定される[^fallow-readme]。[Claude Code](https://code.claude.com/docs/)では、PreToolUse フックとして登録されている。エージェントが `git commit` や `git push` を実行しようとすると `fallow audit` が実行され、判定が失敗した場合はコマンドが拒否される。エージェントは、追加した未使用のエクスポートをその場で修正するまで、コミットできない。
+`fallow agent install` を実行すると、検出された Claude Code、Codex、Cursor のいずれかのフックが設定される[^fallow-readme]。[Claude Code](https://code.claude.com/docs/)では PreToolUse フックとして登録されている。エージェントが `git commit` や `git push` を実行しようとすると `fallow audit` が実行され、判定が失敗した場合はコマンドが拒否される。エージェントは追加した未使用のエクスポートをその場で修正するまで、コミットできない。
 
 ## 型情報を用いた解析
 

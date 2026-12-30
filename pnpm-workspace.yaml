@@ -16,8 +16,8 @@ catalog:
   "@effect/platform-node": 4.2.3
   "@effect/platform-node-shared": 4.2.3
   "@effect/vitest": 4.2.3
-  "@fontsource-variable/archivo": 6.0.0
-  "@fontsource-variable/roboto-flex": 6.0.0
+  "@fontsource-variable/archivo": 6.0.1
+  "@fontsource-variable/roboto-flex": 6.0.1
   "@fontsource/biz-udpgothic": 6.0.0
   "@fontsource/commit-mono": 6.0.0
   "@fontsource/dotgothic16": 6.0.0

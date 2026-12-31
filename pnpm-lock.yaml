@@ -208,8 +208,8 @@ catalogs:
       specifier: 6.0.0
       version: 6.0.0
     '@fontsource/commit-mono':
-      specifier: 6.0.0
-      version: 6.0.0
+      specifier: 6.0.1
+      version: 6.0.1
     '@fontsource/dotgothic16':
       specifier: 6.0.0
       version: 6.0.0
@@ -725,7 +725,7 @@ importers:
         version: 6.0.1
       '@fontsource/commit-mono':
         specifier: 'catalog:'
-        version: 6.0.0
+        version: 6.0.1
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0
@@ -1498,8 +1498,8 @@ packages:
   '@fontsource/biz-udpgothic@6.0.0':
     resolution: {integrity: sha512-miX8I/FK+oYtxqq/qzK+KPWNOUaESKkI7Bv1rewkptEQicrYoL08ONsSa1W2c6iTgokAojWV9k8BbRHCrvOPtQ==}
 
-  '@fontsource/commit-mono@6.0.0':
-    resolution: {integrity: sha512-Df2a69CZS0NWTxty6SVwZu5a9uNYCf1zyWapTcnkCOBTE2LI6RyzClT4TPMx20QPOHsUUqGZw7jIY+VxEXIN2Q==}
+  '@fontsource/commit-mono@6.0.1':
+    resolution: {integrity: sha512-8Bsii8Ucxuw9tz9WaT1dLNSj57I9qIWy5vUJv/gtypzFHZqM2oPV9Tc5nyx7BepcG1WfL3iESAVvJlfcjvsPCA==}
 
   '@fontsource/dotgothic16@6.0.0':
     resolution: {integrity: sha512-roEKP2iin5rY80hZr2DeBNrjLVa/IRpb0ia5pTahsu4NJGHi4uXLTtXGBui89YmovTljeInTp0i7rIfAs+c2tQ==}
@@ -9069,7 +9069,7 @@ snapshots:
 
   '@fontsource/biz-udpgothic@6.0.0': {}
 
-  '@fontsource/commit-mono@6.0.0': {}
+  '@fontsource/commit-mono@6.0.1': {}
 
   '@fontsource/dotgothic16@6.0.0': {}
 

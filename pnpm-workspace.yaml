@@ -86,10 +86,11 @@ overrides:
   "domutils@>=1.0.0 <=4.0.2": ^4.1.0 # exit: unused
   workerd: 1.20261223.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
-  glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   minimatch@>=7.0.0 <=11.0.7: ^11.0.8 # exit: unused
   zod@<4.6.6: ^4.6.6 # exit: unused
+  glob@>=9.2.0 <15.0.14: ^15.0.14 # exit: unused
+  ws@>=8.0.0 <8.23.4: ^8.23.4 # exit: unused
 allowBuilds:
   esbuild: true
   workerd: true

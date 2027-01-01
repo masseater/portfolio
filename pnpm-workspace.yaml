@@ -60,7 +60,7 @@ catalog:
   remark-gfm: 4.0.1
   remark-mdx-frontmatter: 6.0.0
   remark-parse: 11.0.0
-  satori: 0.67.1
+  satori: 0.67.2
   sequoia-cli: 0.5.8
   simple-git: 4.3.0
   three: 0.188.0

@@ -79,7 +79,7 @@ catalogs:
     effect: 4.2.3
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
-    tsrs: 7.1.0
+    tsrs: 7.1.2
     typescript: 7.1.2
     vite-plus: 1.12.0
 overrides:

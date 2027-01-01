@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { staticSite } from "./index.ts";
+import { staticSite } from "./static-site.ts";
 
 describe(staticSite, () => {
   it("puts a site under its directory of masseater.dev", () => {

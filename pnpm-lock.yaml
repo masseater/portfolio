@@ -235,8 +235,8 @@ catalogs:
       specifier: 0.3.2
       version: 0.3.2
     '@r_masseater/msch':
-      specifier: 0.216.13
-      version: 0.216.13
+      specifier: 0.216.14
+      version: 0.216.14
     '@r_masseater/node-repo':
       specifier: 0.21.3
       version: 0.21.3
@@ -417,7 +417,7 @@ importers:
         version: 0.81.1
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.216.13(75590225a28653bd44fb1d89dd27ea3c)
+        version: 0.216.14(75590225a28653bd44fb1d89dd27ea3c)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3232,8 +3232,8 @@ packages:
       '@cloudflare/workers-types':
         optional: true
 
-  '@r_masseater/msch@0.216.13':
-    resolution: {integrity: sha512-oltAhSgBAN6KDb/Lg+IcOUVXRLrv182EILmpT2Sxps5iQdnN5oM5QGuWwjlBCRKZibAG9mOxGvxiKimVMP4wBw==}
+  '@r_masseater/msch@0.216.14':
+    resolution: {integrity: sha512-4GWwJKijA9nBurrhpKRqr4gHcdDeI5dpkK/c1VY/pwmUuwVw1rI/RaEEUhfym6q5spdH74e/NTtPMwi9spNlww==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -10719,7 +10719,7 @@ snapshots:
       - alchemy
       - parse5
 
-  '@r_masseater/msch@0.216.13(75590225a28653bd44fb1d89dd27ea3c)':
+  '@r_masseater/msch@0.216.14(75590225a28653bd44fb1d89dd27ea3c)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.3(effect@4.2.3(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))

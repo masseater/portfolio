@@ -12,7 +12,7 @@ catalogMode: prefer
 
 catalog:
   "@atproto/api": 0.34.3
-  "@cloudflare/workers-types": 5.20261223.1
+  "@cloudflare/workers-types": 5.20261225.1
   "@effect/platform-node": 4.2.3
   "@effect/platform-node-shared": 4.2.3
   "@effect/vitest": 4.2.3
@@ -84,7 +84,7 @@ catalogs:
     vite-plus: 1.12.0
 overrides:
   "domutils@>=1.0.0 <=4.0.2": ^4.1.0 # exit: unused
-  workerd: 1.20261223.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  workerd: 1.20261225.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   minimatch@>=7.0.0 <=11.0.7: ^11.0.8 # exit: unused

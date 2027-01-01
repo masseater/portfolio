@@ -14,6 +14,6 @@ Add `stage: idea` to the frontmatter of Slog and blog posts that are still thin 
 Do not add MCP tools that post Slog or blog articles.
 Switch sections of blog, Slog and projects with a whole-page horizontal slide, never a crossfade. Move an element that appears on both the list and the article page, such as the title, as one element to its new place and size (a shared element transition). Give an element its own `view-transition-name` through the `--vt` custom property and the `vt-named` utility, because Safari does not read CSS `attr()`. Record a change to a transition in Chrome, Safari and Firefox before it reaches main.
 Each article ends with a star and share links.
-Tag each project with one of `site`, `package`, `plugin`, `app`, `mcp`, `template` or `skill` in `src/project/projects.ts`.
+Tag each project in `src/project/projects.ts`.
 
 `deploy:production` deploys the `prod` stage with the broker's production grant and then checks the deployed site and its traces. The stack `masseater-dev-portfolio` took its Worker and D1 database over from the `masseater-dev` stack by name, so read or drop a resource from the state that still names it with `alchemy-state-ls` and `alchemy-state-rm` in the `task` workflow of [masseater/masseater.dev](github:masseater/masseater.dev), which reach the state of every stack of the account.

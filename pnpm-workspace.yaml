@@ -12,15 +12,15 @@ catalogMode: prefer
 
 catalog:
   "@r_masseater/glossary": 0.3.1
-  "@atproto/api": 0.34.3
+  "@atproto/api": 0.35.0
   "@cloudflare/workers-types": 5.20261227.1
   "@effect/platform-node": 4.2.3
   "@effect/platform-node-shared": 4.2.3
   "@effect/vitest": 4.2.3
-  "@fontsource-variable/archivo": 6.0.1
-  "@fontsource-variable/roboto-flex": 6.0.1
+  "@fontsource-variable/archivo": 6.0.2
+  "@fontsource-variable/roboto-flex": 6.0.2
   "@fontsource/biz-udpgothic": 6.0.1
-  "@fontsource/commit-mono": 6.0.1
+  "@fontsource/commit-mono": 6.0.2
   "@fontsource/dotgothic16": 6.0.1
   "@mdx-js/rollup": 3.2.0
   "@r_masseater/cloudflare-site": 0.9.0

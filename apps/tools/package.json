@@ -13,7 +13,6 @@
     "@effect/vitest": "catalog:",
     "@fontsource-variable/archivo": "catalog:",
     "@fontsource/commit-mono": "catalog:",
-    "@opentelemetry/api": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/og-card": "catalog:",
     "@r_masseater/plover": "catalog:",

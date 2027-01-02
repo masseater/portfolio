@@ -5,7 +5,7 @@ import { Array as Arr, String as Str, pipe } from "effect";
 import { sectionMeta, sections, site } from "#/config/index.ts";
 import { categoryMeta } from "#/entry/index.server.ts";
 import type { Category } from "#/entry/index.server.ts";
-import { theme } from "#/theme.ts";
+import { theme } from "#/vite/theme.ts";
 
 /** @hime5 portfolio.og-card.title-lines */
 const TITLE_LINES = 4;

@@ -3,7 +3,7 @@ import type { Texture } from "three";
 
 import { createPlant, idleOf, specOf } from "#/facility/index.ts";
 import type { FacilityKind, Idle, Plant } from "#/facility/index.ts";
-import type { Paints } from "#/paints.ts";
+import type { Paints } from "#/solid/index.ts";
 
 import type { Studio } from "./studio.ts";
 

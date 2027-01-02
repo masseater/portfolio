@@ -67,8 +67,8 @@ const RATIO = 0.75;
 /** @hime5 holons.metrics.test.middle */
 const MIDDLE = 2;
 
-/** @hime5 holons.metrics.test.half */
-const HALF = 0.5;
+/** @hime5 holons.metrics.test.median */
+const MEDIAN = 0.5;
 
 /** @hime5 holons.metrics.test.median-zoom */
 const MEDIAN_ZOOM = 3;
@@ -141,7 +141,7 @@ describe("summarize", () => {
     });
 
     expect({
-      quantile: quantile({ values: [MIDDLE + MIDDLE, MIDDLE, MIDDLE - MIDDLE], fraction: HALF }),
+      quantile: quantile({ values: [MIDDLE + MIDDLE, MIDDLE, MIDDLE - MIDDLE], fraction: MEDIAN }),
       zoom: summarize([base, { ...base, zoom: MEDIAN_ZOOM }, { ...base, zoom: HIGHEST_ZOOM }]).zoom,
     }).toStrictEqual({ quantile: MIDDLE, zoom: MEDIAN_ZOOM });
   });

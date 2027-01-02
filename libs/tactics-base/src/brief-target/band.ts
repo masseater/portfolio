@@ -25,8 +25,15 @@ const WIDE = { x: 0.03, y: 0.03, width: 0.52, height: 0.94 } as const;
 /** @hime5 tactics-base.band.tall */
 const TALL = { x: 4, y: 0.44, margin: 8, height: 0.55 } as const;
 
-/** @hime5 tactics-base.band.hex */
-const HEX = { across: 0.5, along: 0.56, from: 0.04, grow: 0.14, least: 0.6, rest: 0.4 } as const;
+/** @hime5 tactics-base.band.hex-wipe */
+const HEX_WIPE = {
+  across: 0.5,
+  along: 0.56,
+  from: 0.04,
+  grow: 0.14,
+  least: 0.6,
+  rest: 0.4,
+} as const;
 
 /** @hime5 tactics-base.band.bust */
 const BUST = { from: 0.12, slide: 0.14, travel: 60, full: 0.18, half: 0.24 } as const;
@@ -46,8 +53,8 @@ const PANEL = {
 /** @hime5 tactics-base.band.acts-from */
 const ACTS_FROM = 0.5;
 
-/** @hime5 tactics-base.band.half */
-const HALF = 2;
+/** @hime5 tactics-base.band.centre-divisor */
+const CENTRE_DIVISOR = 2;
 
 /** @hime5 tactics-base.band.on */
 const ON = 1;
@@ -73,12 +80,12 @@ const frameOf = ({ width, height, wide }: Board): Rect => {
 };
 
 const drawHex = ({ overlay }: Screen, frame: Rect, age: number): void => {
-  const reach = Math.round(Math.min(frame.width * HEX.across, frame.height * HEX.along));
-  const grown = HEX.least + HEX.rest * quartered((age - HEX.from) / HEX.grow);
-  if (age >= HEX.from) {
+  const reach = Math.round(Math.min(frame.width * HEX_WIPE.across, frame.height * HEX_WIPE.along));
+  const grown = HEX_WIPE.least + HEX_WIPE.rest * quartered((age - HEX_WIPE.from) / HEX_WIPE.grow);
+  if (age >= HEX_WIPE.from) {
     overlay.hexB.value.set(
-      Math.round(frame.x + frame.width / HALF),
-      Math.round(frame.y + frame.height / HALF),
+      Math.round(frame.x + frame.width / CENTRE_DIVISOR),
+      Math.round(frame.y + frame.height / CENTRE_DIVISOR),
       Math.round(reach * grown),
       ON,
     );

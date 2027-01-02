@@ -130,4 +130,4 @@ mainに既にあった`legacy.ts`はレポートに含まれていない。既�
 
 `npx fallow migrate` を実行すると、既存の knip、jscpd、stylelint の設定が読み込まれ、fallow の設定に変換される[^fallow-readme]。
 
-[^fallow-readme]: fallow README. https://github.com/fallow-rs/fallow
+[^fallow-readme]: fallow README. <https://github.com/fallow-rs/fallow>

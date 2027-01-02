@@ -1,6 +1,6 @@
 import type { Vector3 } from "three";
 
-import type { Cell } from "#/hex.ts";
+import type { Cell } from "#/hex-grid/index.ts";
 
 import type textures from "./tile-textures.json";
 

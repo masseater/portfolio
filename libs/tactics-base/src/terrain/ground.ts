@@ -2,15 +2,15 @@ import { Array as Arr, pipe, Struct } from "effect";
 import { Color, Group, MathUtils, Matrix4, Mesh, MeshToonMaterial, RingGeometry } from "three";
 import type { BufferGeometry, InstancedMesh, Texture } from "three";
 
-import { crowdOf } from "#/crowd.ts";
-import type { Member } from "#/crowd.ts";
-import { roll } from "#/hash.ts";
+import { roll } from "#/hex-grid/index.ts";
+import { crowdOf } from "#/solid/index.ts";
+import type { Member } from "#/solid/index.ts";
 import { CITY, SEA_START, SECTOR } from "#/terrain/survey.ts";
 import textures from "#/terrain/tile-textures.json";
 import { GROUND, heightOf, HEX_HEIGHT, SEA } from "#/terrain/tile.ts";
 import type { Terrain, Tile, TileKind } from "#/terrain/tile.ts";
 
-import { HEX, hexOf } from "./hex.ts";
+import { HEX_SHAPE, hexOf } from "./hex.ts";
 import { skinOf, waterShade } from "./skin.ts";
 import type { Skin } from "./skin.ts";
 
@@ -47,7 +47,7 @@ const isTurned = (kind: TileKind): boolean => kind !== "concrete" && kind !== "p
 
 const turnOf = ({ cell, kind }: Tile): number => {
   if (isTurned(kind)) {
-    return (Math.floor(roll(cell, TURN.salt) * TURN.steps) * Math.PI * HEX.half) / TURN.steps;
+    return (Math.floor(roll(cell, TURN.salt) * TURN.steps) * Math.PI * HEX_SHAPE.half) / TURN.steps;
   }
   return STILL;
 };
@@ -61,7 +61,7 @@ const tintOf = ({ cell, kind }: Tile): number => {
 
 const memberOf = (tile: Tile): Member => {
   const matrix = new Matrix4().makeRotationY(turnOf(tile));
-  matrix.setPosition(tile.top.x, tile.top.y - HEX_HEIGHT / HEX.half, tile.top.z);
+  matrix.setPosition(tile.top.x, tile.top.y - HEX_HEIGHT / HEX_SHAPE.half, tile.top.z);
   return { matrix, tint: new Color().setScalar(tintOf(tile)) };
 };
 
@@ -100,7 +100,7 @@ const rimOf =
       MathUtils.degToRad(sweep),
     );
     const rim = new Mesh(ring, new MeshToonMaterial({ color: shade, gradientMap }));
-    rim.rotation.x = -Math.PI / HEX.half;
+    rim.rotation.x = -Math.PI / HEX_SHAPE.half;
     rim.position.y = height;
     return rim;
   };

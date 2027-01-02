@@ -1,45 +1,49 @@
 import { Option, pipe } from "effect";
 
-import { addUsers } from "./add-users.ts";
+import { userAdder } from "./add-users.ts";
 import { edgesOf, toolAt, toolNamed, toolsOf } from "./edges.ts";
-import type { Edge } from "./edges.ts";
-import { lightTool } from "./light-tool.ts";
-import { placeCurves } from "./place-curves.ts";
+import { toolLight } from "./light-tool.ts";
+import { curvePlacer } from "./place-curves.ts";
 
-const openNamed = (map: HTMLElement): void => {
-  for (const tool of Option.toArray(toolNamed(map, location.hash))) {
-    tool.open = true;
-    tool.scrollIntoView({ block: "center" });
-  }
-};
+/** @hime5 tools.page.draw-map.tool-map */
+type ToolMap = Readonly<{
+  addUsers: () => void;
+  lightOnInput: () => void;
+  openNamed: () => void;
+  placeCurves: () => void;
+}>;
 
-const lightOnInput = (map: HTMLElement, edges: readonly Edge[]): void => {
+export const toolMapOf = (svg: SVGSVGElement, map: HTMLElement): ToolMap => {
+  const edges = edgesOf(map);
+  const light = toolLight(map, edges);
+  const addTo = userAdder(edges);
   const opened = (): Option.Option<HTMLDetailsElement> =>
     Option.fromNullishOr(map.querySelector<HTMLDetailsElement>(".tool[open]"));
   const rest = (): void => {
-    lightTool(map, edges, opened());
+    light(opened());
   };
   const follow = ({ target }: Event): void => {
-    lightTool(map, edges, pipe(toolAt(target), Option.orElse(opened)));
+    light(pipe(toolAt(target), Option.orElse(opened)));
   };
-  map.addEventListener("pointerover", follow);
-  map.addEventListener("focusin", follow);
-  map.addEventListener("pointerleave", rest);
-  map.addEventListener("focusout", rest);
-  map.addEventListener("toggle", rest, { capture: true });
-};
-
-export const drawMap = (svg: SVGSVGElement, map: HTMLElement): void => {
-  const edges = edgesOf(map);
-  for (const tool of toolsOf(map)) {
-    addUsers(tool, edges);
-  }
-  lightOnInput(map, edges);
-  globalThis.addEventListener("hashchange", () => {
-    openNamed(map);
-  });
-  new ResizeObserver(() => {
-    placeCurves(map, svg, edges);
-  }).observe(map);
-  openNamed(map);
+  return {
+    addUsers: (): void => {
+      for (const tool of toolsOf(map)) {
+        addTo(tool);
+      }
+    },
+    lightOnInput: (): void => {
+      map.addEventListener("pointerover", follow);
+      map.addEventListener("focusin", follow);
+      map.addEventListener("pointerleave", rest);
+      map.addEventListener("focusout", rest);
+      map.addEventListener("toggle", rest, { capture: true });
+    },
+    openNamed: (): void => {
+      for (const tool of Option.toArray(toolNamed(map, map.ownerDocument.location.hash))) {
+        tool.open = true;
+        tool.scrollIntoView({ block: "center" });
+      }
+    },
+    placeCurves: curvePlacer(map, svg, edges),
+  };
 };

@@ -3,7 +3,7 @@ import { mountBase } from "tactics-base";
 
 import { facilities, lead, units } from "./base.ts";
 
-type Brief = Parameters<ReturnType<typeof mountBase>>[0];
+type Brief = Parameters<typeof mountBase>[1];
 
 type BaseEvent = Parameters<Brief["report"]>[0];
 
@@ -42,18 +42,16 @@ const motionOf = (): Brief["motion"] => {
 };
 
 /** @stability experimental */
-export const startBase = (host: HTMLElement): Effect.Effect<() => void> =>
-  Effect.context().pipe(
-    Effect.map((context) =>
-      mountBase(host)({
-        lead,
-        units,
-        facilities,
-        clock: { hour: localHour(), now: () => performance.now() },
-        motion: motionOf(),
-        report: (event) => {
-          Effect.runForkWith(context)(recorded(event));
-        },
-      }),
-    ),
-  );
+export const startBase = Effect.fn(function* startBase(host: HTMLElement) {
+  const context = yield* Effect.context();
+  yield* mountBase(host, {
+    lead,
+    units,
+    facilities,
+    clock: { hour: localHour(), now: () => performance.now() },
+    motion: motionOf(),
+    report: (event) => {
+      Effect.runForkWith(context)(recorded(event));
+    },
+  });
+});

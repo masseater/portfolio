@@ -74,8 +74,8 @@ const SPLASH = {
 /** @hime5 tactics-base.titles.hex-wipe */
 const HEX_WIPE = { x: 0.78, y: 0.72, kind: 0 } as const;
 
-/** @hime5 tactics-base.titles.half */
-const HALF = 2;
+/** @hime5 tactics-base.titles.centre-divisor */
+const CENTRE_DIVISOR = 2;
 
 /** @hime5 tactics-base.titles.on */
 const ON = 1;
@@ -124,8 +124,8 @@ const letter = (screen: Screen, reel: Reel, spot: Spot): Lettering => {
   }
   return {
     caption,
-    x: Math.round((board.width - caption.boxWidth) / HALF),
-    y: Math.round(board.height / HALF + caption.boxHeight / HALF),
+    x: Math.round((board.width - caption.boxWidth) / CENTRE_DIVISOR),
+    y: Math.round(board.height / CENTRE_DIVISOR + caption.boxHeight / CENTRE_DIVISOR),
   };
 };
 
@@ -225,7 +225,7 @@ const progressOf = ({ form, age }: Reel): number =>
 
 const shutter = (screen: Screen, reel: Visit): void => {
   const { board } = reel;
-  const centre = { x: board.width / HALF, y: board.height / HALF };
+  const centre = { x: board.width / CENTRE_DIVISOR, y: board.height / CENTRE_DIVISOR };
   screen.overlay.lbx.value = Math.round(board.height * BARS.share);
   subtitle(screen, reel);
   setWipe(screen.overlay, board, {
@@ -261,7 +261,7 @@ const wipeOf = (reel: Reel): number => {
 
 const ink = (screen: Screen, reel: Reel): void => {
   const { board, form } = reel;
-  const centre = { x: board.width / HALF, y: board.height / HALF };
+  const centre = { x: board.width / CENTRE_DIVISOR, y: board.height / CENTRE_DIVISOR };
   const lettering = letter(screen, reel, "centre");
   const typed = ((reel.age - TIMES[form].ink) / CAPTION.ink) * lettering.caption.lines;
   setWipe(screen.overlay, board, { progress: ON, inverted: false, ...centre, kind: wipeOf(reel) });
@@ -272,10 +272,19 @@ const ink = (screen: Screen, reel: Reel): void => {
   put(screen, lettering, Math.min(lettering.caption.lines, typed));
 };
 
-/** @hime5 tactics-base.titles.scenes */
-const SCENES = { ground, splash, wipeout: wipeOut, ink } as const;
-
 export const drawTitles = (screen: Screen, reel: Reel): void => {
   screen.overlay.acc.value.set(reel.accent);
-  SCENES[phaseAt(reel.form, reel.age)](screen, reel);
+  const phase = phaseAt(reel.form, reel.age);
+  if (phase === "ground") {
+    ground(screen, reel);
+  }
+  if (phase === "splash") {
+    splash(screen, reel);
+  }
+  if (phase === "wipeout") {
+    wipeOut(screen, reel);
+  }
+  if (phase === "ink") {
+    ink(screen, reel);
+  }
 };

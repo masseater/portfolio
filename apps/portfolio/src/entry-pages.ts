@@ -14,7 +14,7 @@ import { notFoundHead } from "./site-options.ts";
  * @stability experimental
  */
 export const entryPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Collection" | "Entry"
 > = {
   Collection: page(CollectionPage, {

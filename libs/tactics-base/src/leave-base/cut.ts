@@ -83,8 +83,8 @@ const FOG = { near: 26, far: 150, strength: 0.8 } as const;
 /** @hime5 tactics-base.cut.ahead */
 const AHEAD = 0.5;
 
-/** @hime5 tactics-base.cut.pair */
-const PAIR = 2;
+/** @hime5 tactics-base.cut.both-sides */
+const BOTH_SIDES = 2;
 
 /** @hime5 tactics-base.cut.whole */
 const WHOLE = 1;
@@ -106,7 +106,7 @@ const unitRig = ({ at, height }: Subject, right: Vector3, aspect: number): Rig =
 };
 
 const facilityRig = ({ at, height, width }: Subject, aspect: number): Rig => {
-  const spread = PAIR * Math.tan(MathUtils.degToRad(FACILITY.half)) * aspect;
+  const spread = BOTH_SIDES * Math.tan(MathUtils.degToRad(FACILITY.half)) * aspect;
   return {
     target: at.clone().setY(at.y + height * FACILITY.aim),
     distance: Math.max(height * FACILITY.back, (width * FACILITY.fill) / spread),

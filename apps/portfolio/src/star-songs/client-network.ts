@@ -12,19 +12,20 @@ const HEXTETS = 8;
 /** @hime5 portfolio.client-network.network-hextets */
 const NETWORK_HEXTETS = 4;
 
-/** @hime5 portfolio.client-network.hex */
-const HEX = 16;
+/** @hime5 portfolio.client-network.hex-radix */
+const HEX_RADIX = 16;
 
-/** @hime5 portfolio.client-network.zero */
-const ZERO = "0";
+/** @hime5 portfolio.client-network.zero-hextet */
+const ZERO_HEXTET = "0";
 
-/** @hime5 portfolio.client-network.none */
-const NONE = 0;
+/** @hime5 portfolio.client-network.no-hextets */
+const NO_HEXTETS = 0;
 
 const hextetsOf = (part: string): readonly string[] =>
   pipe(part, Str.split(SEPARATOR), Arr.filter(Str.isNonEmpty));
 
-const canonical = (hextet: string): string => Number.parseInt(hextet, HEX).toString(HEX);
+const canonical = (hextet: string): string =>
+  Number.parseInt(hextet, HEX_RADIX).toString(HEX_RADIX);
 
 export const clientNetwork = (ip: string): string => {
   if (!Str.includes(SEPARATOR)(ip)) {
@@ -33,8 +34,8 @@ export const clientNetwork = (ip: string): string => {
   const [leading, ...rest] = pipe(Str.split(ip, OMITTED), Arr.map(hextetsOf));
   const trailing = Arr.flatten(rest);
   const omitted = Arr.makeBy(
-    Math.max(HEXTETS - leading.length - trailing.length, NONE),
-    () => ZERO,
+    Math.max(HEXTETS - leading.length - trailing.length, NO_HEXTETS),
+    () => ZERO_HEXTET,
   );
   return pipe(
     [...leading, ...omitted, ...trailing],

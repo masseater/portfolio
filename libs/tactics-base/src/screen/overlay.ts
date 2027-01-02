@@ -37,7 +37,6 @@ export class OverlayValues {
   public readonly res = new Uniform(new Vector2());
   public readonly time = new Uniform(OFF);
   public readonly acc = new Uniform(new Color());
-  public readonly ink = new Uniform(new Color(INK));
   public readonly tBust = new Uniform(new Texture());
   public readonly tText = new Uniform(new Texture());
   public readonly txS = new Uniform(new Vector2());
@@ -68,11 +67,8 @@ export class OverlayValues {
   public readonly wMax = new Uniform(FAR);
 }
 
-/** @hime5 tactics-base.overlay.overlay-uniforms */
-export type OverlayUniforms = OverlayValues;
-
 /** @hime5 tactics-base.overlay.overlay */
-export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayUniforms }>;
+export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayValues }>;
 
 /** @hime5 tactics-base.overlay.board */
 export type Board = Readonly<{ width: number; height: number; wide: boolean; dot: number }>;
@@ -87,7 +83,7 @@ const cellOf = (board: Board): number => {
   return WIPE_CELL.tall;
 };
 
-export const clearOverlay = (values: OverlayUniforms, board: Board, time: number): void => {
+export const clearOverlay = (values: OverlayValues, board: Board, time: number): void => {
   const { bustR, hexB, plate, panel, win, wipe } = values;
   const { splash, txtOn, txtTop, lnP, mon, lbx, spd, fl, wKind } = values;
   values.res.value.set(board.width, board.height);
@@ -121,7 +117,7 @@ const flagOf = (on: boolean): number => {
   return OFF;
 };
 
-export const setWipe = (values: OverlayUniforms, board: Board, wipe: Wipe): void => {
+export const setWipe = (values: OverlayValues, board: Board, wipe: Wipe): void => {
   const across = Math.max(wipe.x, board.width - wipe.x);
   const up = Math.max(wipe.y, board.height - wipe.y);
   values.wipe.value.set(
@@ -136,8 +132,9 @@ export const setWipe = (values: OverlayUniforms, board: Board, wipe: Wipe): void
 
 export const createOverlay = (): Overlay => {
   const values = new OverlayValues();
+  const ink = new Uniform(new Color(INK));
   const material = new ShaderMaterial({
-    uniforms: values,
+    uniforms: Object.assign(values, { ink }),
     vertexShader: VERTEX,
     fragmentShader: `${NOISE}\n${FRAGMENT}`,
     transparent: true,

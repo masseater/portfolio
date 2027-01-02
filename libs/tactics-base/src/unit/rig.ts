@@ -1,9 +1,8 @@
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { Object3D } from "three";
 
-import { DETAIL_LAYER } from "#/layers.ts";
-import { partOf } from "#/mesh.ts";
-import type { Paints } from "#/paints.ts";
+import { DETAIL_LAYER, partOf } from "#/solid/index.ts";
+import type { Paints } from "#/solid/index.ts";
 import robots from "#/unit/robots.json";
 
 export type UnitKind = keyof typeof robots;

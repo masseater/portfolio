@@ -5,9 +5,16 @@ export type ProjectLink = Readonly<{ label: string; href: string }>;
 export type BlogRef = Readonly<{ category: "slog"; slug: string }>;
 
 /** @hime5 portfolio.projects.project-tags */
-const projectTags = ["site", "package", "plugin", "app", "mcp", "skill"] as const;
+const projectTags = {
+  site: "site",
+  package: "package",
+  plugin: "plugin",
+  app: "app",
+  mcp: "mcp",
+  skill: "skill",
+} as const;
 
-export type ProjectTag = (typeof projectTags)[number];
+export type ProjectTag = (typeof projectTags)[keyof typeof projectTags];
 
 /** @hime5 portfolio.project.projects.project */
 export type Project = Readonly<{
@@ -36,7 +43,7 @@ const blog = (slug: string): BlogRef => ({ category: "slog", slug });
 export const projects: readonly Project[] = [
   {
     name: "Tools",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "自作ツールの一覧と、どれがどれを使っているかを曲線で追える英語のページ",
     href: `${SITE}/tools/`,
     links: [],
@@ -44,7 +51,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "Pod Rattle",
-    tags: ["site", "plugin"],
+    tags: [projectTags.site, projectTags.plugin],
     description: "紐で吊った殻がぶつかる音を、録音を使わず物理演算とモーダル合成で鳴らすシンセ",
     href: `${SITE}/pod-rattle/`,
     links: [{ label: "VST3・CLAP", href: `${GITHUB}/pod-rattle` }],
@@ -52,7 +59,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "夕景カット撮影ラボ",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "アニメの「撮影」が 1 カットに何をしているかを、工程を切り替えて確かめるページ",
     href: `${SITE}/satsuei-lab/`,
     links: [],
@@ -60,7 +67,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "背面打ちスプリットパッド",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "ABXY と十字キーを背面に移した、左右分離型コントローラーの 3D モデル",
     href: `${SITE}/split-pad/`,
     links: [],
@@ -68,7 +75,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "サムネのモザイクアート",
-    tags: ["site"],
+    tags: [projectTags.site],
     description:
       "キャラクターの絵を、そのキャラクターを使った動画のサムネイルだけで描くモザイクアート",
     href: `${SITE}/mosaic/`,
@@ -77,7 +84,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "メドDB",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "ニコメドや合作動画で使われた曲と動画を逆引きするデータベース",
     href: "https://med-db.masseater.dev",
     links: [],
@@ -85,7 +92,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "mirucord",
-    tags: ["site", "mcp"],
+    tags: [projectTags.site, projectTags.mcp],
     description:
       "自分が入っている Discord サーバーの過去の会話を、AI から探して読める MCP サーバー",
     href: "https://mirucord.masseater.dev",
@@ -94,7 +101,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "injection-bisect",
-    tags: ["site", "package"],
+    tags: [projectTags.site, projectTags.package],
     description:
       "AI に渡す文書に紛れたプロンプトインジェクションを、decision モデルで見つけて場所を示す",
     href: `${SITE}/injection-bisect/`,
@@ -103,7 +110,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "ocr-decide",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "請求書を OCR で読んだ断片を、decision モデルでどの項目かに割り当てる",
     href: `${SITE}/ocr-decide/`,
     links: [],
@@ -111,7 +118,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "decision-bench",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "decision model が日本語のタスクをどれだけ正しく判定できるかのリーダーボード",
     href: `${SITE}/decision-bench/`,
     links: [],
@@ -119,7 +126,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "rpp-kit",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "REAPER のプロジェクトファイル（.rpp）を TypeScript から直接読むキット",
     href: `${SITE}/rpp-kit/`,
     links: [],
@@ -127,7 +134,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "aredoko",
-    tags: ["app"],
+    tags: [projectTags.app],
     description: "Unity エディタの中で、アセットを見た目の言葉で探す検索",
     href: `${GITHUB}/aredoko`,
     links: [],
@@ -135,7 +142,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "yakusu",
-    tags: ["app"],
+    tags: [projectTags.app],
     description: "PLaMo 3 Translate を手元の PC で動かし、文章を外へ出さずに訳すデスクトップアプリ",
     href: `${GITHUB}/yakusu`,
     links: [],
@@ -143,7 +150,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "oxlint-plugin-decision",
-    tags: ["package"],
+    tags: [projectTags.package],
     description: "decision モデルに平易な英語の問いを答えさせて判定する Oxlint ルールのプラグイン",
     href: `${GITHUB}/oxlint-plugin-decision`,
     links: [npm("@r_masseater/oxlint-plugin-decision")],
@@ -151,7 +158,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "oxlint-typed-rules",
-    tags: ["package"],
+    tags: [projectTags.package],
     description: "Oxlint のルールに TypeScript 7 の型情報を渡す核と、ESLint プラグインの移植",
     href: `${GITHUB}/oxlint-typed-rules`,
     links: [npm("@r_masseater/oxlint-typed-rules")],
@@ -159,7 +166,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "cc-jev-teacher",
-    tags: ["plugin"],
+    tags: [projectTags.plugin],
     description: "Claude Code が仕事を終える前に「終わった」と報告するのを止めるプラグイン",
     href: `${GITHUB}/agent-plugins/tree/main/plugins/cc-jev-teacher`,
     links: [],
@@ -167,7 +174,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "vitest-otlp",
-    tags: ["package"],
+    tags: [projectTags.package],
     description: "テスト中に届いた OTLP のトレース・メトリクス・ログを Vitest で確かめるプラグイン",
     href: `${NPM}/@r_masseater/workers-otel`,
     links: [],
@@ -175,7 +182,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "web-vitals-flow",
-    tags: ["package"],
+    tags: [projectTags.package],
     description: "ページの読み込みとリンクでの遷移の Web Vitals を、Lighthouse の user flow で測る",
     href: `${NPM}/@r_masseater/web-vitals-flow`,
     links: [],
@@ -183,7 +190,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "workers-tracing",
-    tags: ["package"],
+    tags: [projectTags.package],
     description:
       "Cloudflare Workers が記録したスパンを読み戻し、期待したスパンが欠けると CI を落とす",
     href: `${NPM}/@r_masseater/workers-tracing`,
@@ -192,7 +199,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "sloppedia",
-    tags: ["package"],
+    tags: [projectTags.package],
     description: "Markdown で書く個人の百科事典を Wikipedia 風の見た目にする部品",
     href: "https://masseater.dev/sloppedia/",
     links: [],
@@ -200,7 +207,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "agent-plugins",
-    tags: ["skill"],
+    tags: [projectTags.skill],
     description: "自分のリポジトリで共通に使うエージェントスキル",
     href: `${GITHUB}/agent-plugins`,
     links: [],
@@ -208,7 +215,7 @@ export const projects: readonly Project[] = [
   },
   {
     name: "masseater.dev",
-    tags: ["site"],
+    tags: [projectTags.site],
     description: "このサイトのソース",
     href: `${GITHUB}/portfolio`,
     links: [],

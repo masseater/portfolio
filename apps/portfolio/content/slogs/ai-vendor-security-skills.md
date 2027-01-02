@@ -69,22 +69,22 @@ Microsoft の `microsoft/skills`（約175本）にも監査系は無く、ある
 
 個人的に一番持ち帰る価値があったのは、Cloudflare の「検証役は発見者と分ける」「証拠が無ければ深刻度を付けない」という規律だった。スキルはプロンプトの束から仕事の作法を配る形へ移りつつある。
 
-[^cloudflare-skill]: Cloudflare, security-audit-skill https://github.com/cloudflare/security-audit-skill
+[^cloudflare-skill]: Cloudflare, security-audit-skill <https://github.com/cloudflare/security-audit-skill>
 
-[^cloudflare-blog]: Cloudflare Blog「Build your own vulnerability harness」（2026年6月18日） https://blog.cloudflare.com/build-your-own-vulnerability-harness/
+[^cloudflare-blog]: Cloudflare Blog「Build your own vulnerability harness」（2026年6月18日） <https://blog.cloudflare.com/build-your-own-vulnerability-harness/>
 
-[^openai-skills]: OpenAI, openai/skills https://github.com/openai/skills
+[^openai-skills]: OpenAI, openai/skills <https://github.com/openai/skills>
 
-[^google-skills]: Google, google/skills https://github.com/google/skills
+[^google-skills]: Google, google/skills <https://github.com/google/skills>
 
-[^firebase-skills]: Firebase, firebase/agent-skills https://github.com/firebase/agent-skills
+[^firebase-skills]: Firebase, firebase/agent-skills <https://github.com/firebase/agent-skills>
 
-[^sentry-skills]: Sentry, getsentry/skills https://github.com/getsentry/skills
+[^sentry-skills]: Sentry, getsentry/skills <https://github.com/getsentry/skills>
 
-[^tob-skills]: Trail of Bits, trailofbits/skills https://github.com/trailofbits/skills
+[^tob-skills]: Trail of Bits, trailofbits/skills <https://github.com/trailofbits/skills>
 
-[^github-skills]: GitHub, github/awesome-copilot https://github.com/github/awesome-copilot
+[^github-skills]: GitHub, github/awesome-copilot <https://github.com/github/awesome-copilot>
 
-[^cisco-skills]: Cisco, CiscoDevNet/skills https://github.com/CiscoDevNet/skills
+[^cisco-skills]: Cisco, CiscoDevNet/skills <https://github.com/CiscoDevNet/skills>
 
-[^anthropic-skills]: Anthropic, anthropics/skills https://github.com/anthropics/skills と claude-code-security-review https://github.com/anthropics/claude-code-security-review
+[^anthropic-skills]: Anthropic, anthropics/skills <https://github.com/anthropics/skills> と claude-code-security-review <https://github.com/anthropics/claude-code-security-review>

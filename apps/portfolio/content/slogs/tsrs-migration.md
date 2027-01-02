@@ -46,8 +46,8 @@ masseater.dev (`effecttsgo/*`) の Effect ルールは、`@effect/tsgo` が配�
 
 masseater.dev には TypeScript 7.1 のコンテンツマッパーがある。`.fumx` 音楽ファイルを値としてインポートする。tsrs-lint はデフォルトでは tsconfig 内の外部コードを実行しない。`TSRS_LINT_RUN_EXTERNAL_CODE=1` を指定しない場合、コンテンツマッパーを宣言する tsconfig は tsconfig エラーで失敗する。Cloudflareは言語サーバーやコンテンツマッパーを含むTypeScriptのあらゆる機能をサポートする単一のパッケージに、tsc-rsとtsrsを統合する計画だ[^cloudflare-tsrs]。
 
-[^cloudflare-tsrs]: Cloudflare Blog - Introducing tsrs: a Port of TypeScript to Rust. https://blog.cloudflare.com/typescript-rust-port/
+[^cloudflare-tsrs]: Cloudflare Blog - Introducing tsrs: a Port of TypeScript to Rust. <https://blog.cloudflare.com/typescript-rust-port/>
 
-[^tsrs-readme]: oxc-project/tsrs README. https://github.com/oxc-project/tsrs
+[^tsrs-readme]: oxc-project/tsrs README. <https://github.com/oxc-project/tsrs>
 
-[^vite-plus-1-7]: Vite+ v1.7.0 release notes. https://github.com/voidzero-dev/vite-plus/releases/tag/v1.7.0
+[^vite-plus-1-7]: Vite+ v1.7.0 release notes. <https://github.com/voidzero-dev/vite-plus/releases/tag/v1.7.0>

@@ -47,6 +47,6 @@ published: true
 
 キューは1つのバグを避けるための回り道である。プロジェクトの中でも `text` が通るようになれば、依頼の本文を起動の呼び出しに直接載せられる。そのときキューは依頼と答えの記録に縮む。それまでは何も載せずに起動して、始まったセッションに仕事を取りに行かせる設計が安全である。
 
-[^routines-fire]: Trigger a routine through the API. Claude Platform Docs. https://platform.claude.com/docs/en/api/claude-code/routines-fire
+[^routines-fire]: Trigger a routine through the API. Claude Platform Docs. <https://platform.claude.com/docs/en/api/claude-code/routines-fire>
 
-[^issue-102874]: Routines API: firing a Project's routine returns 403 "this project is paused" although the Project is active. anthropics/claude-code#102874. https://github.com/anthropics/claude-code/issues/102874
+[^issue-102874]: Routines API: firing a Project's routine returns 403 "this project is paused" although the Project is active. anthropics/claude-code#102874. <https://github.com/anthropics/claude-code/issues/102874>

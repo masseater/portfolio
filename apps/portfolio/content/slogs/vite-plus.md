@@ -122,20 +122,20 @@ vp staged
 
 クローンごとに `vp hooks disable` で無効化でき、`VP_GIT_HOOKS=0` と設定すればすべてのフックが一時的に停止する[^vite-commit-hooks]。
 
-[^vite-guide-getting-started]: Vite+ Guide - Getting Started. https://viteplus.dev/guide/
+[^vite-guide-getting-started]: Vite+ Guide - Getting Started. <https://viteplus.dev/guide/>
 
-[^announcing-vite-1-0]: Announcing Vite+ 1.0. https://voidzero.dev/posts/announcing-vite-plus-1-0
+[^announcing-vite-1-0]: Announcing Vite+ 1.0. <https://voidzero.dev/posts/announcing-vite-plus-1-0>
 
-[^vite-configuring-vite]: Vite+ - Configuring Vite+. https://viteplus.dev/config
+[^vite-configuring-vite]: Vite+ - Configuring Vite+. <https://viteplus.dev/config>
 
-[^vite-lint-config]: Vite+ - Lint config. https://viteplus.dev/config/lint
+[^vite-lint-config]: Vite+ - Lint config. <https://viteplus.dev/config/lint>
 
-[^vite-run]: Vite+ - Run. https://viteplus.dev/guide/run
+[^vite-run]: Vite+ - Run. <https://viteplus.dev/guide/run>
 
-[^vite-task-caching]: Vite+ - Task Caching. https://viteplus.dev/guide/cache
+[^vite-task-caching]: Vite+ - Task Caching. <https://viteplus.dev/guide/cache>
 
-[^vite-environment]: Vite+ - Environment. https://viteplus.dev/guide/env
+[^vite-environment]: Vite+ - Environment. <https://viteplus.dev/guide/env>
 
-[^vite-package-management]: Vite+ - Package Management. https://viteplus.dev/guide/package-management
+[^vite-package-management]: Vite+ - Package Management. <https://viteplus.dev/guide/package-management>
 
-[^vite-commit-hooks]: Vite+ - Commit Hooks. https://viteplus.dev/guide/commit-hooks
+[^vite-commit-hooks]: Vite+ - Commit Hooks. <https://viteplus.dev/guide/commit-hooks>

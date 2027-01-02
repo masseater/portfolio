@@ -16,8 +16,8 @@ export class StarsDb extends Context.Service<StarsDb, D1Drizzle>()(
   "portfolio/star-songs/stars-store.server/StarsDb",
 ) {}
 
-/** @hime5 portfolio.stars-store.server.none */
-const NONE = 0;
+/** @hime5 portfolio.stars-store.server.no-stars */
+const NO_STARS = 0;
 
 /** @hime5 portfolio.star-songs.stars-store.change */
 export type Change = (target: Target, visitor: string) => Effect.Effect<void, never, StarsDb>;
@@ -29,21 +29,26 @@ const queried = Effect.fn(function* queried<Found>(
   return yield* query(db).pipe(Effect.orDie);
 });
 
-const ofTarget = (target: Target): SQL | undefined =>
-  and(eq(star.category, target.category), eq(star.slug, target.slug));
+const ofTarget = (target: Target): readonly SQL[] => [
+  eq(star.category, target.category),
+  eq(star.slug, target.slug),
+];
 
-const ofVisitor = (target: Target, visitor: string): SQL | undefined =>
-  and(ofTarget(target), eq(star.visitor, visitor));
+const ofVisitor = (target: Target, visitor: string): readonly SQL[] => [
+  ...ofTarget(target),
+  eq(star.visitor, visitor),
+];
 
 export const read = Effect.fn(function* read(target: Target, visitor: string) {
+  const ownStar = and(...ofVisitor(target, visitor));
   const rows = yield* queried((db) =>
     db
       .select({
         count: count(),
-        own: db.$count(star, ofVisitor(target, visitor)),
+        own: db.$count(star, ownStar),
       })
       .from(star)
-      .where(ofTarget(target)),
+      .where(and(...ofTarget(target))),
   );
   return {
     status: "found",
@@ -54,7 +59,7 @@ export const read = Effect.fn(function* read(target: Target, visitor: string) {
     ),
     starred: pipe(
       rows,
-      Arr.some((row) => row.own > NONE),
+      Arr.some((row) => row.own > NO_STARS),
     ),
   } satisfies StarState;
 });
@@ -88,5 +93,5 @@ export const addStar = Effect.fn(function* addStar(target: Target, visitor: stri
 });
 
 export const removeStar = Effect.fn(function* removeStar(target: Target, visitor: string) {
-  yield* queried((db) => db.delete(star).where(ofVisitor(target, visitor)));
+  yield* queried((db) => db.delete(star).where(and(...ofVisitor(target, visitor))));
 });

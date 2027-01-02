@@ -1,37 +1,13 @@
+import { hrefOf } from "@r_masseater/plover";
 import type { pages } from "@r_masseater/plover";
 import { Array as Arr, pipe } from "effect";
 
-import { AppRoute, site } from "#/config/index.ts";
+import { AppRoute } from "#/config/index.ts";
+import type { PagePath } from "#/config/index.ts";
 import { categories, entries } from "#/entry/index.ts";
 import { messages } from "#/messages.ts";
 
 type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
-
-type Site = Parameters<typeof pages>[1]["site"];
-
-type Visibility = Parameters<typeof pages>[1]["visibility"];
-
-/** @stability experimental */
-export { theme } from "./theme.ts";
-
-/**
- * @hime5 portfolio.site-options.site
- * @stability experimental
- */
-export const SITE: Site = {
-  name: site.name,
-};
-
-/**
- * @hime5 portfolio.site-options.visibility
- * @stability experimental
- */
-export const VISIBILITY = {
-  origin: site.url,
-  image: site.ogImage.path,
-  indexed: true,
-  routes: ["/", "/:category", "/:category/:slug", "/projects"],
-} as const satisfies Visibility;
 
 /** @stability experimental */
 export const notFoundHead = (): PageHead => ({
@@ -43,17 +19,19 @@ export const notFoundHead = (): PageHead => ({
  * @hime5 portfolio.site-options.prerender
  * @stability experimental
  */
-export const PRERENDER: readonly string[] = [
-  AppRoute.print(AppRoute.Home()),
-  AppRoute.print(AppRoute.Projects({ search: {} })),
+export const PRERENDER: readonly PagePath[] = [
+  hrefOf(AppRoute, AppRoute.Home()),
+  hrefOf(AppRoute, AppRoute.Projects({ search: {} })),
   ...pipe(
     categories,
     Arr.map((category) =>
-      AppRoute.print(AppRoute.Collection({ params: { category }, search: {} })),
+      hrefOf(AppRoute, AppRoute.Collection({ params: { category }, search: {} })),
     ),
   ),
   ...pipe(
     entries,
-    Arr.map(({ category, slug }) => AppRoute.print(AppRoute.Entry({ params: { category, slug } }))),
+    Arr.map(({ category, slug }) =>
+      hrefOf(AppRoute, AppRoute.Entry({ params: { category, slug } })),
+    ),
   ),
 ];

@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, pipe } from "effect";
 
+import type { BrowserError } from "#/measure-zoom/attempt.ts";
 import { measureSequence, openBrowser } from "#/measure-zoom/browser.ts";
-import type { BrowserError } from "#/measure-zoom/browser.ts";
 import { summarize } from "#/measure-zoom/metrics.ts";
 import type { Measurement } from "#/measure-zoom/metrics.ts";
 import { SCALES, SEQUENCES, scaleLabelOf } from "#/measure-zoom/sequences.ts";
@@ -22,26 +22,25 @@ export type RunResult = Readonly<{
   measurement: Measurement;
 }>;
 
-const runAtScale = (
+const runAtScale = Effect.fn(function* runAtScale(
   { url, chromeFlags }: Target,
   { run, scale }: Readonly<{ run: number; scale: Scale }>,
-): Effect.Effect<readonly RunResult[], BrowserError> =>
-  Effect.gen(function* measureScale() {
-    const browser = yield* openBrowser({ chromeFlags, scale });
-    return yield* Effect.forEach(
-      SEQUENCES,
-      (sequence) =>
-        measureSequence({ browser, url, sequence }).pipe(
-          Effect.map((measurement) => ({
-            run,
-            sequence: sequence.name,
-            scale: scaleLabelOf(scale),
-            measurement,
-          })),
-        ),
-      { concurrency: 1 },
-    );
-  }).pipe(Effect.scoped);
+) {
+  const browser = yield* openBrowser({ chromeFlags, scale });
+  return yield* Effect.forEach(
+    SEQUENCES,
+    (sequence) =>
+      measureSequence({ browser, url, sequence }).pipe(
+        Effect.map((measurement) => ({
+          run,
+          sequence: sequence.name,
+          scale: scaleLabelOf(scale),
+          measurement,
+        })),
+      ),
+    { concurrency: 1 },
+  );
+}, Effect.scoped);
 
 const runOnce = (target: Target, run: number): Effect.Effect<readonly RunResult[], BrowserError> =>
   Effect.forEach(SCALES, (scale) => runAtScale(target, { run, scale }), { concurrency: 1 }).pipe(

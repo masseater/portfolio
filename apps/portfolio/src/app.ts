@@ -7,7 +7,7 @@ import { entryPages } from "./entry-pages.ts";
 import { PortfolioShell } from "./portfolio-shell.ts";
 import { preload } from "./preload.ts";
 import { sectionPages } from "./section-pages.ts";
-import { notFoundHead, PRERENDER, SITE, theme, VISIBILITY } from "./site-options.ts";
+import { notFoundHead, PRERENDER } from "./site-options.ts";
 import { transitionTypes } from "./transition-types.ts";
 
 /**
@@ -19,10 +19,7 @@ export const app = pages(AppRoute, {
   pages: { ...sectionPages, ...entryPages },
   notFound: { head: notFoundHead, view: NotFound },
   i18n: messages,
-  site: SITE,
-  visibility: VISIBILITY,
   transitionTypes,
-  theme,
   preload,
   prerender: PRERENDER,
   published: true,

@@ -1,11 +1,10 @@
 import { entryDates } from "@r_masseater/entry-markdown/git-date";
-import { withoutLeadingNewline } from "@r_masseater/quinvaro";
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import type { PlatformError } from "effect";
 import {
   Array as Arr,
   Effect,
   FileSystem,
-  Option,
   Path,
   Schema,
   String as Str,
@@ -13,13 +12,12 @@ import {
   pipe,
 } from "effect";
 import { Command } from "effect/cli";
-import type { Yaml } from "mdast";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkParse from "remark-parse";
-import { unified } from "unified";
 import { parse, stringify } from "yaml";
 
-import { Frontmatter } from "#/entry/index.server.ts";
+import { Frontmatter, StageSchema } from "#/entry/index.server.ts";
+
+import type { MissingFrontmatter } from "./standard-site/index.ts";
+import { split } from "./standard-site/index.ts";
 
 /** @hime5 portfolio.standard-site-command.source-dir */
 const SOURCE_DIR = "content/slogs";
@@ -27,45 +25,15 @@ const SOURCE_DIR = "content/slogs";
 /** @hime5 portfolio.standard-site-command.output-dir */
 const OUTPUT_DIR = "node_modules/.cache/standard-site/slogs";
 
-/** @hime5 portfolio.standard-site-command.markdown-parser */
-const markdownParser = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]);
-
 /** @hime5 portfolio.standard-site-command.blog-frontmatter */
 const BlogFrontmatter = Schema.Struct(Struct.omit(Frontmatter.fields, ["date", "updated"]));
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(BlogFrontmatter);
 
-const taggedError = Schema.TaggedError;
-
-class MissingFrontmatter extends taggedError<
-  MissingFrontmatter,
-  { readonly brand: unique symbol }
->()("MissingFrontmatter", { file: Schema.String }) {}
-
-/** @hime5 portfolio.standard-site-command.parts */
-type Parts = Readonly<{ yaml: string; body: string }>;
-
-const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmatter> =>
-  pipe(
-    Arr.head(markdownParser.parse(text).children),
-    Option.filter((node): node is Yaml => node.type === "yaml"),
-    Option.flatMap((node) =>
-      pipe(
-        Option.fromUndefinedOr(node.position),
-        Option.flatMap((position) => Option.fromUndefinedOr(position.end.offset)),
-        Option.map((offset) => ({
-          yaml: node.value,
-          body: withoutLeadingNewline(Str.slice(offset)(text)),
-        })),
-      ),
-    ),
-    Effect.fromOption,
-    Effect.mapError(() => MissingFrontmatter.make({ file })),
-  );
-
 type Blog = typeof BlogFrontmatter.Type;
 
-const isPublic = ({ published, stage }: Blog): boolean => published && stage !== "idea";
+const isPublic = ({ published, stage }: Blog): boolean =>
+  published && stage !== StageSchema.enums.idea;
 
 type Dates = Effect.Success<ReturnType<typeof entryDates>>;
 
@@ -81,31 +49,27 @@ const render = (frontmatter: Blog, { date, updated }: Dates, body: string): stri
     { lineWidth: 0 },
   )}---\n${body}`;
 
-const stage = (
+const stage = Effect.fn(function* stage(
   file: string,
-): Effect.Effect<
+): Effect.fn.Return<
   boolean,
   MissingFrontmatter | Schema.SchemaError | PlatformError.PlatformError,
   FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* stageBlog() {
-    const fileSystem = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const source = path.join(SOURCE_DIR, file);
-    const { yaml, body } = yield* fileSystem
-      .readFileString(source)
-      .pipe(Effect.flatMap((text) => split(file, text)));
-    const frontmatter = yield* decodeFrontmatter(parse(yaml));
-    if (!isPublic(frontmatter)) {
-      return false;
-    }
-    const dates = yield* entryDates(source);
-    yield* fileSystem.writeFileString(
-      path.join(OUTPUT_DIR, file),
-      render(frontmatter, dates, body),
-    );
-    return true;
-  });
+> {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const source = path.join(SOURCE_DIR, file);
+  const { yaml, body } = yield* fileSystem
+    .readFileString(source)
+    .pipe(Effect.flatMap((text) => split(file, text)));
+  const frontmatter = yield* decodeFrontmatter(parse(yaml));
+  if (!isPublic(frontmatter)) {
+    return false;
+  }
+  const dates = yield* entryDates(source);
+  yield* fileSystem.writeFileString(path.join(OUTPUT_DIR, file), render(frontmatter, dates, body));
+  return true;
+});
 
 /** @hime5 portfolio.standard-site-command.program */
 const program = Effect.gen(function* stageBlogs() {
@@ -113,7 +77,7 @@ const program = Effect.gen(function* stageBlogs() {
   yield* fileSystem.remove(OUTPUT_DIR, { recursive: true, force: true });
   yield* fileSystem.makeDirectory(OUTPUT_DIR, { recursive: true });
   const entries = yield* fileSystem.readDirectory(SOURCE_DIR);
-  const files = pipe(entries, Arr.filter(Str.endsWith(".md")));
+  const files = pipe(entries, Arr.filter(Str.endsWith(MARKDOWN_EXTENSION)));
   const staged = yield* Effect.all(pipe(files, Arr.map(stage)), { concurrency: "unbounded" });
   const count = pipe(staged, Arr.filter(Boolean)).length;
   yield* Effect.logInfo("standard-site.staged").pipe(Effect.annotateLogs({ count }));

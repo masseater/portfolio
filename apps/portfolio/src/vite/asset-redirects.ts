@@ -1,3 +1,4 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import { Array as Arr, Effect, Order, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
@@ -6,9 +7,6 @@ import { categoryDirectory } from "#/entry/index.server.ts";
 
 /** @hime5 portfolio.asset-redirects.client-environment */
 const CLIENT_ENVIRONMENT = "client";
-
-/** @hime5 portfolio.asset-redirects.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 /** @hime5 portfolio.asset-redirects.start */
 const START = 0;

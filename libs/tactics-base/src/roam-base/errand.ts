@@ -2,7 +2,7 @@ import { Array as Arr, Option } from "effect";
 import { MathUtils } from "three";
 
 import { TICK } from "#/dust/index.ts";
-import { hash } from "#/hash.ts";
+import { hash } from "#/hex-grid/index.ts";
 
 /** @hime5 tactics-base.errand.duty */
 export type Duty = "hop" | "sortie" | "stay";
@@ -72,8 +72,8 @@ const LANDED: Beat = { errand: { kind: "home" }, wisps: [{ kind: "puff", at: "pa
 /** @hime5 tactics-base.errand.twice */
 const TWICE = 2;
 
-/** @hime5 tactics-base.errand.none */
-const NONE = 0;
+/** @hime5 tactics-base.errand.touchdown */
+const TOUCHDOWN = 0;
 
 const rangeOf = (salt: number, slot: number, { base, spread }: Range): number =>
   base + hash(salt, slot) * spread;
@@ -87,7 +87,7 @@ const siteOf = (outbound: boolean): Site => {
 
 const isLanding = (spent: number): boolean => {
   const since = spent - HOP.land * HOP.span;
-  return since >= NONE && since < TICK;
+  return since >= TOUCHDOWN && since < TICK;
 };
 
 const hopping = (spent: number, outbound: boolean): Beat => ({

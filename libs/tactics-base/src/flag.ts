@@ -1,7 +1,7 @@
-/** @hime5 tactics-base.flag.flag */
-export type Flag = Readonly<{ raise: () => void; take: () => boolean }>;
+/** @hime5 tactics-base.flag.pending-flag */
+export type PendingFlag = Readonly<{ raise: () => void; take: () => boolean }>;
 
-export const createFlag = (): Flag => {
+export const createFlag = (): PendingFlag => {
   let raised = true;
   return {
     raise: (): void => {

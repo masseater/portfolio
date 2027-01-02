@@ -3,6 +3,7 @@ import { frontmatterSchema } from "@r_masseater/sloppedia/schema";
 import { Effect, Schema } from "effect";
 
 import { sectionPath } from "#/config/index.ts";
+import type { PagePath } from "#/config/index.ts";
 
 import type { Category } from "./category.ts";
 
@@ -42,8 +43,10 @@ export const shownDescription = (entry: Readonly<Pick<Entry, "description">>): L
   verbatim(entry.description);
 
 /** @stability experimental */
-export const entryPath = ({ category, slug }: Readonly<Pick<Entry, "category" | "slug">>): string =>
-  `${sectionPath(category)}/${slug}`;
+export const entryPath = ({
+  category,
+  slug,
+}: Readonly<Pick<Entry, "category" | "slug">>): PagePath => `${sectionPath(category)}/${slug}`;
 
 /** @stability experimental */
 export const entryOgImagePath = (entry: Readonly<Pick<Entry, "category" | "slug">>): string =>

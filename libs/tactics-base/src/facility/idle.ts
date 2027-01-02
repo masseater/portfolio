@@ -1,7 +1,7 @@
 import { Array as Arr, Option, pipe } from "effect";
 import { MathUtils, Object3D } from "three";
 
-import { hash } from "#/hash.ts";
+import { hash } from "#/hex-grid/index.ts";
 
 import type { FacilityKind, Plant } from "./plant.ts";
 

@@ -128,22 +128,22 @@ AWSでは同じ仕組みで1つのリソースのみを対象とするバイン�
 
 `alchemy deploy` はプランを表示し、確認後に適用する。認証情報は `~/.alchemy/profiles.json` のプロファイルに保存されるため、環境変数を設定する必要はない[^alchemy-getting-started]。`alchemy dev` はファイルの変更を監視して再デプロイを行い、ローカルランタイムで Worker を実行しながらクラウド上にリソースを作成する。適用に失敗しても dev は停止せず、コードを修正して保存[^alchemy-cli-dev]すれば再度デプロイされる。`alchemy destroy` はステージのリソースを削除する。
 
-[^alchemy-what-is-alchemy]: Alchemy - What is Alchemy. https://alchemy.run/what-is-alchemy
+[^alchemy-what-is-alchemy]: Alchemy - What is Alchemy. <https://alchemy.run/what-is-alchemy>
 
-[^alchemy-compare]: Alchemy - Compare. https://alchemy.run/compare
+[^alchemy-compare]: Alchemy - Compare. <https://alchemy.run/compare>
 
-[^npm-alchemy-www-npmjs-com-package-alchemy]: npm の alchemy パッケージ。 https://www.npmjs.com/package/alchemy
+[^npm-alchemy-www-npmjs-com-package-alchemy]: npm の alchemy パッケージ。 <https://www.npmjs.com/package/alchemy>
 
-[^alchemy-getting-started]: Alchemy - Getting Started. https://alchemy.run/getting-started
+[^alchemy-getting-started]: Alchemy - Getting Started. <https://alchemy.run/getting-started>
 
-[^alchemy-cloudflare-d1]: Alchemy - Cloudflare D1. https://alchemy.run/cloudflare/data/d1
+[^alchemy-cloudflare-d1]: Alchemy - Cloudflare D1. <https://alchemy.run/cloudflare/data/d1>
 
-[^alchemy-cloudflare-workers]: Alchemy - Cloudflare Workers. https://alchemy.run/cloudflare/compute/workers
+[^alchemy-cloudflare-workers]: Alchemy - Cloudflare Workers. <https://alchemy.run/cloudflare/compute/workers>
 
-[^alchemy-binding]: Alchemy - Binding. https://alchemy.run/infrastructure-as-effects/binding
+[^alchemy-binding]: Alchemy - Binding. <https://alchemy.run/infrastructure-as-effects/binding>
 
-[^alchemy-state-store]: Alchemy - State Store. https://alchemy.run/state-store
+[^alchemy-state-store]: Alchemy - State Store. <https://alchemy.run/state-store>
 
-[^alchemy-stages]: Alchemy - Stages. https://alchemy.run/environments/stages
+[^alchemy-stages]: Alchemy - Stages. <https://alchemy.run/environments/stages>
 
-[^alchemy-cli-dev]: Alchemy CLI - dev. https://alchemy.run/cli/dev
+[^alchemy-cli-dev]: Alchemy CLI - dev. <https://alchemy.run/cli/dev>

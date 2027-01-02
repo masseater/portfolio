@@ -4,7 +4,7 @@ import type { Html } from "effect/ui/html";
 
 import { site } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
-import { SocialLinkList } from "#/site-nav/index.ts";
+import { SocialLinkList } from "#/shell/site-nav/index.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
 

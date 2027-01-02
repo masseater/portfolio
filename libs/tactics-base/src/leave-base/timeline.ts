@@ -9,9 +9,6 @@ export const TIMES = {
   facility: { splash: 1.5, wipeout: 1.5, ink: 2.05 },
 } as const;
 
-/** @hime5 tactics-base.timeline.leave-after */
-export const LEAVE_AFTER = 2.75;
-
 export const phaseAt = (form: Form, age: number): Phase => {
   const { splash, wipeout, ink } = TIMES[form];
   if (age >= ink) {

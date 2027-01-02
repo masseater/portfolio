@@ -1,6 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
-import { valueNoise } from "#/hash.ts";
+import { valueNoise } from "#/hex-grid/index.ts";
 
 import { CORE_RULES, lot, plain, when } from "./lot.ts";
 import type { Lot, Rule } from "./lot.ts";

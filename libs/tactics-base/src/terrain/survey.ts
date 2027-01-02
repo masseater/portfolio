@@ -1,9 +1,8 @@
 import { MathUtils } from "three";
 import type { Vector3 } from "three";
 
-import { hash, valueNoise } from "#/hash.ts";
-import { axialOf, spotOf } from "#/hex.ts";
-import type { Cell } from "#/hex.ts";
+import { hash, valueNoise, axialOf, spotOf } from "#/hex-grid/index.ts";
+import type { Cell } from "#/hex-grid/index.ts";
 
 /** @hime5 tactics-base.survey.city */
 export const CITY = {

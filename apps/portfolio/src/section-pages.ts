@@ -11,7 +11,7 @@ import { ProjectsPage } from "#/projects/index.ts";
  * @stability experimental
  */
 export const sectionPages: Pick<
-  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  Parameters<typeof pages<typeof AppRoute>>[1]["pages"],
   "Home" | "Projects"
 > = {
   Home: page(HomePage, {

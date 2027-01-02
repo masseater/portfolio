@@ -17,13 +17,6 @@ const DESCRIPTION = "One person’s toolchain from lint to music";
 const browser = browserTest({ width: 1200, height: 800 });
 
 export default defineConfig({
-  msch: {
-    devDependencies: {
-      "@r_masseater/workers-otel and plover list the OpenTelemetry packages as peers": {
-        use: ["instrumentation"],
-      },
-    },
-  },
   ...browser,
   test: { ...browser.test, root: import.meta.dirname, include: ["src/**/*.test.ts"] },
   run: ownerSiteRun([servesPage({ url: `${SITE_URL}/`, marker: NAME })]),

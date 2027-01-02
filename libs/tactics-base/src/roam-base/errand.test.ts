@@ -34,8 +34,11 @@ const BEGIN = 0;
 /** @hime5 tactics-base.errand.test.at-least */
 const AT_LEAST = 4;
 
-/** @hime5 tactics-base.errand.test.pair */
-const PAIR = 2;
+/** @hime5 tactics-base.errand.test.kind-count */
+const KIND_COUNT = 2;
+
+/** @hime5 tactics-base.errand.test.fewest-spots */
+const FEWEST_SPOTS = 2;
 
 /** @hime5 tactics-base.errand.test.errands */
 const ERRANDS: readonly Duty[] = ["hop", "sortie"];
@@ -70,7 +73,7 @@ const puffsOf = (assignment: Assignment): readonly string[] =>
 
 const alternating = (count: number): readonly string[] =>
   pipe(
-    Arr.makeBy(count, (index) => index % PAIR),
+    Arr.makeBy(count, (index) => index % KIND_COUNT),
     Arr.map((turn) => Arr.get(["spare", "pad"], turn)),
     Arr.getSomes,
   );
@@ -128,7 +131,7 @@ describe("the puffs an errand raises", () => {
     for (const salt of SALTS) {
       const spots = puffsOf({ duty: "sortie", salt });
 
-      expect(spots.length).toBeGreaterThanOrEqual(PAIR);
+      expect(spots.length).toBeGreaterThanOrEqual(FEWEST_SPOTS);
       expect(new Set(spots)).toStrictEqual(new Set(["pad"]));
     }
   });

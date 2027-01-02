@@ -1,100 +1,125 @@
+import "@fontsource/biz-udpgothic/400.css";
+import "@fontsource/dotgothic16/400.css";
 import "./styles.css";
-import { Option } from "effect";
+import { Duration, Effect, Option } from "effect";
+import type { Scope } from "effect/Scope";
 
 import { createScreen } from "#/screen/index.ts";
 import type { Screen } from "#/screen/index.ts";
 
 import type { Brief } from "./brief.ts";
-import { createControls } from "./controls.ts";
-import { createDirector } from "./direct.ts";
+import { createDirector, paint } from "./direct-scene/index.ts";
 import { createFlag } from "./flag.ts";
-import type { Flag } from "./flag.ts";
-import { alertOf, isCalm } from "./focus.ts";
+import type { PendingFlag } from "./flag.ts";
+import { createControls, alertOf, isCalm } from "./focus/index.ts";
 import { runLoop } from "./loop.ts";
-import { painter } from "./painter.ts";
-import { setUp, targetsOf } from "./set.ts";
-import type { Set } from "./set.ts";
+import { setUp, targetsOf } from "./stage/index.ts";
+import type { Set } from "./stage/index.ts";
 
-/** @hime5 tactics-base.mount.second */
-const SECOND = 1000;
+/** @hime5 tactics-base.mount.milliseconds-per-second */
+const MILLISECONDS_PER_SECOND = 1000;
 
 /** @hime5 tactics-base.mount.frozen */
 const FROZEN = 0;
 
 /** @hime5 tactics-base.mount.rehearsal */
-type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag }>;
+type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: PendingFlag }>;
 
 const timeOf = ({ clock, motion }: Brief): (() => number) => {
   const opened = clock.now();
   if (motion === "reduced") {
     return () => FROZEN;
   }
-  return () => (clock.now() - opened) / SECOND;
+  return () => (clock.now() - opened) / MILLISECONDS_PER_SECOND;
 };
 
-const perform = ({ brief, screen, set, stale }: Rehearsal): (() => void) => {
+const perform = Effect.fn(function* perform({ brief, screen, set, stale }: Rehearsal) {
   const seconds = timeOf(brief);
   const still = brief.motion === "reduced";
-  const controls = createControls({
-    host: set.host,
-    camera: set.camera,
-    lookout: set.lookout,
-    targets: targetsOf(set),
-    now: seconds,
-    still,
-    invalidate: stale.raise,
-  });
+  const controls = yield* Effect.acquireRelease(
+    Effect.sync(() =>
+      createControls({
+        host: set.host,
+        camera: set.camera,
+        lookout: set.lookout,
+        targets: targetsOf(set),
+        now: seconds,
+        still,
+        invalidate: stale.raise,
+      }),
+    ),
+    ({ dispose }) => Effect.sync(dispose),
+  );
   const direct = createDirector({ screen, set, still, ...controls });
-  const loop = runLoop({
+  yield* runLoop({
     now: seconds,
     lively: () => !isCalm(controls.focus()),
     stale,
     step: (time, tick) => {
       set.world.step({ time, tick }, alertOf(controls.focus(), time));
     },
-    draw: painter({ screen, set, direct }),
+    draw: (time) => paint({ screen, set, direct }, time),
     report: brief.report,
   });
-  return () => {
-    loop.stop();
-    controls.dispose();
-  };
-};
+});
 
-const start = (host: HTMLElement, brief: Brief, screen: Screen): (() => void) => {
-  const began = performance.now();
+const redrawOnResize = (host: HTMLElement, redraw: () => void): Effect.Effect<void, never, Scope> =>
+  Effect.acquireRelease(
+    Effect.sync(() => {
+      const resize = new ResizeObserver(redraw);
+      resize.observe(host);
+      return resize;
+    }),
+    (resize) =>
+      Effect.sync(() => {
+        resize.disconnect();
+      }),
+  ).pipe(Effect.asVoid);
+
+const redrawOnFonts = (redraw: () => void): Effect.Effect<void, never, Scope> =>
+  Effect.acquireRelease(
+    Effect.sync(() => {
+      document.fonts.addEventListener("loadingdone", redraw);
+    }),
+    () =>
+      Effect.sync(() => {
+        document.fonts.removeEventListener("loadingdone", redraw);
+      }),
+  );
+
+const start = Effect.fn(function* start(host: HTMLElement, brief: Brief, screen: Screen) {
   const stale = createFlag();
-  const stop = perform({ brief, screen, set: setUp(host, brief, screen), stale });
-  const resize = new ResizeObserver(stale.raise);
-  resize.observe(host);
-  document.fonts.addEventListener("loadingdone", stale.raise);
-  brief.report({ event: "ready", setupMillis: performance.now() - began });
-  return () => {
-    resize.disconnect();
-    document.fonts.removeEventListener("loadingdone", stale.raise);
-    stop();
-    screen.renderer.domElement.remove();
-    screen.dispose();
-    delete host.dataset["scene"];
-  };
-};
+  yield* Effect.addFinalizer(() => Effect.sync(screen.dispose));
+  yield* perform({ brief, screen, set: setUp(host, brief, screen), stale });
+  yield* redrawOnResize(host, stale.raise);
+  yield* redrawOnFonts(stale.raise);
+});
 
-export const mountBase =
-  (host: HTMLElement) =>
-  (brief: Brief): (() => void) => {
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
-    host.classList.add("tactics-base");
-    host.append(canvas);
-    return Option.match(createScreen(canvas), {
-      onNone: () => {
-        canvas.remove();
-        host.dataset["scene"] = "unsupported";
-        brief.report({ event: "unsupported" });
-        return (): void => {
-          delete host.dataset["scene"];
-        };
-      },
-      onSome: (screen) => start(host, brief, screen),
-    });
-  };
+const sceneIn = (host: HTMLElement): Effect.Effect<HTMLCanvasElement, never, Scope> =>
+  Effect.acquireRelease(
+    Effect.sync(() => {
+      const scene = document.createElement("canvas");
+      scene.setAttribute("aria-hidden", "true");
+      host.classList.add("tactics-base");
+      host.append(scene);
+      return scene;
+    }),
+    (scene) =>
+      Effect.sync(() => {
+        scene.remove();
+        delete host.dataset["scene"];
+      }),
+  );
+
+export const mountBase = Effect.fn(function* mountBase(host: HTMLElement, brief: Brief) {
+  const scene = yield* sceneIn(host);
+  const made = yield* createScreen({ scene, lettering: document.createElement("canvas") });
+  if (Option.isNone(made)) {
+    scene.remove();
+    host.dataset["scene"] = "unsupported";
+    brief.report({ event: "unsupported" });
+    return;
+  }
+  const [setup] = yield* Effect.timed(start(host, brief, made.value));
+  brief.report({ event: "ready", setupMillis: Duration.toMillis(setup) });
+});

@@ -3,8 +3,11 @@ import { Array as Arr, Record as Rec, pipe, Number as Num } from "effect";
 import { SPECS, TICK } from "./spec.ts";
 import type { Burst, Source } from "./spec.ts";
 
-/** @hime5 tactics-base.trail.none */
-const NONE = 0;
+/** @hime5 tactics-base.trail.birth */
+const BIRTH = 0;
+
+/** @hime5 tactics-base.trail.first-tick */
+const FIRST_TICK = 0;
 
 /** @hime5 tactics-base.trail.longest */
 const LONGEST = pipe(
@@ -13,7 +16,7 @@ const LONGEST = pipe(
   Arr.match({ onEmpty: () => Number.NEGATIVE_INFINITY, onNonEmpty: Arr.max(Num.Order) }),
 );
 
-const alive = ({ kind, age }: Burst): boolean => age >= NONE && age < SPECS[kind].life;
+const alive = ({ kind, age }: Burst): boolean => age >= BIRTH && age < SPECS[kind].life;
 
 const burstsAt =
   (time: number, sourcesAt: (moment: number) => readonly Source[]) =>
@@ -28,6 +31,6 @@ export const trailOf = (
   sourcesAt: (moment: number) => readonly Source[],
 ): readonly Burst[] => {
   const last = Math.floor(time / TICK);
-  const first = Math.max(NONE, Math.ceil((time - LONGEST) / TICK));
+  const first = Math.max(FIRST_TICK, Math.ceil((time - LONGEST) / TICK));
   return pipe(Arr.range(first, last), Arr.flatMap(burstsAt(time, sourcesAt)), Arr.filter(alive));
 };

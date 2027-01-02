@@ -1,5 +1,5 @@
 diff --git a/dist/blocks-B8iFKKRw.mjs b/dist/blocks-B8iFKKRw.mjs
-index 14b90da..930da0a 100644
+index 14b90da..2435b2d 100644
 --- a/dist/blocks-B8iFKKRw.mjs
 +++ b/dist/blocks-B8iFKKRw.mjs
 @@ -155,15 +155,16 @@ function loadInstalled(load, name) {
@@ -40,12 +40,15 @@ index 14b90da..930da0a 100644
  			readFile: (path) => files.get(slash(path)),
  			fileExists: (path) => files.has(slash(path)) || void 0,
  			directoryExists: (path) => `${virtualDir}/`.startsWith(`${slash(path)}/`) || void 0
-@@ -195,14 +205,14 @@ function startNativeCompiler(native, root, virtualDir) {
+@@ -195,14 +205,17 @@ function startNativeCompiler(native, root, virtualDir) {
  		if (first) process.chdir(dirname(root));
  		let snapshot;
  		try {
 -			snapshot = await api.updateSnapshot({
-+			snapshot = await (native.serverFS ? api.createSnapshot({ openProjects: [config] }) : api.updateSnapshot({
++			snapshot = await (native.serverFS ? api.createSnapshot({
++				openProjects: [config],
++				closeProjects
++			}) : api.updateSnapshot({
  				openProjects: [config],
  				closeProjects
 -			});

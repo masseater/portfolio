@@ -4,6 +4,7 @@ import type { Scope } from "effect";
 import { launch } from "puppeteer-core";
 import type { Browser, CDPSession, Page, Viewport } from "puppeteer-core";
 
+import { BrowserError, attempt } from "#/measure-zoom/attempt.ts";
 import { measurementOf } from "#/measure-zoom/metrics.ts";
 import type { Measurement } from "#/measure-zoom/metrics.ts";
 import {
@@ -32,33 +33,23 @@ const SETTLE_TIMEOUT_SECONDS = 20;
 /** @hime5 holons.browser.never */
 const NEVER = 0;
 
-/** @hime5 holons.browser.first */
-const FIRST = 0;
+/** @hime5 holons.browser.first-tick */
+const FIRST_TICK = 0;
 
 /** @hime5 holons.browser.last-offset */
 const LAST_OFFSET = 1;
 
-/** @hime5 holons.browser.double */
-const DOUBLE = 2;
+/** @hime5 holons.browser.double-click */
+const DOUBLE_CLICK = 2;
 
 /** @hime5 holons.browser.real-scale */
 const REAL_SCALE = 0;
-
-const taggedError = Schema.TaggedError;
-
-export class BrowserError extends taggedError<BrowserError, { readonly brand: unique symbol }>()(
-  "BrowserError",
-  { cause: Schema.Unknown },
-) {}
 
 /** @hime5 holons.browser.poll */
 const POLL = Schedule.spaced(Duration.millis(POLL_MS));
 
 /** @hime5 holons.browser.not-settled */
 const NOT_SETTLED = BrowserError.make({ cause: "The page did not commit a viewBox." });
-
-const attempt = <Value>(evaluate: () => Promise<Value>): Effect.Effect<Value, BrowserError> =>
-  Effect.tryPromise({ try: evaluate, catch: (cause) => BrowserError.make({ cause }) });
 
 /** @hime5 holons.browser.executable */
 const executable = Effect.gen(function* executable() {
@@ -111,7 +102,7 @@ export const openBrowser = ({
 };
 
 const snapshotOf = (page: Page): Effect.Effect<PageSnapshot, BrowserError> =>
-  attempt(() => page.evaluate(readPage)).pipe(
+  readPage(page).pipe(
     Effect.flatMap(Schema.decodeUnknownEffect(PageSnapshotSchema)),
     Effect.mapError((cause) => BrowserError.make({ cause })),
   );
@@ -139,7 +130,7 @@ const settle = (page: Page): Effect.Effect<PageSnapshot, BrowserError> =>
     }),
   );
 
-const wheelAt = (session: CDPSession, deltaY: number): Effect.Effect<unknown, BrowserError> =>
+const wheelAt = (session: CDPSession, deltaY: number): Effect.Effect<void, BrowserError> =>
   attempt(() =>
     session.send("Input.dispatchMouseEvent", {
       type: "mouseWheel",
@@ -155,7 +146,7 @@ const wheels = (
   { deltaY, count, gapMs }: Readonly<{ deltaY: number; count: number; gapMs: number }>,
 ): Effect.Effect<void, BrowserError> =>
   Effect.forEach(
-    Arr.range(FIRST, count - LAST_OFFSET),
+    Arr.range(FIRST_TICK, count - LAST_OFFSET),
     (index) =>
       Effect.sleep(Duration.millis(index * gapMs)).pipe(Effect.andThen(wheelAt(session, deltaY))),
     { concurrency: "unbounded", discard: true },
@@ -169,7 +160,8 @@ const perform = ({
   Match.value(step).pipe(
     Match.discriminatorsExhaustive("kind")({
       wheel: (wheel) => wheels(session, wheel),
-      dblclick: () => attempt(() => page.mouse.click(POINTER.x, POINTER.y, { count: DOUBLE })),
+      dblclick: () =>
+        attempt(() => page.mouse.click(POINTER.x, POINTER.y, { count: DOUBLE_CLICK })),
       click: ({ selector }) => attempt(() => page.click(selector)),
       settle: () => Effect.asVoid(settle(page)),
     }),
@@ -186,7 +178,7 @@ const loadPage = Effect.fn(function* loadPage({
     attempt(() => browser.newPage()),
     (opened) => Effect.promise(() => opened.close()),
   );
-  yield* Effect.forEach(PROBES, (probe) => attempt(() => page.evaluateOnNewDocument(probe)), {
+  yield* Effect.forEach(PROBES, (probe) => probe(page), {
     concurrency: 1,
     discard: true,
   });

@@ -33,21 +33,16 @@ describe("runLoop", () => {
             document.removeEventListener(LEAVING, flush);
           }),
       );
-      yield* Effect.acquireRelease(
-        Effect.sync(() =>
-          runLoop({
-            now: () => performance.now(),
-            lively: Fn.constFalse,
-            stale: createFlag(),
-            step: Fn.constVoid,
-            draw: Fn.constVoid,
-            report: ({ event }) => {
-              MutableList.append(heard, event);
-            },
-          }),
-        ),
-        ({ stop }) => Effect.sync(stop),
-      );
+      yield* runLoop({
+        now: () => performance.now(),
+        lively: Fn.constFalse,
+        stale: createFlag(),
+        step: Fn.constVoid,
+        draw: () => Effect.void,
+        report: ({ event }) => {
+          MutableList.append(heard, event);
+        },
+      });
       yield* drawnFrame;
       yield* drawnFrame;
       document.dispatchEvent(new Event(LEAVING));

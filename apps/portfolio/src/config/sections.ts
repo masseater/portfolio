@@ -34,7 +34,7 @@ export const sectionMeta = {
   },
 } as const satisfies Record<Section, Readonly<{ title: string; description: string }>>;
 
-export const sectionPath = (section: Section): string => `/${section}`;
+export const sectionPath = (section: Section): `/${Section}` => `/${section}`;
 
 export const externalSectionUrl = (section: Section): Option.Option<string> =>
   Rec.get(portfolio().externalSections, section);

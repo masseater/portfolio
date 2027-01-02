@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 import { Vector3 } from "three";
 
-import { hash } from "#/hash.ts";
+import { hash } from "#/hex-grid/index.ts";
 
 import { SPECS } from "./spec.ts";
 import type { Burst, Shape } from "./spec.ts";
@@ -27,18 +27,18 @@ const TURNS = 2;
 /** @hime5 tactics-base.dust.whole */
 const WHOLE = Math.PI * TURNS;
 
-/** @hime5 tactics-base.dust.half */
-const HALF = 0.5;
+/** @hime5 tactics-base.dust.jitter-centre */
+const JITTER_CENTRE = 0.5;
 
-/** @hime5 tactics-base.dust.none */
-const NONE = 0;
+/** @hime5 tactics-base.dust.no-shift */
+const NO_SHIFT = 0;
 
-const jitter = (first: number, second: number): number => hash(first, second) - HALF;
+const jitter = (first: number, second: number): number => hash(first, second) - JITTER_CENTRE;
 
 const ringOf: Place = ({ kind, spot, age, salt }, index) => {
   const angle = (index / SPECS[kind].count) * WHOLE + hash(salt, index);
-  const out = new Vector3(Math.cos(angle), NONE, Math.sin(angle));
-  const lift = new Vector3(NONE, RING.lift + RING.rise * age, NONE);
+  const out = new Vector3(Math.cos(angle), NO_SHIFT, Math.sin(angle));
+  const lift = new Vector3(NO_SHIFT, RING.lift + RING.rise * age, NO_SHIFT);
   return spot
     .clone()
     .addScaledVector(out, RING.reach + RING.speed * age)

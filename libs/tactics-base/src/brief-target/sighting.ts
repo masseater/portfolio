@@ -24,8 +24,8 @@ const WIDE = { width: 0.36, height: 0.72, edge: 8, gap: 0.05, drop: 0.55 } as co
 /** @hime5 tactics-base.sighting.tall */
 const TALL = { margin: 8, height: 0.5, edge: 4 } as const;
 
-/** @hime5 tactics-base.sighting.half */
-const HALF = 2;
+/** @hime5 tactics-base.sighting.centre-divisor */
+const CENTRE_DIVISOR = 2;
 
 /** @hime5 tactics-base.sighting.unit */
 const UNIT = 1;
@@ -36,12 +36,12 @@ const SIDES = [-UNIT, UNIT] as const;
 /** @hime5 tactics-base.sighting.levels */
 const LEVELS = [UNIT - UNIT, UNIT] as const;
 
-/** @hime5 tactics-base.sighting.none */
-const NONE = 0;
+/** @hime5 tactics-base.sighting.flat-size */
+const FLAT_SIZE = 0;
 
 const cornersOf = (kind: FacilityKind): readonly Vector3[] => {
   const { hit, height, scale } = specOf(kind);
-  const [width = NONE, , depth = NONE] = hit.size;
+  const [width = FLAT_SIZE, , depth = FLAT_SIZE] = hit.size;
   return pipe(
     SIDES,
     Arr.flatMap((side) =>
@@ -53,9 +53,9 @@ const cornersOf = (kind: FacilityKind): readonly Vector3[] => {
             Arr.map(
               (level) =>
                 new Vector3(
-                  hit.shiftX + (side * width) / HALF,
+                  hit.shiftX + (side * width) / CENTRE_DIVISOR,
                   (level * height) / scale,
-                  hit.shiftZ + (back * depth) / HALF,
+                  hit.shiftZ + (back * depth) / CENTRE_DIVISOR,
                 ),
             ),
           ),
@@ -66,7 +66,12 @@ const cornersOf = (kind: FacilityKind): readonly Vector3[] => {
 };
 
 const centred = ({ width, height }: Board): Sighting => ({
-  box: { left: width / HALF, right: width / HALF, bottom: height / HALF, top: height / HALF },
+  box: {
+    left: width / CENTRE_DIVISOR,
+    right: width / CENTRE_DIVISOR,
+    bottom: height / CENTRE_DIVISOR,
+    top: height / CENTRE_DIVISOR,
+  },
   seen: false,
 });
 
@@ -83,11 +88,11 @@ const highestOf = Arr.match({
 const padded = (points: readonly Vector3[], { width, height }: Board): Box => {
   const across = pipe(
     points,
-    Arr.map(({ x }) => ((x + UNIT) / HALF) * width),
+    Arr.map(({ x }) => ((x + UNIT) / CENTRE_DIVISOR) * width),
   );
   const up = pipe(
     points,
-    Arr.map(({ y }) => ((y + UNIT) / HALF) * height),
+    Arr.map(({ y }) => ((y + UNIT) / CENTRE_DIVISOR) * height),
   );
   return {
     left: Math.max(PAD.edge, Math.floor(lowestOf(across)) - PAD.side),
@@ -117,13 +122,13 @@ const wideWindow = ({ width, height }: Board, { box }: Sighting): Box => {
   const across = Math.round(width * WIDE.width);
   const up = Math.round(height * WIDE.height);
   const gap = Math.round(width * WIDE.gap);
-  const middle = (box.bottom + box.top) / HALF;
+  const middle = (box.bottom + box.top) / CENTRE_DIVISOR;
   const bottom = MathUtils.clamp(
     Math.round(middle - up * WIDE.drop),
     WIDE.edge,
     height - up - WIDE.edge,
   );
-  if ((box.left + box.right) / HALF < width / HALF) {
+  if ((box.left + box.right) / CENTRE_DIVISOR < width / CENTRE_DIVISOR) {
     const left = Math.min(width - across - WIDE.edge, box.right + gap);
     return { left, bottom, right: left + across, top: bottom + up };
   }
@@ -134,7 +139,7 @@ const wideWindow = ({ width, height }: Board, { box }: Sighting): Box => {
 const tallWindow = ({ width, height }: Board, { box }: Sighting): Box => {
   const up = Math.round(height * TALL.height);
   const frame = { left: TALL.edge, right: TALL.edge + width - TALL.margin };
-  if ((box.bottom + box.top) / HALF > height / HALF) {
+  if ((box.bottom + box.top) / CENTRE_DIVISOR > height / CENTRE_DIVISOR) {
     return { ...frame, bottom: TALL.edge, top: TALL.edge + up };
   }
   return { ...frame, bottom: height - up - TALL.edge, top: height - TALL.edge };

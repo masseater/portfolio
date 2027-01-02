@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 
-import { cellKey, ORIGIN, pathBetween, ringOf } from "#/hex.ts";
-import type { Cell } from "#/hex.ts";
+import { cellKey, ORIGIN, pathBetween, ringOf } from "#/hex-grid/index.ts";
+import type { Cell } from "#/hex-grid/index.ts";
 
 import { GROUND } from "./tile.ts";
 import type { TileKind } from "./tile.ts";

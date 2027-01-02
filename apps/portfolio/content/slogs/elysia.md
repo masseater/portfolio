@@ -146,14 +146,14 @@ export default new Elysia({ adapter: CloudflareAdapter })
 
 Workersには `fs` がないため、`Elysia.file`、Static プラグイン、および OpenAPI Type Gen は利用できない。起動前に Response を作成する `.get('/', 'Hello')` のようなインライン値もエラーの原因となる[^elysia-integration-with-cloudflare-worker]。このアダプターは実験的なものとして扱われる[^elysia-integration-with-cloudflare-worker]。
 
-[^eden-overview]: Eden - Overview. https://elysiajs.com/eden/overview.html
+[^eden-overview]: Eden - Overview. <https://elysiajs.com/eden/overview.html>
 
-[^elysia-at-glance]: Elysia - At glance. https://elysiajs.com/at-glance.html
+[^elysia-at-glance]: Elysia - At glance. <https://elysiajs.com/at-glance.html>
 
-[^elysia-1-4-supersymmetry]: Elysia 1.4 - Supersymmetry. https://elysiajs.com/blog/elysia-14
+[^elysia-1-4-supersymmetry]: Elysia 1.4 - Supersymmetry. <https://elysiajs.com/blog/elysia-14>
 
-[^elysia-validation]: Elysia - Validation. https://elysiajs.com/essential/validation.html
+[^elysia-validation]: Elysia - Validation. <https://elysiajs.com/essential/validation.html>
 
-[^elysia-plugin]: Elysia - Plugin. https://elysiajs.com/essential/plugin.html
+[^elysia-plugin]: Elysia - Plugin. <https://elysiajs.com/essential/plugin.html>
 
-[^elysia-integration-with-cloudflare-worker]: Elysia - Integration with Cloudflare Worker. https://elysiajs.com/integrations/cloudflare-worker
+[^elysia-integration-with-cloudflare-worker]: Elysia - Integration with Cloudflare Worker. <https://elysiajs.com/integrations/cloudflare-worker>

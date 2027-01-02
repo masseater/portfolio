@@ -113,8 +113,8 @@ fallowは引数なしの解析、`audit`の合否判定、SARIF、エディタ�
 
 スコア1.0の最有力候補は、別々のファイルにある同一の7行関数2つで、同じオブジェクトを構築するものだった。デフォルトモードの `fallow dupes` は、それらの関数が最小値の 50 トークンを下回っていたため、リポジトリにクローンが報告されなかった。
 
-[^fallow-similar-code-docs]: TypeScriptで意味的に類似した関数を探す。fallowドキュメント。https://fallow.tools/docs/analysis/similar-code/
+[^fallow-similar-code-docs]: TypeScriptで意味的に類似した関数を探す。fallowドキュメント。<https://fallow.tools/docs/analysis/similar-code/>
 
 [^fallow-similar-code-skill]: Semantic Similar-Code Workflow。fallowスキルのリファレンス。fallow 3.43.1 npm パッケージ (`skills/fallow/references/similar-code.md`) 内。
 
-[^fallow-changelog]: fallow CHANGELOG. https://github.com/fallow-rs/fallow/blob/main/CHANGELOG.md
+[^fallow-changelog]: fallow CHANGELOG. <https://github.com/fallow-rs/fallow/blob/main/CHANGELOG.md>

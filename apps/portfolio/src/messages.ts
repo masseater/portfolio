@@ -29,6 +29,7 @@ export const messages = defineMessages({
     toc: { ja: "目次" },
     replayCascade: { ja: "連鎖を再生" },
     empty: { ja: "まだ何もない。" },
+    starFailed: { ja: "スターを保存できなかった。時間をおいてもう一度押してほしい。" },
     star: { ja: "スター" },
     blogLink: { ja: "Blog" },
   },

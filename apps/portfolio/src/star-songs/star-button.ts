@@ -43,7 +43,8 @@ const StarButtonNoDeps = Html.component({
   queries: {
     stars: {
       query: ReadStars,
-      args: ({ props }) => onlyInBrowser({ category: props.category, slug: props.slug }),
+      args: ({ props }) =>
+        Option.getOrUndefined(onlyInBrowser({ category: props.category, slug: props.slug })),
     },
   },
 }).make({

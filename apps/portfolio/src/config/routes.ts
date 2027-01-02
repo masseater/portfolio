@@ -1,3 +1,4 @@
+import type { hrefOf } from "@r_masseater/plover";
 import { Schema } from "effect";
 import { Route } from "effect/ui";
 
@@ -23,3 +24,8 @@ export const AppRoute = Route.union({
 
 /** @stability experimental */
 export type AppRouteValue = typeof AppRoute.Type;
+
+/**
+ * @stability experimental
+ */
+export type PagePath = ReturnType<typeof hrefOf<typeof AppRoute>>;

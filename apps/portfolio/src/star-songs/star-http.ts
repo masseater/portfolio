@@ -1,4 +1,6 @@
-import { Effect, Option, Schema } from "effect";
+import { lineSchema } from "@r_masseater/plover";
+import type { Schema } from "effect";
+import { Effect, Option } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { site } from "#/config/index.ts";
@@ -13,13 +15,16 @@ import { StarsUnavailable } from "./stars-unavailable.ts";
  */
 export type StarTarget = Readonly<{ category: Category; slug: string }>;
 
+/** @hime5 portfolio.star-http.slug-max */
+const SLUG_MAX = 120;
+
 /**
  * @hime5 portfolio.star-http.star-target-fields
  * @stability experimental
  */
-export const StarTargetFields = { category: CategorySchema, slug: Schema.String };
+export const StarTargetFields = { category: CategorySchema, slug: lineSchema({ max: SLUG_MAX }) };
 
-const urlOf = (path: string): string => `${globalThis.location.origin}${site.starsApiPath}/${path}`;
+const urlOf = (path: string): string => `${site.starsApiPath}/${path}`;
 
 const targetUrl = ({ category, slug }: StarTarget): string =>
   urlOf(`${encodeURIComponent(category)}/${encodeURIComponent(slug)}`);
@@ -62,5 +67,5 @@ export const setRequest = (
 };
 
 /** @stability experimental */
-export const onlyInBrowser = <Args>(args: Args): Args | undefined =>
-  Option.getOrUndefined(Option.liftPredicate(args, () => !import.meta.env.SSR));
+export const onlyInBrowser = <Args>(args: Args): Option.Option<Args> =>
+  Option.liftPredicate(args, () => !import.meta.env.SSR);

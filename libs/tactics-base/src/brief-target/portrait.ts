@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import type { Texture } from "three";
 
-import type { Paints } from "#/paints.ts";
+import type { Paints } from "#/solid/index.ts";
 import { createRig, reachOf, REST, strike, VOXEL, wave } from "#/unit/index.ts";
 import type { Pose, Rig, UnitKind } from "#/unit/index.ts";
 
@@ -38,8 +38,8 @@ const BOB = { rate: 1.6, drop: -0.5, beats: 2 } as const;
 /** @hime5 tactics-base.portrait.glance */
 const GLANCE = { every: 1.4, turns: 3, away: 2, aside: -0.45, front: 0.25 } as const;
 
-/** @hime5 tactics-base.portrait.flag */
-const FLAG = { rate: 2.5, beats: 2 } as const;
+/** @hime5 tactics-base.portrait.flag-wave */
+const FLAG_WAVE = { rate: 2.5, beats: 2 } as const;
 
 /** @hime5 tactics-base.portrait.even */
 const EVEN = 0;
@@ -150,7 +150,7 @@ const flightAngle = ({ width, height }: Flight["size"]): Angle => ({
 const stand = (studio: Studio, rig: Rig, sitting: Sitting): Texture => {
   rig.root.rotation.set(FLAT, FLAT, FLAT);
   strike(rig, poseOf(sitting));
-  wave(rig, sitting.still || Math.floor(sitting.time * FLAG.rate) % FLAG.beats === EVEN);
+  wave(rig, sitting.still || Math.floor(sitting.time * FLAG_WAVE.rate) % FLAG_WAVE.beats === EVEN);
   return studio.shoot({
     sitter: rig.root,
     padded: true,

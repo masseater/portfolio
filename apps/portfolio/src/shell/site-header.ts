@@ -3,7 +3,7 @@ import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { Section } from "#/config/index.ts";
-import { SectionLinkList, SiteLogo } from "#/site-nav/index.ts";
+import { SectionLinkList, SiteLogo } from "#/shell/site-nav/index.ts";
 
 /** @stability experimental */
 export const SiteHeader = <Msg>({

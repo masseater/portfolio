@@ -80,12 +80,12 @@ Claudeプロジェクトでは2種類のクラウドセッションが動作す�
 - オートモードが、プロジェクトの指示に記載された許可をオーナーの承認として扱うかどうか。ドキュメントによれば、`CLAUDE.md` でさえカウントされない可能性がある[^auto-mode]
 - Claude Duetでプラグインフックが動作するかどうか
 
-[^observed]: masseater/agent-plugins, claude-ai-projects.md. https://github.com/masseater/agent-plugins/blob/main/plugins/mstyle/skills/mstyle/references/claude-ai-projects.md
+[^observed]: masseater/agent-plugins, claude-ai-projects.md. <https://github.com/masseater/agent-plugins/blob/main/plugins/mstyle/skills/mstyle/references/claude-ai-projects.md>
 
-[^projects-docs]: Claude Code Docs, Let Claude coordinate ongoing work with Projects. https://code.claude.com/docs/en/projects
+[^projects-docs]: Claude Code Docs, Let Claude coordinate ongoing work with Projects. <https://code.claude.com/docs/en/projects>
 
-[^hooks-docs]: Claude Code Docs, Hooks reference. https://code.claude.com/docs/en/hooks
+[^hooks-docs]: Claude Code Docs, Hooks reference. <https://code.claude.com/docs/en/hooks>
 
-[^org-sync]: Claude Docs, Sync your organization's plugins from a repository. https://claude.com/docs/plugins/org-sync
+[^org-sync]: Claude Docs, Sync your organization's plugins from a repository. <https://claude.com/docs/plugins/org-sync>
 
-[^auto-mode]: Claude Code Docs, Configure auto mode. https://code.claude.com/docs/en/auto-mode-config
+[^auto-mode]: Claude Code Docs, Configure auto mode. <https://code.claude.com/docs/en/auto-mode-config>

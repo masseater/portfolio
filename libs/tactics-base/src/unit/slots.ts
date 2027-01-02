@@ -1,7 +1,7 @@
 import { Array as Arr, Order, pipe } from "effect";
 
-import { cellKey, spotOf } from "#/hex.ts";
-import type { Cell } from "#/hex.ts";
+import { cellKey, spotOf } from "#/hex-grid/index.ts";
+import type { Cell } from "#/hex-grid/index.ts";
 
 /** @hime5 tactics-base.slots.authored */
 const AUTHORED: readonly Cell[] = [

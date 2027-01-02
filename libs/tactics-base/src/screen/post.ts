@@ -107,11 +107,8 @@ export class PostValues {
   public readonly hovN = new Uniform(ON);
 }
 
-/** @hime5 tactics-base.post.post-uniforms */
-export type PostUniforms = PostValues;
-
 /** @hime5 tactics-base.post.post */
-export type Post = Readonly<{ material: ShaderMaterial; uniforms: PostUniforms }>;
+export type Post = Readonly<{ material: ShaderMaterial; uniforms: PostValues }>;
 
 export const createPost = (): Post => {
   const values = new PostValues();
@@ -133,7 +130,7 @@ const edgeEpsilon = (lens: Lens, look: Look): number => {
   return (look.threshold * lens.near * lens.far) / depth / look.reference ** POWER;
 };
 
-const setLens = (values: PostUniforms, lens: Lens): void => {
+const setLens = (values: PostValues, lens: Lens): void => {
   values.camPos.value.copy(lens.position);
   values.camRight.value.copy(lens.right);
   values.camUp.value.copy(lens.up);
@@ -145,7 +142,7 @@ const setLens = (values: PostUniforms, lens: Lens): void => {
   values.ortho.value = flag(lens.flat);
 };
 
-const setTargets = (values: PostUniforms, targets: Targets): void => {
+const setTargets = (values: PostValues, targets: Targets): void => {
   values.tColor.value = targets.color.texture;
   values.tDepth.value = targets.color.depthTexture ?? targets.color.texture;
   values.tNormal.value = targets.normal.texture;
@@ -153,7 +150,7 @@ const setTargets = (values: PostUniforms, targets: Targets): void => {
   values.ss.value = targets.scale;
 };
 
-const setHover = (values: PostUniforms, hover: Glow["hover"]): void => {
+const setHover = (values: PostValues, hover: Glow["hover"]): void => {
   values.hov.value.setW(OFF);
   if (Option.isSome(hover)) {
     const { center, reach } = hover.value;
@@ -162,7 +159,7 @@ const setHover = (values: PostUniforms, hover: Glow["hover"]): void => {
   }
 };
 
-const setGlow = (values: PostUniforms, glow: Glow): void => {
+const setGlow = (values: PostValues, glow: Glow): void => {
   values.dim.value = glow.dim;
   values.foc.value.set(glow.center.x, glow.center.z, glow.center.y);
   values.focN.value = glow.reach;
@@ -172,7 +169,7 @@ const setGlow = (values: PostUniforms, glow: Glow): void => {
   setHover(values, glow.hover);
 };
 
-const setSun = (values: PostUniforms, sun: Outdoors["sun"]): void => {
+const setSun = (values: PostValues, sun: Outdoors["sun"]): void => {
   values.sunOn.value = flag(Option.isSome(sun));
   if (Option.isSome(sun)) {
     values.sunDir.value.copy(sun.value.direction);
@@ -180,7 +177,7 @@ const setSun = (values: PostUniforms, sun: Outdoors["sun"]): void => {
   }
 };
 
-const setOutdoors = (values: PostUniforms, outdoors: Outdoors): void => {
+const setOutdoors = (values: PostValues, outdoors: Outdoors): void => {
   const { fog } = outdoors;
   values.fog.value.set(fog.near, fog.far, fog.strength, flag(fog.planar));
   values.fogP.value.copy(fog.origin);
@@ -190,7 +187,7 @@ const setOutdoors = (values: PostUniforms, outdoors: Outdoors): void => {
   setGlow(values, outdoors.glow);
 };
 
-const setEdges = (values: PostUniforms, lens: Lens, look: Look): void => {
+const setEdges = (values: PostValues, lens: Lens, look: Look): void => {
   values.thr.value = look.threshold;
   values.zref.value = look.reference;
   values.eps.value = edgeEpsilon(lens, look);
@@ -198,7 +195,7 @@ const setEdges = (values: PostUniforms, lens: Lens, look: Look): void => {
 };
 
 export const setLook = (
-  values: PostUniforms,
+  values: PostValues,
   { targets, lens, look }: Readonly<{ targets: Targets; lens: Lens; look: Look }>,
 ): void => {
   setLens(values, lens);

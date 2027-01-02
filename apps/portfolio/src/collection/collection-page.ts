@@ -1,4 +1,4 @@
-import { settled, verbatim } from "@r_masseater/plover";
+import { hrefOf, settled, verbatim } from "@r_masseater/plover";
 import {
   Disclosure,
   DisclosureSummary,
@@ -15,6 +15,7 @@ import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
+import type { PagePath } from "#/config/index.ts";
 import { CategorySchema, EntryFeed, EntryList, categoryMeta, collectionOf } from "#/entry/index.ts";
 import type { Category, Entry, StarCounts } from "#/entry/index.ts";
 import { TagFilter, tagCounts, withTag } from "#/filter-by-tag/index.ts";
@@ -30,10 +31,11 @@ const countsOf = (state: CountsState): StarCounts =>
     ({ counts }) => counts,
   );
 
-const hrefOf =
+const tagHref =
   (category: Category) =>
-  (tag: Option.Option<string>): string =>
-    AppRoute.print(
+  (tag: Option.Option<string>): PagePath =>
+    hrefOf(
+      AppRoute,
       AppRoute.Collection({ params: { category }, search: { tag: Option.getOrUndefined(tag) } }),
     );
 
@@ -103,7 +105,7 @@ const CardsView = <Msg>({
   );
   const filter = pipe(
     Option.liftPredicate(counts, Arr.isReadonlyArrayNonEmpty),
-    Option.map((found) => TagFilter({ html, activeTag, counts: found, hrefOf: hrefOf(category) })),
+    Option.map((found) => TagFilter({ html, activeTag, counts: found, hrefOf: tagHref(category) })),
     Option.getOrNull,
   );
   return Gutter(html.div).children(
@@ -129,7 +131,7 @@ const CollectionPageNoDeps = Html.component({
       args: ({ props }) =>
         Option.getOrUndefined(
           Option.liftPredicate(props.category, isCards).pipe(
-            Option.flatMap((category) => Option.fromUndefinedOr(onlyInBrowser({ category }))),
+            Option.flatMap((category) => onlyInBrowser({ category })),
           ),
         ),
     },

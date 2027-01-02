@@ -1,4 +1,5 @@
 import { AtpAgent } from "@atproto/api";
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import {
   Array as Arr,
   Config,
@@ -29,9 +30,6 @@ const CONFIG_FILE = "sequoia.json";
 
 /** @hime5 portfolio.standard-site-paths-command.page-size */
 const PAGE_SIZE = 100;
-
-/** @hime5 portfolio.standard-site-paths-command.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 /** @hime5 portfolio.standard-site-paths-command.sequoia-config */
 const SequoiaConfig = Schema.fromJsonString(Schema.Struct({ publicationUri: Schema.String }));
@@ -81,40 +79,39 @@ const recordKey = (uri: string): string =>
     Option.getOrElse(() => ""),
   );
 
-const openRepository = (
+const openRepository = Effect.fn(function* openRepository(
   credentials: Readonly<{ identifier: string; password: string }>,
-): Effect.Effect<Repository, AtprotoFailed> =>
-  Effect.gen(function* signIn() {
-    const agent = new AtpAgent({ service: SERVICE });
-    const { data } = yield* attempt("login", () => agent.login(credentials));
-    const repo = data.did;
-    return {
-      list: (cursor) =>
-        attempt("listRecords", () =>
-          agent.com.atproto.repo.listRecords({
-            repo,
-            collection: DOCUMENT,
-            limit: PAGE_SIZE,
-            ...Option.match(cursor, { onNone: () => ({}), onSome: (value) => ({ cursor: value }) }),
-          }),
-        ).pipe(
-          Effect.map(({ data: page }) => ({
-            entries: page.records,
-            cursor: Option.fromNullishOr(page.cursor),
-          })),
-        ),
-      put: ({ entry, path }) =>
-        attempt("putRecord", () =>
-          agent.com.atproto.repo.putRecord({
-            repo,
-            collection: DOCUMENT,
-            rkey: recordKey(entry.uri),
-            record: { ...entry.value, path },
-            swapRecord: entry.cid,
-          }),
-        ).pipe(Effect.asVoid),
-    };
-  });
+): Effect.fn.Return<Repository, AtprotoFailed> {
+  const agent = new AtpAgent({ service: SERVICE });
+  const { data } = yield* attempt("login", () => agent.login(credentials));
+  const repo = data.did;
+  return {
+    list: (cursor) =>
+      attempt("listRecords", () =>
+        agent.com.atproto.repo.listRecords({
+          repo,
+          collection: DOCUMENT,
+          limit: PAGE_SIZE,
+          ...Option.match(cursor, { onNone: () => ({}), onSome: (value) => ({ cursor: value }) }),
+        }),
+      ).pipe(
+        Effect.map(({ data: page }) => ({
+          entries: page.records,
+          cursor: Option.fromNullishOr(page.cursor),
+        })),
+      ),
+    put: ({ entry, path }) =>
+      attempt("putRecord", () =>
+        agent.com.atproto.repo.putRecord({
+          repo,
+          collection: DOCUMENT,
+          rkey: recordKey(entry.uri),
+          record: { ...entry.value, path },
+          swapRecord: entry.cid,
+        }),
+      ).pipe(Effect.asVoid),
+  };
+});
 
 const collect = (
   repository: Repository,

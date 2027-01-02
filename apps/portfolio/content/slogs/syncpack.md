@@ -127,16 +127,16 @@ Semver Groupsはバージョンそのものではなく、`^`や`~`の付け方�
 }
 ```
 
-[^syncpack-readme]: syncpack README. https://github.com/JamieMason/syncpack
+[^syncpack-readme]: syncpack README. <https://github.com/JamieMason/syncpack>
 
-[^npm-syncpack-www-npmjs-com-package-syncpack]: npm の syncpack パッケージ。 https://www.npmjs.com/package/syncpack
+[^npm-syncpack-www-npmjs-com-package-syncpack]: npm の syncpack パッケージ。 <https://www.npmjs.com/package/syncpack>
 
-[^syncpack-config-file]: Syncpack - Config File. https://syncpack.dev/config/syncpackrc
+[^syncpack-config-file]: Syncpack - Config File. <https://syncpack.dev/config/syncpackrc>
 
-[^syncpack-version-groups]: Syncpack - Version Groups. https://syncpack.dev/version-groups/
+[^syncpack-version-groups]: Syncpack - Version Groups. <https://syncpack.dev/version-groups/>
 
-[^syncpack-banned-version-groups]: Syncpack - Banned Version Groups. https://syncpack.dev/version-groups/banned/
+[^syncpack-banned-version-groups]: Syncpack - Banned Version Groups. <https://syncpack.dev/version-groups/banned/>
 
-[^syncpack-catalog-version-groups]: Syncpack - Catalog Version Groups. https://syncpack.dev/version-groups/catalog/
+[^syncpack-catalog-version-groups]: Syncpack - Catalog Version Groups. <https://syncpack.dev/version-groups/catalog/>
 
-[^syncpack-semver-groups]: Syncpack - Semver Groups. https://syncpack.dev/semver-groups/
+[^syncpack-semver-groups]: Syncpack - Semver Groups. <https://syncpack.dev/semver-groups/>

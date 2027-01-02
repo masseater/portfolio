@@ -1,7 +1,7 @@
 import { Option } from "effect";
 import { MathUtils } from "three";
 
-import { roll, valueNoise } from "#/hash.ts";
+import { roll, valueNoise } from "#/hex-grid/index.ts";
 
 import { CITY, SEA_START, SECTOR } from "./survey.ts";
 import type { Survey } from "./survey.ts";

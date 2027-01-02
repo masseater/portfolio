@@ -20,17 +20,17 @@ export type SceneCamera = OrthographicCamera | PerspectiveCamera;
 /** @hime5 tactics-base.lens.column */
 const COLUMN = { right: 0, up: 1, back: 2 } as const;
 
-/** @hime5 tactics-base.lens.half */
-const HALF = 0.5;
+/** @hime5 tactics-base.lens.half-span */
+const HALF_SPAN = 0.5;
 
 const spanOf = (camera: SceneCamera): Readonly<{ halfWidth: number; halfHeight: number }> => {
   if (camera instanceof OrthographicCamera) {
     return {
-      halfWidth: (camera.right - camera.left) * HALF,
-      halfHeight: (camera.top - camera.bottom) * HALF,
+      halfWidth: (camera.right - camera.left) * HALF_SPAN,
+      halfHeight: (camera.top - camera.bottom) * HALF_SPAN,
     };
   }
-  const halfHeight = Math.tan(MathUtils.degToRad(camera.fov) * HALF);
+  const halfHeight = Math.tan(MathUtils.degToRad(camera.fov) * HALF_SPAN);
   return { halfWidth: halfHeight * camera.aspect, halfHeight };
 };
 

@@ -1,3 +1,4 @@
+import { MARKDOWN_EXTENSION } from "@r_masseater/glossary";
 import { loadFonts, renderPng, sansFontFiles } from "@r_masseater/og-card/render";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
@@ -15,9 +16,6 @@ const CLIENT_ENVIRONMENT = "client";
 
 /** @hime5 portfolio.og-image.frontmatter-delimiter */
 const FRONTMATTER_DELIMITER = "---";
-
-/** @hime5 portfolio.og-image.markdown-extension */
-const MARKDOWN_EXTENSION = ".md";
 
 /** @hime5 portfolio.og-image.leading-slash */
 const LEADING_SLASH = "/";

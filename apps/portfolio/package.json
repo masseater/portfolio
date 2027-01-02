@@ -8,9 +8,13 @@
     "#/*": "./src/*",
     "#package.json": "./package.json"
   },
+  "scripts": {
+    "prepare": "vp test list --filesOnly"
+  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@r_masseater/entry-markdown": "catalog:",
+    "@r_masseater/glossary": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/og-card": "catalog:",
     "@r_masseater/plover": "catalog:",
@@ -34,8 +38,6 @@
     "@effect/tsgo": "catalog:stack",
     "@fontsource-variable/roboto-flex": "catalog:",
     "@mdx-js/rollup": "catalog:",
-    "@opentelemetry/api": "catalog:",
-    "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@r_masseater/agent-visualize": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/kelvorin": "catalog:",
@@ -48,7 +50,6 @@
     "drizzle-kit": "catalog:stack",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
-    "miniflare": "catalog:",
     "playwright-core": "catalog:",
     "rehype-slug": "catalog:",
     "remark-directive": "catalog:",

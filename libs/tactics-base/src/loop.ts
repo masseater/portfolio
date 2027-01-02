@@ -1,16 +1,15 @@
-import type { BaseEvent } from "./brief.ts";
-import type { Flag } from "./flag.ts";
+import { Duration, Effect } from "effect";
 
-/** @hime5 tactics-base.loop.loop */
-export type Loop = Readonly<{ stop: () => void }>;
+import type { BaseEvent } from "./brief.ts";
+import type { PendingFlag } from "./flag.ts";
 
 /** @hime5 tactics-base.loop.pace */
 export type Pace = Readonly<{
   now: () => number;
   lively: () => boolean;
-  stale: Flag;
+  stale: PendingFlag;
   step: (time: number, tick: number) => void;
-  draw: (time: number) => void;
+  draw: (time: number) => Effect.Effect<void>;
   report: (event: BaseEvent) => void;
 }>;
 
@@ -26,17 +25,20 @@ const TICKS = 10;
 /** @hime5 tactics-base.loop.beats */
 const BEATS = 20;
 
-/** @hime5 tactics-base.loop.none */
-const NONE = 0;
+/** @hime5 tactics-base.loop.no-request */
+const NO_REQUEST = 0;
 
-/** @hime5 tactics-base.loop.one */
-const ONE = 1;
+/** @hime5 tactics-base.loop.no-frames */
+const NO_FRAMES = 0;
+
+/** @hime5 tactics-base.loop.count-step */
+const COUNT_STEP = 1;
 
 /** @hime5 tactics-base.loop.unseen */
 const UNSEEN = -1;
 
-/** @hime5 tactics-base.loop.empty */
-const EMPTY: Tally = { count: NONE, total: NONE, worst: NONE };
+/** @hime5 tactics-base.loop.empty-tally */
+const EMPTY_TALLY: Tally = { count: NO_FRAMES, total: NO_FRAMES, worst: NO_FRAMES };
 
 /** @hime5 tactics-base.loop.before-others */
 const BEFORE_OTHERS = { capture: true };
@@ -60,23 +62,26 @@ const ticker = (pace: Pace): (() => Due) => {
 };
 
 /** @hime5 tactics-base.loop.meter */
-type Meter = Readonly<{ time: (work: () => void) => void; flush: () => void }>;
+type Meter = Readonly<{
+  time: (work: Effect.Effect<void>) => Effect.Effect<void>;
+  flush: () => void;
+}>;
+
+const counted = (tally: Tally, spent: number): Tally => ({
+  count: tally.count + COUNT_STEP,
+  total: tally.total + spent,
+  worst: Math.max(tally.worst, spent),
+});
 
 const meter = (report: Pace["report"]): Meter => {
-  let tally = EMPTY;
+  let tally = EMPTY_TALLY;
   return {
-    time: (work): void => {
-      const before = performance.now();
-      work();
-      const spent = performance.now() - before;
-      tally = {
-        count: tally.count + ONE,
-        total: tally.total + spent,
-        worst: Math.max(tally.worst, spent),
-      };
-    },
+    time: Effect.fn(function* time(work) {
+      const [spent] = yield* Effect.timed(work);
+      tally = counted(tally, Duration.toMillis(spent));
+    }),
     flush: (): void => {
-      if (tally.count > NONE) {
+      if (tally.count > NO_FRAMES) {
         report({
           event: "frames",
           count: tally.count,
@@ -84,22 +89,29 @@ const meter = (report: Pace["report"]): Meter => {
           worstMillis: tally.worst,
         });
       }
-      tally = EMPTY;
+      tally = EMPTY_TALLY;
     },
   };
 };
 
-export const runLoop = (pace: Pace): Loop => {
+const drawnWhenDue = (pace: Pace, gauge: Meter): Effect.Effect<void> => {
   const due = ticker(pace);
-  const gauge = meter(pace.report);
-  let request = NONE;
-  const frame = (): void => {
+  return Effect.suspend(() => {
     const { time, due: late } = due();
     if (pace.stale.take() || late) {
-      gauge.time(() => {
-        pace.draw(time);
-      });
+      return gauge.time(pace.draw(time));
     }
+    return Effect.void;
+  });
+};
+
+export const runLoop = Effect.fn(function* runLoop(pace: Pace) {
+  const context = yield* Effect.context();
+  const gauge = meter(pace.report);
+  const shown = drawnWhenDue(pace, gauge);
+  let request = NO_REQUEST;
+  const frame = (): void => {
+    Effect.runSyncWith(context)(shown);
     request = requestAnimationFrame(frame);
   };
   const watch = (): void => {
@@ -109,13 +121,16 @@ export const runLoop = (pace: Pace): Loop => {
       request = requestAnimationFrame(frame);
     }
   };
-  document.addEventListener("visibilitychange", watch, BEFORE_OTHERS);
-  watch();
-  return {
-    stop: (): void => {
-      document.removeEventListener("visibilitychange", watch, BEFORE_OTHERS);
-      cancelAnimationFrame(request);
-      gauge.flush();
-    },
-  };
-};
+  yield* Effect.acquireRelease(
+    Effect.sync(() => {
+      document.addEventListener("visibilitychange", watch, BEFORE_OTHERS);
+      watch();
+    }),
+    () =>
+      Effect.sync(() => {
+        document.removeEventListener("visibilitychange", watch, BEFORE_OTHERS);
+        cancelAnimationFrame(request);
+        gauge.flush();
+      }),
+  );
+});

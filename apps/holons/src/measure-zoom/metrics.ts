@@ -16,8 +16,11 @@ const DIGITS = 3;
 /** @hime5 holons.metrics.nothing */
 const NOTHING = 0;
 
-/** @hime5 holons.metrics.next */
-const NEXT = 1;
+/** @hime5 holons.metrics.last-offset */
+const LAST_OFFSET = 1;
+
+/** @hime5 holons.metrics.next-frame */
+const NEXT_FRAME = 1;
 
 /** @hime5 holons.metrics.long-animation-frame */
 const LONG_ANIMATION_FRAME = "long-animation-frame";
@@ -74,7 +77,7 @@ export type Measurement = Frames &
   Readonly<{ devicePixelRatio: number }>;
 
 const indexAt = (length: number, fraction: number): number =>
-  Math.min(length - NEXT, Math.floor(length * fraction));
+  Math.min(length - LAST_OFFSET, Math.floor(length * fraction));
 
 export const quantile = ({
   values,
@@ -107,7 +110,7 @@ const durations = (entries: readonly PerformanceRecord[]): readonly number[] =>
 
 const intervalsOf = (frames: readonly number[]): readonly number[] =>
   pipe(
-    Arr.zip(frames, Arr.drop(frames, NEXT)),
+    Arr.zip(frames, Arr.drop(frames, NEXT_FRAME)),
     Arr.map(([earlier, later]) => later - earlier),
   );
 

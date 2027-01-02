@@ -39,8 +39,8 @@ METRはAIが単独で完了できるタスクの長さが約4か月ごとに倍�
 
 結局、私たちにできるのはいい人間になることくらいだろうな。従来のITエンジニアに求められていた「どう構築するか」ではなく、「なぜ構築するのか」へと踏み込み、問題を抱えている人々やステークホルダーとの信頼関係を築く必要がある。まつもとゆきひろも「人間が感じている不満をどう解消するか考えることは、人間にしかできない貴重な活動です」と述べている[^matz-engineer-type]。
 
-[^westeria-incidents-2026]: ウェステリア「2026年の情報漏洩・不正アクセス・ランサムウェア事案一覧」 https://westeria.jp/security-incidents/2026/
+[^westeria-incidents-2026]: ウェステリア「2026年の情報漏洩・不正アクセス・ランサムウェア事案一覧」 <https://westeria.jp/security-incidents/2026/>
 
-[^metr-time-horizon]: METR, Measuring AI Ability to Complete Long Tasks（Time Horizon） https://metr.org/
+[^metr-time-horizon]: METR, Measuring AI Ability to Complete Long Tasks（Time Horizon） <https://metr.org/>
 
-[^matz-engineer-type]: エンジニアtype「AI時代、技術の壁は消え「心理の壁」が残る。まつもとゆきひろが40年コードを書き続けて見つけた“欲望”の価値」（2026年3月9日） https://type.jp/et/feature/30626/
+[^matz-engineer-type]: エンジニアtype「AI時代、技術の壁は消え「心理の壁」が残る。まつもとゆきひろが40年コードを書き続けて見つけた“欲望”の価値」（2026年3月9日） <https://type.jp/et/feature/30626/>

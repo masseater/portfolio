@@ -3,9 +3,8 @@ import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { Object3D } from "three";
 
 import facilities from "#/facility/facilities.json";
-import { partOf } from "#/mesh.ts";
-import type { MeshData } from "#/mesh.ts";
-import type { Paints } from "#/paints.ts";
+import { partOf } from "#/solid/index.ts";
+import type { MeshData, Paints } from "#/solid/index.ts";
 import { createRig } from "#/unit/index.ts";
 
 export type FacilityKind = keyof typeof facilities;
@@ -28,8 +27,11 @@ export type Plant = Readonly<{
   width: number;
 }>;
 
-/** @hime5 tactics-base.plant.half */
-const HALF = 2;
+/** @hime5 tactics-base.plant.default-size */
+const DEFAULT_SIZE = 2;
+
+/** @hime5 tactics-base.plant.centre-divisor */
+const CENTRE_DIVISOR = 2;
 
 /** @hime5 tactics-base.plant.whole */
 const WHOLE = 1;
@@ -68,8 +70,12 @@ const named = (group: Group): ReadonlyMap<string, Object3D> => {
 
 export const hitBoxOf = (kind: FacilityKind, name: string): Mesh => {
   const { size, shiftX, shiftZ } = facilities[kind].hit;
-  const [width = HALF, height = HALF, depth = HALF] = size;
-  const shape = new BoxGeometry(width, height, depth).translate(shiftX, height / HALF, shiftZ);
+  const [width = DEFAULT_SIZE, height = DEFAULT_SIZE, depth = DEFAULT_SIZE] = size;
+  const shape = new BoxGeometry(width, height, depth).translate(
+    shiftX,
+    height / CENTRE_DIVISOR,
+    shiftZ,
+  );
   const hit = new Mesh(shape, hitPaint);
   hit.visible = false;
   hit.name = name;
@@ -88,7 +94,7 @@ export const createPlant = (kind: FacilityKind, paints: Paints): Plant => {
   const spec = facilities[kind];
   const group = assemble(paints)(spec.body);
   const parts = named(group);
-  const [across = HALF] = spec.hit.size;
+  const [across = DEFAULT_SIZE] = spec.hit.size;
   group.scale.setScalar(spec.scale);
   if (kind === "hangar") {
     group.add(spareOf(paints));

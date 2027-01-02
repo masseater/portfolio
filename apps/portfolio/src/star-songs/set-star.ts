@@ -2,6 +2,7 @@ import { publicAccess, commandService, withHttpClient } from "@r_masseater/plove
 import { Effect, Schema } from "effect";
 import type { HttpClient } from "effect/http";
 
+import { messages } from "#/messages.ts";
 import { StarsSchema } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
 
@@ -30,6 +31,8 @@ export class SetStar extends commandService<SetStar>()({
   success: StarsSchema,
   error: StarsUnavailable,
   mode: "switch",
+  optimistic: false,
+  notice: { success: "none", failure: () => messages.text("starFailed") },
 }) {}
 
 /**

@@ -96,4 +96,4 @@ export const notFoundHead: PageHead = [Head.title(pageTitle("Not Found"))];
  * @hime5 portfolio.seo.author
  * @stability experimental
  */
-export const author: JsonLd = { "@type": "Person", name: site.name, url: site.url };
+export const author = { "@type": "Person", name: site.name, url: site.url } as const;

@@ -42,14 +42,14 @@ const LIMITS = { wrapped: 2, lines: 5, smallest: 1, gap: 20 } as const;
 /** @hime5 tactics-base.caption.tokens */
 const TOKENS = /[A-Za-z0-9_.]+-?|\s+|./gu;
 
-/** @hime5 tactics-base.caption.none */
-const NONE = 0;
+/** @hime5 tactics-base.caption.no-width */
+const NO_WIDTH = 0;
 
 /** @hime5 tactics-base.caption.step */
 const STEP = 1;
 
-/** @hime5 tactics-base.caption.empty */
-const EMPTY = "";
+/** @hime5 tactics-base.caption.no-text */
+const NO_TEXT = "";
 
 /** @hime5 tactics-base.caption.measure */
 type Measure = (text: string) => number;
@@ -85,7 +85,7 @@ const place = (state: Wrapped, token: string, fits: (text: string) => boolean): 
   if (fits(state.line + token)) {
     return { done: state.done, line: state.line + token };
   }
-  const fresh: Wrapped = { done: closed(state), line: EMPTY };
+  const fresh: Wrapped = { done: closed(state), line: NO_TEXT };
   if (isBlank(token)) {
     return fresh;
   }
@@ -96,7 +96,7 @@ const place = (state: Wrapped, token: string, fits: (text: string) => boolean): 
 };
 
 const wrap = (name: string, fits: (text: string) => boolean): readonly string[] => {
-  let state: Wrapped = { done: [], line: EMPTY };
+  let state: Wrapped = { done: [], line: NO_TEXT };
   const tokens = pipe(
     name,
     Str.match(TOKENS),
@@ -130,7 +130,7 @@ const settle = (
 
 const widest = (lines: readonly string[], measure: Measure): number =>
   Math.max(
-    NONE,
+    NO_WIDTH,
     ...pipe(
       lines,
       Arr.map((line) => Math.ceil(measure(line))),
@@ -138,10 +138,10 @@ const widest = (lines: readonly string[], measure: Measure): number =>
   );
 
 const draw = (context: CanvasRenderingContext2D, label: string, lines: readonly string[]): void => {
-  context.clearRect(NONE, NONE, SHEET.width, SHEET.height);
-  context.fillText(label, NONE, TYPE.baseline);
+  context.clearRect(NO_WIDTH, NO_WIDTH, SHEET.width, SHEET.height);
+  context.fillText(label, NO_WIDTH, TYPE.baseline);
   for (const [index, line] of lines.entries()) {
-    context.fillText(line, NONE, TYPE.line * (index + STEP) + TYPE.baseline);
+    context.fillText(line, NO_WIDTH, TYPE.line * (index + STEP) + TYPE.baseline);
   }
 };
 
@@ -154,15 +154,14 @@ const prepare = (context: CanvasRenderingContext2D): void => {
 /** @hime5 tactics-base.caption.blank */
 const blank: Caption = {
   lines: STEP,
-  width: NONE,
-  labelWidth: NONE,
+  width: NO_WIDTH,
+  labelWidth: NO_WIDTH,
   scale: STEP,
-  boxWidth: NONE,
-  boxHeight: NONE,
+  boxWidth: NO_WIDTH,
+  boxHeight: NO_WIDTH,
 };
 
-export const createCaptionWriter = (): CaptionWriter => {
-  const canvas = document.createElement("canvas");
+export const createCaptionWriter = (canvas: HTMLCanvasElement): CaptionWriter => {
   canvas.width = SHEET.width;
   canvas.height = SHEET.height;
   const texture = new CanvasTexture(canvas);

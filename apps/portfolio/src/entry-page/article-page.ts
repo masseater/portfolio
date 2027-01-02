@@ -20,11 +20,10 @@ import { EntryProse } from "./entry-prose.ts";
 const tocView = <Msg>(
   html: Html.H<Msg>,
   entry: Entry,
-): ReturnType<Html.H<Msg>["nav"]["attr"]> | null =>
+): Option.Option<ReturnType<Html.H<Msg>["nav"]["attr"]>> =>
   pipe(
     findLoadedBody(entry),
     Option.flatMap((body) => EntryToc({ html, headings: tocOf(body) })),
-    Option.getOrNull,
   );
 
 /** @stability experimental */
@@ -43,11 +42,12 @@ export const ArticlePage = <Msg>({
     entryTitleTransition(entry),
     "text",
   ).children(verbatim(entry.title));
+  const toc = Option.toArray(tocView(html, entry));
   const header = Stack(html.header, { gap: "lg" }).children(title, EntryMeta({ html, entry }));
   return Reading(html.article).children(
     TitleBar(html.div).children(verbatim(entry.title)),
     ReadingAside(html.aside, { side: "start" }).children(star),
     Stack(html.div, { gap: "xl" }).children(header, EntryProse({ html, entry })),
-    ReadingAside(html.aside, { side: "end" }).children(tocView(html, entry)),
+    ReadingAside(html.aside, { side: "end" }).children(...toc),
   );
 };

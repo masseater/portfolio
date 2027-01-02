@@ -11,8 +11,9 @@ export type Edge = Readonly<{
 }>;
 
 export const svgElement = <Name extends keyof SVGElementTagNameMap>(
+  owner: Element,
   name: Name,
-): SVGElementTagNameMap[Name] => document.createElementNS(SVG, name);
+): SVGElementTagNameMap[Name] => owner.ownerDocument.createElementNS(SVG, name);
 
 export const toolsOf = (map: HTMLElement): readonly HTMLDetailsElement[] =>
   Arr.fromIterable(map.querySelectorAll<HTMLDetailsElement>(".tool"));
@@ -36,7 +37,7 @@ export const edgesOf = (map: HTMLElement): readonly Edge[] =>
     Arr.flatMap((link) =>
       pipe(
         Option.all({ from: toolAt(link), to: toolNamed(map, link.hash) }),
-        Option.map(({ from, to }) => ({ from, to, path: svgElement("path") })),
+        Option.map(({ from, to }) => ({ from, to, path: svgElement(map, "path") })),
         Option.toArray,
       ),
     ),

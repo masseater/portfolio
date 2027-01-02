@@ -1,4 +1,4 @@
-import { Option } from "effect";
+import { Effect, Option, pipe } from "effect";
 import {
   BasicShadowMap,
   ColorManagement,
@@ -9,7 +9,7 @@ import {
 import type { Scene, Texture } from "three";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 
-import { DETAIL_LAYER } from "#/layers.ts";
+import { DETAIL_LAYER } from "#/solid/index.ts";
 
 import { createCaptionWriter } from "./caption.ts";
 import type { CaptionWriter } from "./caption.ts";
@@ -18,9 +18,9 @@ import type { Copier } from "./copier.ts";
 import { lensOf } from "./lens.ts";
 import type { Lens, SceneCamera } from "./lens.ts";
 import { createOverlay } from "./overlay.ts";
-import type { Overlay, OverlayUniforms } from "./overlay.ts";
+import type { Overlay, OverlayValues } from "./overlay.ts";
 import { createPost, setLook } from "./post.ts";
-import type { Look, Post, PostUniforms } from "./post.ts";
+import type { Look, Post, PostValues } from "./post.ts";
 import { createTargetPool } from "./targets.ts";
 import type { TargetPool, Targets } from "./targets.ts";
 
@@ -45,8 +45,8 @@ export type Exposure = Readonly<{ targets: Targets; lens: Lens }>;
 /** @hime5 tactics-base.screen.screen */
 export type Screen = Readonly<{
   renderer: WebGLRenderer;
-  post: PostUniforms;
-  overlay: OverlayUniforms;
+  post: PostValues;
+  overlay: OverlayValues;
   caption: CaptionWriter;
   shoot: (shot: Shot) => Exposure;
   cutout: (shot: Shot, look: Look) => Texture;
@@ -57,7 +57,6 @@ export type Screen = Readonly<{
 }>;
 
 const rendererFor = (canvas: HTMLCanvasElement): WebGLRenderer => {
-  ColorManagement.enabled = false;
   const renderer = new WebGLRenderer({ canvas, antialias: false });
   renderer.outputColorSpace = LinearSRGBColorSpace;
   renderer.setPixelRatio(UNIT_RATIO);
@@ -83,10 +82,10 @@ type Kit = Readonly<{
   canvasTarget: ReturnType<WebGLRenderer["getRenderTarget"]>;
 }>;
 
-const kitFor = (renderer: WebGLRenderer): Kit => {
+const kitFor = (renderer: WebGLRenderer, lettering: HTMLCanvasElement): Kit => {
   const post = createPost();
   const overlay = createOverlay();
-  const caption = createCaptionWriter();
+  const caption = createCaptionWriter(lettering);
   overlay.uniforms.tText.value = caption.texture;
   overlay.uniforms.txS.value.set(caption.size.width, caption.size.height);
   return {
@@ -162,8 +161,8 @@ const show =
     kit.copy.quad.render(kit.renderer);
   };
 
-const build = (renderer: WebGLRenderer): Screen => {
-  const kit = kitFor(renderer);
+const build = (renderer: WebGLRenderer, lettering: HTMLCanvasElement): Screen => {
+  const kit = kitFor(renderer, lettering);
   return {
     renderer,
     post: kit.post.uniforms,
@@ -181,5 +180,23 @@ const build = (renderer: WebGLRenderer): Screen => {
   };
 };
 
-export const createScreen = (canvas: HTMLCanvasElement): Option.Option<Screen> =>
-  Option.map(Option.liftThrowable(rendererFor)(canvas), build);
+/** @hime5 tactics-base.screen.canvases */
+export type Canvases = Readonly<{ scene: HTMLCanvasElement; lettering: HTMLCanvasElement }>;
+
+/** @hime5 tactics-base.screen.keep-colors */
+const keepColors = Effect.sync(() => {
+  ColorManagement.enabled = false;
+});
+
+export const createScreen = ({
+  scene,
+  lettering,
+}: Canvases): Effect.Effect<Option.Option<Screen>> =>
+  keepColors.pipe(
+    Effect.map(() =>
+      pipe(
+        Option.liftThrowable(rendererFor)(scene),
+        Option.map((renderer) => build(renderer, lettering)),
+      ),
+    ),
+  );

@@ -48,8 +48,11 @@ const ACTS_FROM = 0.55;
 /** @hime5 tactics-base.window.upper */
 const UPPER = 0.4;
 
-/** @hime5 tactics-base.window.half */
-const HALF = 2;
+/** @hime5 tactics-base.window.side-borders */
+const SIDE_BORDERS = 2;
+
+/** @hime5 tactics-base.window.centre-divisor */
+const CENTRE_DIVISOR = 2;
 
 /** @hime5 tactics-base.window.on */
 const ON = 1;
@@ -87,7 +90,7 @@ const sideLeader = ({ overlay }: Screen, { sighting: { box }, pane, right }: Pla
 };
 
 const dropLeader = ({ overlay }: Screen, { showing, sighting: { box }, pane }: Plan): void => {
-  const middle = Math.round((box.left + box.right) / HALF);
+  const middle = Math.round((box.left + box.right) / CENTRE_DIVISOR);
   if (pane.bottom > showing.board.height * UPPER) {
     overlay.ln.value.set(middle, box.top, middle, pane.bottom);
     return;
@@ -128,7 +131,7 @@ const drawPane = ({ overlay }: Screen, { showing, pane, right }: Plan): number =
 const planOf = (showing: Showing): Plan => {
   const sighting = sight(showing.fixture, showing.board, showing.camera);
   const pane = windowFor(showing.board, sighting);
-  const right = pane.left >= (sighting.box.left + sighting.box.right) / HALF;
+  const right = pane.left >= (sighting.box.left + sighting.box.right) / CENTRE_DIVISOR;
   return { showing, sighting, pane, right };
 };
 
@@ -154,7 +157,7 @@ export const createWindow = (
 ): ((showing: Showing) => Opening) => {
   const drawMonitor = ({ showing: { fixture, moment }, pane }: Plan): void => {
     const height = Math.round((pane.top - pane.bottom) * MONITOR.share);
-    const width = pane.right - pane.left - MONITOR.side * HALF;
+    const width = pane.right - pane.left - MONITOR.side * SIDE_BORDERS;
     const size = { width, height };
     screen.overlay.mon.value = ON;
     screen.overlay.tBust.value = closeUp({ ...fixture, size, time: moment.time });

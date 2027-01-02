@@ -67,12 +67,12 @@ CIではメインブランチがリモートキャッシュに書き込むが、
 
 vpは1,949秒の短縮を報告し、検証全体には34分21秒かかった。ヒットしたのは主に、`vp test` や `vp pack` といった TypeScript パッケージのテストやビルドだった。エントリのない68件のタスクのうち、58件がcargo タスクであった。vpは実際にタスクを実行している時にのみエントリを保存する。CIではほとんどのタスクがGitHub Actionsのキャッシュによって処理されるため、Workerの公開後に変更されていないタスクにはまだリモートエントリが存在しない。
 
-[^vite-run]: Vite+ - Run. https://viteplus.dev/guide/run
+[^vite-run]: Vite+ - Run. <https://viteplus.dev/guide/run>
 
-[^vp-remote-cache-cloudflare]: voidzero-dev/vite-plus-remote-cache-cloudflare. https://github.com/voidzero-dev/vite-plus-remote-cache-cloudflare
+[^vp-remote-cache-cloudflare]: voidzero-dev/vite-plus-remote-cache-cloudflare. <https://github.com/voidzero-dev/vite-plus-remote-cache-cloudflare>
 
-[^r2-pricing]: Cloudflare R2 pricing. https://developers.cloudflare.com/r2/pricing/
+[^r2-pricing]: Cloudflare R2 pricing. <https://developers.cloudflare.com/r2/pricing/>
 
-[^d1-pricing]: Cloudflare D1 pricing. https://developers.cloudflare.com/d1/platform/pricing/
+[^d1-pricing]: Cloudflare D1 pricing. <https://developers.cloudflare.com/d1/platform/pricing/>
 
-[^workers-pricing]: Cloudflare Workers pricing. https://developers.cloudflare.com/workers/platform/pricing/
+[^workers-pricing]: Cloudflare Workers pricing. <https://developers.cloudflare.com/workers/platform/pricing/>

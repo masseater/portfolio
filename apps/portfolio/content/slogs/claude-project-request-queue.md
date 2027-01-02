@@ -50,6 +50,6 @@ Workerはスケジュールごとにトリガーを登録しない。毎分、�
 
 オーナーのポータルには、Cloudflare Access の背後に読み取り専用の `/schedules` ページがある。このリストには、各スケジュールの時刻（日本語）、次回実行、直近の結果、有効かどうかが表示される。詳細ページにはモデルが受け取った通りのプロンプト、次の3回の実行、各スロットのレコード、返信テキスト、スレッドへのリンクが加わる。スケジュールはプルリクエストを通じて変更されるため、編集用の操作はない。`list_schedules` はMCP を介して同じデータを AI に返す。
 
-[^routines-fire]: API経由でルーチンをトリガーする。Claude Platform Docs. https://platform.claude.com/docs/en/api/claude-code/routines-fire
+[^routines-fire]: API経由でルーチンをトリガーする。Claude Platform Docs. <https://platform.claude.com/docs/en/api/claude-code/routines-fire>
 
-[^issue-102874]: Routines API: プロジェクトのルーチンを実行すると、プロジェクトはアクティブであるにもかかわらず 403 "this project is paused" が返される。anthropics/claude-code#102874. https://github.com/anthropics/claude-code/issues/102874
+[^issue-102874]: Routines API: プロジェクトのルーチンを実行すると、プロジェクトはアクティブであるにもかかわらず 403 "this project is paused" が返される。anthropics/claude-code#102874. <https://github.com/anthropics/claude-code/issues/102874>

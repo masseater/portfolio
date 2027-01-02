@@ -25,16 +25,18 @@ const leadOf = (node: RootContent): Option.Option<Image | MdxJsxFlowElement> => 
   return Option.none();
 };
 
-const prioritize = (node: Image | MdxJsxFlowElement): void => {
-  if (node.type === "image") {
-    const data = node.data ?? {};
-    node.data = { ...data, hProperties: { ...data.hProperties, [PRIORITY.name]: PRIORITY.value } };
-    return;
-  }
-  node.attributes.push({ type: "mdxJsxAttribute", ...PRIORITY });
-};
+const prioritizedData = ({ data = {} }: Image): NonNullable<Image["data"]> => ({
+  ...data,
+  hProperties: { ...data.hProperties, [PRIORITY.name]: PRIORITY.value },
+});
 
 /** @stability experimental */
 export const remarkLeadImage: Plugin<[], Root> = () => (tree) => {
-  Option.map(pipe(tree.children, Arr.findFirst(leadOf)), prioritize);
+  for (const node of Option.toArray(Arr.findFirst(tree.children, leadOf))) {
+    if (node.type === "image") {
+      node.data = prioritizedData(node);
+    } else {
+      node.attributes.push({ type: "mdxJsxAttribute", ...PRIORITY });
+    }
+  }
 };

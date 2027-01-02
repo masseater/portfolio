@@ -49,12 +49,11 @@ const createWatch = (): Watch => {
   let at = performance.now();
   return {
     now: () => at,
-    wind: (millis) =>
-      Effect.gen(function* wind() {
-        at += millis;
-        yield* frame;
-        yield* frame;
-      }),
+    wind: Effect.fn(function* wind(millis) {
+      at += millis;
+      yield* frame;
+      yield* frame;
+    }),
   };
 };
 
@@ -67,21 +66,21 @@ const liveBriefOf = (hour: number, watch: Watch): Brief => ({
 /** @hime5 tactics-base.mount.test.visits */
 type Visits = Readonly<{ count: () => number }>;
 
-/** @hime5 tactics-base.mount.test.none */
-const NONE = 0;
+/** @hime5 tactics-base.mount.test.no-visits */
+const NO_VISITS = 0;
 
 /** @hime5 tactics-base.mount.test.link */
 const LINK = "a[href], a[href] *";
 
-/** @hime5 tactics-base.mount.test.one */
-const ONE = 1;
+/** @hime5 tactics-base.mount.test.visit-step */
+const VISIT_STEP = 1;
 
 /** @hime5 tactics-base.mount.test.count-visits */
 const countVisits: Effect.Effect<Visits, never, Scope.Scope> = Effect.gen(function* count() {
-  let visits = NONE;
+  let visits = NO_VISITS;
   const note = (event: MouseEvent): void => {
     if (!event.defaultPrevented && event.target instanceof Element && event.target.matches(LINK)) {
-      visits += ONE;
+      visits += VISIT_STEP;
       event.preventDefault();
     }
   };
@@ -101,9 +100,9 @@ const countVisits: Effect.Effect<Visits, never, Scope.Scope> = Effect.gen(functi
 type Stand = Readonly<{ width: number; height: number; brief: Brief }>;
 
 /** @hime5 tactics-base.mount.test.mounted */
-type Mounted = Readonly<{ style: HTMLStyleElement; host: HTMLElement; dispose: () => void }>;
+type Mounted = Readonly<{ style: HTMLStyleElement; host: HTMLElement }>;
 
-const attach = ({ width, height, brief }: Stand): Effect.Effect<Mounted> =>
+const attach = ({ width, height }: Stand): Effect.Effect<Mounted> =>
   Effect.sync(() => {
     const style = document.createElement("style");
     style.textContent = styles;
@@ -113,17 +112,18 @@ const attach = ({ width, height, brief }: Stand): Effect.Effect<Mounted> =>
     host.style.height = `${height}px`;
     document.body.style.margin = "0";
     document.body.append(host);
-    return { style, host, dispose: mountBase(host)(brief) };
+    return { style, host };
   });
 
-const mount = (stand: Stand): Effect.Effect<Mounted, never, Scope.Scope> =>
-  Effect.acquireRelease(attach(stand), ({ style, host, dispose }) =>
+const mount = Effect.fn(function* mount(stand: Stand) {
+  const { host } = yield* Effect.acquireRelease(attach(stand), (mounted) =>
     Effect.sync(() => {
-      dispose();
-      host.remove();
-      style.remove();
+      mounted.host.remove();
+      mounted.style.remove();
     }),
   );
+  yield* mountBase(host, stand.brief);
+});
 
 /** @hime5 tactics-base.mount.test.noon */
 const NOON = 12;
@@ -202,50 +202,59 @@ const matches = (name: string): Effect.Effect<void> =>
 
 const press = (keys: string): Effect.Effect<void> => Effect.promise(() => userEvent.keyboard(keys));
 
-const opened = (stand: Stage): Effect.Effect<Watch, never, Scope.Scope> =>
-  Effect.gen(function* open() {
-    const watch = createWatch();
-    yield* mount({ ...stand.size, brief: liveBriefOf(stand.hour, watch) });
-    yield* drawn;
-    yield* watch.wind(OPENED_MS);
-    return watch;
-  });
+const opened = Effect.fn(function* opened(
+  stand: Stage,
+): Effect.fn.Return<Watch, never, Scope.Scope> {
+  const watch = createWatch();
+  yield* mount({ ...stand.size, brief: liveBriefOf(stand.hour, watch) });
+  yield* drawn;
+  yield* watch.wind(OPENED_MS);
+  return watch;
+});
 
-const briefed = ({ name, action, to, href }: Card): Effect.Effect<void> =>
-  Effect.gen(function* brief() {
-    const heading = page.getByRole("heading", { name });
-    const go = page.getByRole("link", { name: action, exact: false });
-    yield* Effect.promise(() => expect.element(heading).toBeVisible());
-    yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}${href}`));
-    yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
-    yield* Effect.promise(() =>
-      userEvent.click(page.getByRole("button", { name: "戻る", exact: false })),
-    );
-    yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
-  });
+const briefed = Effect.fn(function* briefed({
+  name,
+  action,
+  to,
+  href,
+}: Card): Effect.fn.Return<void> {
+  const heading = page.getByRole("heading", { name });
+  const go = page.getByRole("link", { name: action, exact: false });
+  yield* Effect.promise(() => expect.element(heading).toBeVisible());
+  yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}${href}`));
+  yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
+  yield* Effect.promise(() =>
+    userEvent.click(page.getByRole("button", { name: "戻る", exact: false })),
+  );
+  yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
+});
 
-const chosen = (stand: Stage, keys: string): Effect.Effect<Watch, never, Scope.Scope> =>
-  Effect.gen(function* choose() {
-    const watch = yield* opened(stand);
-    yield* press(keys);
-    yield* watch.wind(SETTLED_MS);
-    yield* Effect.promise(() => document.fonts.ready);
-    return watch;
-  });
+const chosen = Effect.fn(function* chosen(
+  stand: Stage,
+  keys: string,
+): Effect.fn.Return<Watch, never, Scope.Scope> {
+  const watch = yield* opened(stand);
+  yield* press(keys);
+  yield* watch.wind(SETTLED_MS);
+  yield* Effect.promise(() => document.fonts.ready);
+  return watch;
+});
 
-const leavesOnce = (watch: Watch, visits: Visits): Effect.Effect<void> =>
-  Effect.gen(function* leave() {
-    expect(visits.count()).toBe(NEVER);
+const leavesOnce = Effect.fn(function* leavesOnce(
+  watch: Watch,
+  visits: Visits,
+): Effect.fn.Return<void> {
+  expect(visits.count()).toBe(NEVER);
 
-    yield* watch.wind(GONE_MS);
+  yield* watch.wind(GONE_MS);
 
-    expect(visits.count()).toBe(ONCE);
+  expect(visits.count()).toBe(ONCE);
 
-    yield* press("{Enter}{Enter}");
-    yield* watch.wind(GONE_MS);
+  yield* press("{Enter}{Enter}");
+  yield* watch.wind(GONE_MS);
 
-    expect(visits.count()).toBe(ONCE);
-  });
+  expect(visits.count()).toBe(ONCE);
+});
 
 describe("a mounted base", () => {
   it.live(

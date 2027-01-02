@@ -1,9 +1,8 @@
 import { Array as Arr, Option, pipe } from "effect";
 import { MathUtils, Vector3 } from "three";
 
-import { roll } from "#/hash.ts";
-import { cellKey } from "#/hex.ts";
-import type { Cell } from "#/hex.ts";
+import { roll, cellKey } from "#/hex-grid/index.ts";
+import type { Cell } from "#/hex-grid/index.ts";
 
 import type { Lot } from "./lot.ts";
 import type { Plan } from "./plan.ts";
@@ -40,8 +39,8 @@ const KEPT = 0;
 /** @hime5 tactics-base.world.dip */
 const DIP = 0.1;
 
-/** @hime5 tactics-base.world.half */
-const HALF = 0.5;
+/** @hime5 tactics-base.world.jitter-centre */
+const JITTER_CENTRE = 0.5;
 
 /** @hime5 tactics-base.world.salt */
 const SALT = {
@@ -106,9 +105,9 @@ const siteOf = (survey: Survey, lot: Lot, height: number): Option.Option<Site> =
   const { cell, spot } = survey;
   return Option.some({
     at: new Vector3(
-      spot.x + (roll(cell, SALT.east) - HALF) * lot.jitter,
+      spot.x + (roll(cell, SALT.east) - JITTER_CENTRE) * lot.jitter,
       height,
-      spot.z + (roll(cell, SALT.south) - HALF) * lot.jitter,
+      spot.z + (roll(cell, SALT.south) - JITTER_CENTRE) * lot.jitter,
     ),
     district: lot.district,
     spread: lot.spread,
